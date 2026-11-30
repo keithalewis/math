@@ -1,18 +1,37 @@
 ---
+title: Simple Unified Model
+author: Keith A. Lewis
+email: kal@kalx.net
 classoption: fleqn
 header-includes:
 - \pagenumbering{gobble}
 ---
 
-<!--
-title: Simple Unified Model
-author: Keith A. Lewis
-email: kal@kalx.net
--->
-
 # Simple Unified Model
 
-Consider a model of prices $(X_t)$ and cash flows $(C_t)$ at times $t\in T$.
+Market instruments have prices and cash flows. Your decisions of when
+and how much to trade result in mark-to-market values and amounts
+showing up in your trading account.
+
+> Trading strategies create synthetic market instruments
+where values correspond to prices and amounts correspond to cash flows.
+
+This ignores, as is customary in mathematical finance, fiddly and
+important details involved with setting up a trading account and
+actually executing trades.  And the fact prices and cash flows are
+integer multiples of minimum trading increments. Or trading limits such
+as no short selling and the fact every instrument has a finite float.
+Not to mention counterparty credit issues and collateral agreements that
+effect prices and the cash flows occurring in the event of default.
+
+There is a simple unified model that can put this on a rigorous
+mathematical foundation.
+
+Classical Mathematical Finance posits there is a sample space $\Omega$
+of all possible outcomes, a positive measure with mass 1 $P$, and a filtration
+of $\sigma$-algebras $(\mathcal{A}_t)
+
+and a Consider a model of prices $(X_t)$ and cash flows $(C_t)$ at times $t\in T$.
 These may be vectors indexed on the set of instruments $I$ available for trading.
 In the absence of arbitrage, cash flows place a geometric constraint on prices.
 
@@ -25,7 +44,7 @@ where $(M_t)_{t\in T}$ is a martingale measure and $(D_t)_{t\in T}$ are positive
 For example, the Black-Scholes/Merton model for a bond and a stock with no dividends,
 $X_t = (R_t, S_t) = (e^{\rho t}, s e^{\rho t + \sigma B_t - \sigma^2 t/2})$
 can be parameterised by $M_t = (1, e^{\sigma B_t - \sigma^2 t/2})P$
-and $D_t = e^{-\rho t}P$, where $(B_t)$ is Brownian motion under the Wiener measure $P$.
+and $D_t = e^{-\rho t}P$, where $(B_t)$ is Brownian motion under Wiener measure $P$.
 
 ## Market
 
