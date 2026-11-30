@@ -12,6 +12,21 @@ email: kal@kalx.net
 
 # Simple Unified Model
 
+Consider a model of prices $(X_t)$ and cash flows $(C_t)$ at times $t\in T$.
+These may be vectors indexed on the set of instruments $I$ available for trading.
+In the absence of arbitrage, cash flows place a geometric constraint on prices.
+
+Every arbitrage-free model of prices $(X_t)_{t\in T}$ and cash flows $(C_t)_{t\in T}$ has the parameterization
+$$
+    X_t D_t = X_0 M_t - \sum_{s\le t} C_s D_s
+$$
+where $(M_t)_{t\in T}$ is a martingale measure and $(D_t)_{t\in T}$ are positive measures.
+
+For example, the Black-Scholes/Merton model for a bond and a stock with no dividends,
+$X_t = (R_t, S_t) = (e^{\rho t}, s e^{\rho t + \sigma B_t - \sigma^2 t/2})$
+can be parameterised by $M_t = (1, e^{\sigma B_t - \sigma^2 t/2})P$
+and $D_t = e^{-\rho t}P$, where $(B_t)$ is Brownian motion under the Wiener measure $P$.
+
 ## Market
 
 $X_t$ - prices at time $t$ indexed by instruments  

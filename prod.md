@@ -14,8 +14,11 @@ header-includes:
 
 What is the product of two sets? We look at two different ways to define this.
 The first is the messy classical definition using sets and their members/elements,
-the second is the elegant category theory definition where you have to tie one arm
-behind your back and use only objects and arrows.
+the second is the elegant category theory definition where you
+can only use objects and arrows.
+
+We will show products are characterized by projections
+satisfying a unique factorization property.
 
 ## Set
 
@@ -37,6 +40,116 @@ $(a,b) = (c,d)$ if and only if $a = c$ and $b = d$.
 __Exercise__. _Show $(a,b)\not=(b,a)$ if $a\not=b$_. 
 
 __Exercise__. _Show $(a,b) = (b,a)$ if $a = b$_.
+
+[#history]
+Kazimierz Kuratowski [@] showed there was no need to drag 1 and 2 into the definition.
+$$
+	(a, b) := \{\{a\}, \{a,b\}\}.
+$$
+
+__Exercise__. _Show $(a,a) = \{\{a\}\}$_.
+
+_Hint_. $\{a,a\} = \{a\}$.
+
+__Exercise__. _Show $\{\{a\}, \{a,b\}\} = \{\{c\}, \{c,d\}\}$ if
+and only if $a = c$ and $b = d$_.
+
+_Hint_: If $a = b$ then $(a,b) = \{\{a\}\}$. If $\{\{a\}\} = \{\{c\}, \{c,d\}\}$
+and $a = c$ and $b = c = d$.
+If $a\not=b$ then $\{a\} = \{c\}$ and $\{a,b\} = \{c,d\}$.
+Conclude $a = c$ and $b = d$.
+
+### Product
+
+The _Cartesian product_ of sets $A$ and $B$
+is the set of ordered pairs $A\times B = \{(a,b)\mid a\in A, b\in B\}$.
+Define _projections_ $\pi_A\colon A\times B\to A$ by $\pi_A(a,b) = a$
+and $\pi_B\colon A\times B\to B$ by $\pi_B(a,b) = b$.
+
+__Exercise__. _Show if $p_A\colon C\to A$ and $p_B\colon C\to B$ there
+exists $p\colon C\to A\times B$ with $p_A = \pi_A p$ and $p_B = \pi_B p$_.
+
+_Hint_: Let $p(c) = (p_A(c), p_B(c))$.
+
+Next we show there is only one such function.
+
+__Exercise__. _Show if $q_A\colon C\to A$, $q_B\colon C\to B$
+and $q\colon C\to A\times B$ with $q_A = \pi_A q$ and $q_B = \pi_B q$
+then $q = p$_.
+
+_Hint_: Show $q(c) = (\pi_A(q(c)), \pi_B(q(c))) = (q_A(c), q_B(c))
+= (p_A(c), p_B(c)) = p(c)$, $c\in C$.
+Conclude $q = p$.
+
+This shows $p$ is unique and motivates the category theory definition of product.
+
+## Category
+
+Category theory provide a foundation for mathematics quite different from set theory.
+Instead of sets with elements category theory uses objects and arrows.
+The prototypical category $\cat{Set}$ has sets as objects and functions as arrows.
+Many categories are defined as sets with structure where the arrows are
+functions that preserve the structure: _homomorphisms_.
+
+If $f\colon A\to B$ is an arrow from
+object $A$ to object $B$, define the _domain_ $\dom f = A$ and _codomain_
+$\cod f = B$.
+If $g\colon B\to C$ is an arrow then $g$ can be _composed_
+with $f$ to get an arrow $gf = g\circ f\colon A\to C$.
+Any arrows $f$ and $g$ with $\cod f = \dom g$ can be composed.
+
+Composition is associative. If $h\colon C\to D$ then $h(gf) = (hg)f$.
+This allows us to write $hgf$ unambiguously. This should remind you
+of a semigroup. A _semigroup_ has a binary associative operation.
+
+__Exercise__. _Show the arrows of a category with one object is a semigroup_.
+
+_Hint_: Show any two arrows are composable and the arrows satisfy
+the axioms of a semigroup.
+
+The final requirement for the definition of a category is that every
+object $A$ has an _identity arrow_ $1_A\colon A\to A$ with
+$f_1A = f = 1_Bf$ for any arrow $f\colon A\to B$.
+
+__Exercise__. _Show $\cat{Set}$ is a category_.
+
+A _monoid_ is a semigroup that has an identity element $e$ with 
+$em = m = me$ for every element $m$ of the monoid.
+
+__Exercise__. _Show the arrows of a category with one object is a monoid_.
+
+_Hint_: The identity is $1_A$ where $A$ is the only object in the category.
+
+Arrows of categories are monoids where the binary operation is partially defined. 
+
+### Product
+
+The category theory definition of a product of objects $A$ and $B$ is an
+object $A\times B$ having _projections_ $\pi_A\colon A\times B\to A$
+and $\pi_B\colon A\times B\to B$ having the property that
+for any object $C$ and arrows $p_A\colon C\to A$ and
+$p_B\colon C\to B$ there exists a unique arrow
+$p\colon C\to A\times B$ with $p_A = \pi_A p$ and $p_B = \pi_B p$.
+
+Given
+```
+       C
+ p_A ↙   ↘ p_B
+    A     B
+```
+there exists unique $p$
+```
+       C
+       ⇣ p
+      A×B
+ π_A ↙   ↘ π_B
+    A     B
+
+```
+with $p_A = \pi_A p$ and $p_B = \pi_B p$.
+Informally, $p_A$ and $p_B$ factor through $\pi_A$ and $\pi_B$ by $p$.
+
+## History
 
 Norbert Wiener [@] defined an ordered pair using set theory by
 $$
@@ -74,112 +187,8 @@ $$
 $$
 where $1$ and $2$ are distinct from $a$ and $b$, and from each other.
 
-Kazimierz Kuratowski [@] showed there was no need to drag 1 and 2 into the definition.
-$$
-	(a, b) := \{\{a\}, \{a,b\}\}.
-$$
+## References
 
-__Exercise__. _Show $(a,a) = \{\{a\}\}$_.
-
-_Hint_. $\{a,a\} = \{a\}$.
-
-__Exercise__. _Show $\{\{a\}, \{a,b\}\} = \{\{c\}, \{c,d\}\}$ if
-and only if $a = c$ and $b = d$_.
-
-_Hint_: If $a = b$ then $(a,b) = \{\{a\}\}$. If $\{\{a\}\} = \{\{c\}, \{c,d\}\}$
-and $a = c$ and $b = c = d$.
-If $a\not=b$ then $\{a\} = \{c\}$ and $\{a,b\} = \{c,d\}$.
-Conclude $a = c$ and $b = d$.
-
-### Product
-
-The _Cartesian product_ of sets $A$ and $B$
-is the set of ordered pairs $A\times B = \{(a,b)\mid a\in A, b\in B\}$.
-Define _projections_ $\pi_A\colon A\times B\to A$ by $\pi_A(a,b) = a$
-and $\pi_B\colon A\times B\to B$ by $\pi_B(a,b) = b$.
-
-__Exercise__. _Show if $p_A\colon C\to A$ and $p_B\colon C\to B$ there
-exists $p\colon C\to A\times B$ with $p_A = \pi_A p$ and $p_B = \pi_B p$_.
-
-_Hint_: Let $p(c) = (p_A(c), p_B(c))$.
-
-Next we show there is only one such function.
-
-__Exercise__. _Show if $q_A\colon C\to A$, $q_B\colon C\to B$
-and $q\colon C\to A\times B$ with $q_A = \pi_A q$ and $q_B = \pi_B q$
-then $q = p$_.
-
-_Hint_: Show $q(c) = (\pi_A(q(c)), \pi_B(q(c))) = (q_A(c), q_b(c))
-= (p_A(c), p_B(c)) = p(c)$, $c\in C$.
-Conclude $q = p$.
-
-This shows $p$ is unique and motivates the category theory definition of product.
-
-## Category
-
-Category theory provide a foundation for mathematics quite different from set theory.
-Instead of sets with elements category theory uses objects and arrows.
-The prototypical category $\cat{Set}$ has sets as objects and functions as arrows.
-Many categories are defined as sets with structure where the arrows are
-functions that preserve the structure: _homomorphisms_.
-
-If $f\colon A\to B$ is an arrow from
-object $A$ to object $B$, define the _domain_ $\dom f = A$ and _codomain_
-$\cod f = B$.
-If $g\colon B\to C$ is an arrow then $g$ can be _composed_
-with $f$ to get an arrow $gf = g\circ f\colon A\to C$.
-Any arrows $f$ and $g$ with $\cod f = \dom g$ can be composed.
-
-Composition is associative. If $h\colon C\to D$ then $h(gf) = (hg)f$.
-This allows us to write $hgf$ unambiguously. This should remind you
-of a semigroup. A _semigroup_ has a binary associative operation.
-
-__Exercise__. _Show the arrows of a category with one object is a semigroup_.
-
-_Hint_: Show any two arrows are composable and the arrows satisfy
-the axioms of a semigroup.
-
-The final requirement for the definition of a category is that every
-object $A$ has an _identity arrow_ $1_A\colon A\to A$ with
-$f_1A = f = 1_Bf$ for any arrow $f\colon A\to B$.
-
-__Exercise__. _Show $cat{Set}$ is a category_.
-
-A _monoid_ is a semigroup that has an identity element $e$ with 
-$em = m = me$ for every element $m$ of the monoid.
-
-__Exercise__. _Show the arrows of a category with one object is a monoid_.
-
-_Hint_: The identity is $1_A$ where $A$ is the only object in the category.
-
-Categories are monoids where the binary operation is partially defined. 
-
-### Product
-
-The category theory definition of a product of objects $A$ and $B$ is an
-object $A\times B$ having _projections_ $\pi_A\colon A\times B\to A$
-and $\pi_B\colon A\times B\to B$ having the property that
-for any object $C$ and arrows $p_A\colon C\to A$ and
-$p_B\colon C\to B$ there exists a unique arrow
-$p\colon C\to A\times B$ with $p_A = \pi_A p$ and $p_B = \pi_B p$.
-
-Given
-```
-       C
- p_A ↙   ↘ p_B
-    A     B
-```
-there exists unique $p$
-```
-       C
-       ⇣ p
-      A×B
- π_A ↙   ↘ π_B
-    A     B
-
-```
-with $p_A = \pi_A p$ and $p_B = \pi_B p$.
-Informally, $p_A$ and $p_B$ factor through $\pi_A$ and $\pi_B$ by $p$.
 <!--
 
 For example, a function on sets $f\colon A\to B$ is _injective_(_one-to-one_) if
