@@ -1,15 +1,31 @@
 ---
-title: [Metamath](https://us.metamath.org/downloads/finiteaxiom.pdf)
+title: Metamath
 author: Keith A. Lewis
 ---
 
+[Metamath](https://us.metamath.org/downloads/finiteaxiom.pdf)
+
+[@Gen1935] invented Natural Deduction to formalize proofs.
+Every mathematical system has axioms that are assumed to be true and rules
+for inferring more true statements. Natural deduction uses
+_modus ponens_: if $A$ implies $B$ is true and $A$ is true then $B$ is true.
+If all men are mortal and Socrates is a man, 
+then Socrates in mortal. His notion of Eudaimonia eventually lead
+to his persecution and offing himself by drinking hemlock.
+The bastards finally ground him down.
+
+Gentzen ran into the same problem we all discover when first learning
+how to do proofs. Are we taking an unnecessary detour? To solve this puzzle Gentzen
+invented the sequent calculus to  
+
+
 > We shall describe a new formalization of predicate calculus with
 equality that is finitely axiomatized when the number of nonlogical
-symbols in the lan guage is finite. Finite axiomatization is achieved
+symbols in the language is finite. Finite axiomatization is achieved
 by treating what are ordinarily thought of as metavariables as the
 primitive variables of the system and pro viding inference rules to
 manipulate these directly. We then show how to map a subset of the
-resulting “metatheorems” directly into the theorems of tradi tional
+resulting “metatheorems” directly into the theorems of traditional
 predicate calculus and show that this mapping is complete. (However, not
 all formulas of our system that are true when interpreted as metatheorems
 are provable; see Remark 2 in Section 9.)
@@ -113,3 +129,5 @@ _COMMENT ::= ’$(’ (_WHITECHAR+ (PRINTABLE-SEQUENCE- ’$)’)*
 _WHITECHAR+ ’$)’ _WHITECHAR
 _WHITECHAR ::= [#x20#x09#x0d#x0a#x0c]
 ```
+
+## References
