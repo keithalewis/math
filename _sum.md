@@ -6,6 +6,7 @@ classoption: fleqn
 header-includes:
 - \pagenumbering{gobble}
 ---
+
 \newcommand\bs[1]{\boldsymbol{{#1}}}
 \newcommand\RR{\bs{R}}
 \renewcommand\AA{\mathcal{A}}
@@ -62,6 +63,10 @@ of anything. They are only used to indicate a point belongs to a convex set.
 Positive measures are used to show a point belongs to a cone.
 
 ## Simple Unified Model
+
+Classical Mathematical Finance posits there is a sample space $\Omega$
+of all possible outcomes, a positive measure with mass 1 $P$, and a filtration
+of $\sigma$-algebras $(\mathcal{A}_t)$
 
 There is a simple unified model that puts Ross's model on a rigorous
 mathematical foundation. Let $T$ be the set of trading times, $\Omega$
