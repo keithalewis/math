@@ -10,13 +10,13 @@ header-includes:
 # Simple Unified Model
 
 Market instruments have prices and cash flows. 
-Trading results in mark-to-market values and amounts
+Trading market instruments results in mark-to-market values and amounts
 in a trading account.
 
 > Trading strategies create synthetic market instruments
 where values correspond to prices and amounts correspond to cash flows.
 
-This ignores, as is customary in mathematical finance, fiddly but
+We ignore, as is customary in mathematical finance, fiddly but
 important details involved with setting up a trading account and
 executing trades.  And the fact prices and cash flows are
 integer multiples of minimum trading increments. Or trading limits such
@@ -24,8 +24,24 @@ as no short selling and the fact every instrument has a finite float.
 Not to mention counterparty credit issues and collateral agreements that
 effect prices and the cash flows occurring in the event of default.
 
+The Simple Unified Model can incorporate all these fiddly details, but first you
+must understand what a sample space and partial information are.
+A _sample space_ $\Omega$ is a set of all possible outcomes and
+_partial information_ is a partition of a sample space into
+pairwise disjoint subsets.
+Complete information is knowing which element of the sample space occurred.
+This corresponds to the partition of singletons $\{\{\omega\}\mid\omega\in\Omega\}$.
+No information is knowing only $\omega\in\Omega$. This corresponds
+to the singleton partition $\{\Omega\}$. Partial information is knowing
+which subset in the partition $\omega$ belongs to.
+
+For example, the possible outcomes of rolling a six-sided die are $\{1,2,3,4,5,6\}$.
+The partition $\{\{1,3,5\},\{2,4,6\}\}$ represents the partial information of
+knowing whether the roll was even or odd.
+
 [@Ros1978] showed how to replace the probabilistic [BlaSch1973] and [@Mer1973] models
-with a purely geometric model.
+with a purely geometric model. There is no need for Ito processes and partial
+differential equations. k
 
 There is a simple unified model that can put this on a rigorous
 mathematical foundation anyone can understand.

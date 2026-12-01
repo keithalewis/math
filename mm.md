@@ -15,8 +15,9 @@ to his persecution and offing himself by drinking hemlock.
 The bastards finally ground him down.
 
 Gentzen ran into the same problem we all discover when first learning
-how to do proofs. Are we taking an unnecessary detour? To solve this puzzle Gentzen
-invented the sequent calculus to  
+how to do proofs. Are we taking an unnecessary detour? To solve this Gentzen
+invented the sequent calculus to prove there is a shortest proof.
+
 
 
 > We shall describe a new formalization of predicate calculus with
