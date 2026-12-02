@@ -3,6 +3,8 @@ title: Simple Unified Model
 author: Keith A. Lewis
 email: kal@kalx.net
 classoption: fleqn
+abstract: Trading strategies create synthetic market instruments
+    where values correspond to prices and amounts correspond to cash flows.
 header-includes:
 - \pagenumbering{gobble}
 ---
@@ -11,10 +13,8 @@ header-includes:
 \newcommand\RR{\bs{R}}
 \renewcommand\AA{\mathcal{A}}
 
-# Simple Unified Model
-
 Market instruments have prices and cash flows. 
-Trading market instruments results in values and amounts
+Trading of market instruments results in values and amounts
 in a trading account.
 
 > Trading strategies create synthetic market instruments
@@ -22,7 +22,7 @@ where values correspond to prices and amounts correspond to cash flows.
 
 This is the key to understanding how to value, hedge, and manage the
 risk of derivative securities. The Simple Unified Model can
-also be applied to analyzing _any_ collection of instruments
+also be applied to analyzing _any_ portfolio of instruments
 in a simple, unified, and mathematically rigorous model
 of market instruments.
 
@@ -145,3 +145,5 @@ where $M_t = M_u|_{\mathcal{A}_t}$, $t \le u$ and
 $$
 \tag{3}	X_t D_t = X_0 M_t - \sum_{s \le t} C_s D_s.
 $$
+
+## References
