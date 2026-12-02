@@ -1,9 +1,30 @@
 ---
 title: Metamath
 author: Keith A. Lewis
+abstract: Abeunt studia in mores.
 ---
+\newcommand\implies{\rightarrow}
 
 [Metamath](https://us.metamath.org/downloads/finiteaxiom.pdf)
+
+Metamath formalizes the syntax of languages having a finite number of non-logical symbols
+and a notion of equality. It replaces the tricky notion of bound and unbound variables with
+a simple explicit notion of variable _independence_ more amenable to computer implementation.
+
+## Propositional Calculus
+
+[@Bol1854] showed how to reduce Aristotelian logic to calculation thus laying the
+foundations for computer science. It uses _propositional variables_: symbols for
+statements that can only be either "true" or "false."
+
+```
+    wff ::= <variable>
+          | '¬' <wff>
+          | '→' <wff> <wff>
+```
+where a _variable_ is any character other than $\neg$ and $\implies$.
+
+Well formed formula is a _variable_, negation  $\neg a$, or implication $\implies a b$.
 
 [@Gen1935] invented Natural Deduction to formalize proofs.
 Every mathematical system has axioms that are assumed to be true and rules
@@ -24,7 +45,7 @@ invented the sequent calculus to prove there is a shortest proof.
 equality that is finitely axiomatized when the number of nonlogical
 symbols in the language is finite. Finite axiomatization is achieved
 by treating what are ordinarily thought of as metavariables as the
-primitive variables of the system and pro viding inference rules to
+primitive variables of the system and providing inference rules to
 manipulate these directly. We then show how to map a subset of the
 resulting “metatheorems” directly into the theorems of traditional
 predicate calculus and show that this mapping is complete. (However, not
