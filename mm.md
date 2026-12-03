@@ -7,9 +7,18 @@ abstract: Abeunt studia in mores.
 
 [Metamath](https://us.metamath.org/downloads/finiteaxiom.pdf)
 
-Metamath formalizes the syntax of languages having a finite number of non-logical symbols
-and a notion of equality. It replaces the tricky notion of bound and unbound variables with
-a simple explicit notion of variable _independence_ more amenable to computer implementation.
+Metamath formalizes the syntax of languages having a finite number of
+non-logical symbols and a notion of equality. It replaces the tricky
+notion of bound and unbound variables with a simple explicit notion of
+_variable independence_ that is more amenable to computer implementation
+than Hintikka's [independence friendly logic](https://plato.stanford.edu/entries/logic-if/).
+
+It completely describes how to distinguish syntax, the rules for what is permissible to write,
+from their semantics, what human beings can understand as their meaning.
+
+## Boolean Algebra
+
+George Boole considered the problem of reducing common language to mathematical calculation.
 
 ## Propositional Calculus
 
