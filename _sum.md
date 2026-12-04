@@ -5,13 +5,12 @@ email: kal@kalx.net
 classoption: fleqn
 abstract: Trading strategies create synthetic market instruments
     where values correspond to prices and amounts correspond to cash flows.
-header-includes:
-- \pagenumbering{gobble}
 ---
 
 \newcommand\bs[1]{\boldsymbol{{#1}}}
 \newcommand\RR{\bs{R}}
 \renewcommand\AA{\mathcal{A}}
+\renewcommand\BB{\mathcal{B}}
 
 Market instruments have prices and cash flows. 
 Trading of market instruments results in values and amounts
@@ -36,23 +35,20 @@ effect prices and the cash flows occurring (or not) in the event of default.
 
 The Simple Unified Model can incorporate all these fiddly details, but first you
 must understand what a sample space and partial information are.
-A _sample space_ $\Omega$ is a set of all possible outcomes and
+A _sample space_ $\Omega$ is the set of all possible outcomes
+under consideration and
 _partial information_ is a partition of a sample space into
 pairwise disjoint subsets.
+We say a partition $\AA$ is a _refinement_ of a partion $\BB$
+if every element of $\BB$ is a union of elements in $\AA$.
+
 Complete information is knowing which element of the sample space occurred.
 This corresponds to the partition of singletons ${\{\{\omega\}\mid\omega\in\Omega\}}$.
 No information is knowing only $\omega\in\Omega$. This corresponds
 to the singleton partition $\{\Omega\}$. Partial information is knowing
 which subset in the partition $\omega$ belongs to.
 
-For example, the possible outcomes of rolling a six-sided die are ${\{1,2,3,4,5,6\}}$.
-The partition ${\{\{1,3,5\},\{2,4,6\}\}}$ represents the partial information of
-knowing whether the roll was even or odd.
-Another example is ${\Omega = [0,1)}$. The partition ${\{[0,1/2),[1/2,1)\}}$ represents
-knowing the first digit of the base-2 representation of $\omega\in\Omega$.
 
-__Exercise__. _Show the partition ${\{[j/2^n, (j+1)/2^n)\mid 0\le j < 2^n\}}$
-represents knowing the first $n$ digits of the base-2 representation of ${\omega\in\Omega}$_.
 
 [@Ros1978] showed how to replace the probabilistic [@BlaSch1973] and
 [@Mer1973] models with a purely geometric model. There is no need for
@@ -74,13 +70,24 @@ be the sample space of possible outcomes, and $(\AA_t)_{t\in T}$
 be partitions of $\Omega$ representing information available at time
 $t\in T$.
 
-For example, in the Black-Scholes/Merton model for a bond
-and stock $T = [0,\infty)$ and ${\Omega = \{\omega\colon
-[0,\infty)\to\RR^2\mid\omega\text{ is continuous}\}}$ are the bond and
-stock price trajectories.
-We write ${\omega(t) = (R_t(\omega), S_t(\omega))}$
-where $R_t$ is the bond price and $S_t$ is the stock price at time $t\in T$
-if $\omega\in\Omega$ occurs.
+__Exercise__. _Show if $\AA$ is a finite algebra of sets on $\Omega$ then the
+atoms of $\AA$ partition $\Omega$_.
+
+_Hint_: $A\in\AA$ is an _atom_ if $B\subseteq A$ and $B\in\AA$ imply $B = \emptyset$
+or $B = A$. Show ${A_\omega = \cap\{A\in\AA\mid\omega\in A\}}$ is an atom for $\omega\in\Omega$.
+
+In measure theory a function $X\colon\Omega\to\RR$ is $\AA$-_measurable_ if and only if
+$X^{-1}((-\infty, x])\in\AA$ for all $x\in\RR$.
+
+__Exercise__. _Show if $\AA$ is a finite algebra then $X\colon\Omega\to\RR$ is
+$\AA$-measurable if and only if it is constant on atoms of $\AA$_.
+
+In this case $X\colon\AA\to\RR$ _is_ a function on the atoms.
+
+A _stopping time_ is a function $\tau\colon\AA\to [0,\infty)$
+where $\{\tau = t\}$ is a union of atoms in $\AA_t$.
+
+### Market
 
 Instrument _prices_ are functions ${X_t\colon\AA_t\to\RR^I}$ and
 the cash flows associated with holding an instrument are functions
@@ -104,19 +111,13 @@ $X_t = (R_t, S_t) = (e^{\rho t}, s e^{\rho t + \sigma B_t - \sigma^2 t/2})$
 can be parameterised by $M_t = (1, e^{\sigma B_t - \sigma^2 t/2})P$
 and $D_t = e^{-\rho t}P$, where $(B_t)$ is Brownian motion under Wiener measure $P$.
 
-## Market
+### Trading
 
-$X_t$ - prices at time $t$ indexed by instruments  
-$C_t$ - discrete cash flows at time $t$ indexed by instruments  
-E.g., stock dividends, bond coupons, futures margin adjustments.
-
-## Trading
-
-$(\tau_j, \Gamma_j)$ - times and trades indexed by instruments with $\tau_0 < \cdots < \tau_n$  
+A trading strategy $(\tau_j, \Gamma_j)$ - times and trades indexed by instruments with $\tau_0 < \cdots < \tau_n$  
 $\Delta_t$ - trades accumulate to a position $\Delta_t = \sum_{\tau_j < t} \Gamma_j = \sum_{s < t} \Gamma_s$  
 It takes some time for a trade to settle into a position.
 
-## Accounting
+### Accounting
 
 $V_t = (\Delta_t + \Gamma_t)\cdot X_t$ - value (mark-to-market)  at time $t$  
 $A_t = \Delta_t\cdot C_t - \Gamma_t\cdot X_t$ - amount deposited in trading account at time $t$  
