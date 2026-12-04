@@ -19,6 +19,18 @@ from their semantics, what human beings can understand as their meaning.
 ## Boolean Algebra
 
 George Boole considered the problem of reducing common language to mathematical calculation.
+Before set theory of Frege, Russell.
+
+Foreshadowed the notion of class, $X$, $Y$, ...  
+Selecting from a class $x$, $y$, ...  
+Select x from X?  
+x = x1
+xx = x  
+xy = yx
+x + x = x
+x + y = y + x
+0 = x0
+x(y + z) = xy + xz
 
 ## Propositional Calculus
 
