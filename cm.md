@@ -11,7 +11,7 @@ abstract: European option payoffs can be replicated with cash, a forward, and a 
 
 The Carr-Madan formula is
 $$
-	f(x) = f(a) + f'(a)(x - a) + \int_0^a (k - x)^+ f''(k)\,dk
+\tag{1}	f(x) = f(a) + f'(a)(x - a) + \int_0^a (k - x)^+ f''(k)\,dk
 	+ \int_a^\infty (x - k)^+ f''(k)\,dk
 $$
 for $f\colon[0,\infty)\to\RR$ when $f''$ is integrable and $x,a\ge0$.

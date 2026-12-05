@@ -4,7 +4,7 @@ author: Keith A. Lewis
 email: kal@kalx.net
 classoption: fleqn
 abstract: Trading strategies create synthetic market instruments
-    where values correspond to prices and amounts correspond to cash flows.
+    where trading values and amounts correspond to instrument prices and cash flows.
 ---
 
 \newcommand\bs[1]{\boldsymbol{{#1}}}
