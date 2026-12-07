@@ -4,7 +4,8 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>_sum</title>
+  <meta name="author" content="Keith A. Lewis" />
+  <title>Simple Unified Model</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -20,9 +21,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <link rel="stylesheet" href="math.css" />
-  
   <script defer=""
   src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
@@ -43,6 +62,16 @@
   href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css" />
 </head>
 <body>
+<header id="title-block-header">
+<h1 class="title">Simple Unified Model</h1>
+<p class="author">Keith A. Lewis</p>
+<p class="date">Dec 4, 2026</p>
+<div class="abstract">
+<div class="abstract-title">Abstract</div>
+Trading strategies create synthetic market instruments where values
+correspond to prices and amounts correspond to cash flows.
+</div>
+</header>
 <nav id="TOC" role="doc-toc">
 <ul>
 <li><a href="#simple-unified-model" id="toc-simple-unified-model">Simple
@@ -51,46 +80,156 @@ Unified Model</a>
 <li><a href="#market" id="toc-market">Market</a></li>
 <li><a href="#trading" id="toc-trading">Trading</a></li>
 <li><a href="#accounting" id="toc-accounting">Accounting</a></li>
+</ul></li>
 <li><a href="#arbitrage" id="toc-arbitrage">Arbitrage</a></li>
 <li><a href="#fundamental-theorem-of-asset-pricing"
 id="toc-fundamental-theorem-of-asset-pricing">Fundamental Theorem of
 Asset Pricing</a></li>
-</ul></li>
+<li><a href="#references" id="toc-references">References</a></li>
 </ul>
 </nav>
-<!--
-title: Simple Unified Model
-author: Keith A. Lewis
-email: kal@kalx.net
--->
-<section id="simple-unified-model" class="level1">
-<h1>Simple Unified Model</h1>
-<section id="market" class="level2">
-<h2>Market</h2>
-<p><span class="math inline">X_t</span> - prices at time <span
-class="math inline">t</span> indexed by instruments<br />
-<span class="math inline">C_t</span> - discrete cash flows at time <span
-class="math inline">t</span> indexed by instruments<br />
-E.g., stock dividends, bond coupons, futures margin adjustments.</p>
+<p>Market instruments have prices and cash flows. Trading of market
+instruments results in values and amounts in a trading account.</p>
+<blockquote>
+<p>Trading strategies create synthetic market instruments where values
+correspond to prices and amounts correspond to cash flows.</p>
+</blockquote>
+<p>This is the key to understanding how to value, hedge, and manage the
+risk of derivative securities. The Simple Unified Model can also be
+applied to analyzing <em>any</em> portfolio of instruments in a simple,
+unified, and mathematically rigorous model of market instruments.</p>
+<p>We ignore, as is customary in mathematical finance, fiddly but
+important details involved with setting up a trading account and the
+mechanics of executing trades. And the fact prices and cash flows are
+integer multiples of minimum trading increments. Or trading limits such
+as no short selling and the fact every instrument has a finite float.
+Not to mention counterparty credit issues and collateral agreements that
+effect prices and the cash flows occurring (or not) in the event of
+default.</p>
+<p>The Simple Unified Model can incorporate all these fiddly details,
+but first you must understand what a sample space and partial
+information are. A <em>sample space</em> <span
+class="math inline">\Omega</span> is the set of all possible outcomes
+under consideration and <em>partial information</em> is a partition of a
+sample space into pairwise disjoint subsets. We say a partition <span
+class="math inline">\mathcal{A}</span> is a <em>refinement</em> of a
+partion <span class="math inline">\mathcal{B}</span> if every element of
+<span class="math inline">\mathcal{B}</span> is a union of elements in
+<span class="math inline">\mathcal{A}</span>.</p>
+<p>Complete information is knowing which element of the sample space
+occurred. This corresponds to the partition of singletons <span
+class="math inline">{\{\{\omega\}\mid\omega\in\Omega\}}</span>. No
+information is knowing only <span
+class="math inline">\omega\in\Omega</span>. This corresponds to the
+singleton partition <span class="math inline">\{\Omega\}</span>. Partial
+information is knowing which subset in the partition <span
+class="math inline">\omega</span> belongs to.</p>
+<p><span class="citation" data-cites="Ros1978">(<a href="#ref-Ros1978"
+role="doc-biblioref">Ross 1978</a>)</span> showed how to replace the
+probabilistic <span class="citation" data-cites="BlaSch1973">(<a
+href="#ref-BlaSch1973" role="doc-biblioref">Black and Scholes
+1973</a>)</span> and <span class="citation" data-cites="Mer1973">(<a
+href="#ref-Mer1973" role="doc-biblioref">Merton 1973</a>)</span> models
+with a purely geometric model. There is no need for Ito processes,
+partial differential equations, much less ill-defined assumptions of
+market equilibrium. Positive measures having mass 1 make a showing, but
+it is a category error to assume they are the probability of anything.
+They are only used to indicate a point belongs to a convex set. Positive
+measures are used to show a point belongs to a cone.</p>
+<section id="simple-unified-model" class="level2">
+<h2>Simple Unified Model</h2>
+<p>Classical Mathematical Finance posits there is a sample space <span
+class="math inline">\Omega</span> of all possible outcomes, a positive
+measure with mass 1 <span class="math inline">P</span>, and a filtration
+of <span class="math inline">\sigma</span>-algebras <span
+class="math inline">(\mathcal{A}_t)</span></p>
+<p>There is a simple unified model that puts Ross’s model on a rigorous
+mathematical foundation. Let <span class="math inline">T</span> be the
+set of trading times, <span class="math inline">\Omega</span> be the
+sample space of possible outcomes, and <span
+class="math inline">(\mathcal{A}_t)_{t\in T}</span> be partitions of
+<span class="math inline">\Omega</span> representing information
+available at time <span class="math inline">t\in T</span>.</p>
+<p><strong>Exercise</strong>. <em>Show if <span
+class="math inline">\mathcal{A}</span> is a finite algebra of sets on
+<span class="math inline">\Omega</span> then the atoms of <span
+class="math inline">\mathcal{A}</span> partition <span
+class="math inline">\Omega</span></em>.</p>
+<p><em>Hint</em>: <span class="math inline">A\in\mathcal{A}</span> is an
+<em>atom</em> if <span class="math inline">B\subseteq A</span> and <span
+class="math inline">B\in\mathcal{A}</span> imply <span
+class="math inline">B = \emptyset</span> or <span class="math inline">B
+= A</span>. Show <span class="math inline">{A_\omega =
+\cap\{A\in\mathcal{A}\mid\omega\in A\}}</span> is an atom for <span
+class="math inline">\omega\in\Omega</span>.</p>
+<p>In measure theory a function <span
+class="math inline">X\colon\Omega\to\boldsymbol{{R}}</span> is <span
+class="math inline">\mathcal{A}</span>-<em>measurable</em> if and only
+if <span class="math inline">X^{-1}((-\infty, x])\in\mathcal{A}</span>
+for all <span class="math inline">x\in\boldsymbol{{R}}</span>.</p>
+<p><strong>Exercise</strong>. <em>Show if <span
+class="math inline">\mathcal{A}</span> is a finite algebra then <span
+class="math inline">X\colon\Omega\to\boldsymbol{{R}}</span> is <span
+class="math inline">\mathcal{A}</span>-measurable if and only if it is
+constant on atoms of <span
+class="math inline">\mathcal{A}</span></em>.</p>
+<p>In this case <span
+class="math inline">X\colon\mathcal{A}\to\boldsymbol{{R}}</span>
+<em>is</em> a function on the atoms.</p>
+<p>A <em>stopping time</em> is a function <span
+class="math inline">\tau\colon\mathcal{A}\to [0,\infty)</span> where
+<span class="math inline">\{\tau = t\}</span> is a union of atoms in
+<span class="math inline">\mathcal{A}_t</span>.</p>
+<section id="market" class="level3">
+<h3>Market</h3>
+<p>Instrument <em>prices</em> are functions <span
+class="math inline">{X_t\colon\mathcal{A}_t\to\boldsymbol{{R}}^I}</span>
+and the cash flows associated with holding an instrument are functions
+<span
+class="math inline">{C_t\colon\mathcal{A}_t\to\boldsymbol{{R}}^I}</span>
+where <span class="math inline">{\boldsymbol{{R}}^I = \{x\colon
+I\to\boldsymbol{{R}}\}}</span> is the vector space of functions from
+<span class="math inline">I</span> to the real numbers <span
+class="math inline">\boldsymbol{{R}}</span>.</p>
+<p>Except at a finite number of times, <span class="math inline">C_t =
+0</span>. Stocks have dividends, bonds have coupons, futures pay
+periodic changes in futures quotes and always have price zero. Zero
+coupon bonds have a single unit cash flow at maturity. European options
+have a cash flow at expiration that is a contractually specified
+function of the underlying.</p>
+<p>Every arbitrage-free model of prices and cash flows has the
+parameterization <span class="math display">
+    X_t D_t = X_0 M_t - \sum_{s\le t} C_s D_s
+</span> where <span class="math inline">(M_t)_{t\in T}</span> is a
+martingale measure and <span class="math inline">(D_t)_{t\in T}</span>
+are positive measures.</p>
+<p>For example, the Black-Scholes/Merton model for a bond and a stock
+with no dividends, <span class="math inline">X_t = (R_t, S_t) = (e^{\rho
+t}, s e^{\rho t + \sigma B_t - \sigma^2 t/2})</span> can be
+parameterised by <span class="math inline">M_t = (1, e^{\sigma B_t -
+\sigma^2 t/2})P</span> and <span class="math inline">D_t = e^{-\rho
+t}P</span>, where <span class="math inline">(B_t)</span> is Brownian
+motion under Wiener measure <span class="math inline">P</span>.</p>
 </section>
-<section id="trading" class="level2">
-<h2>Trading</h2>
-<p><span class="math inline">(\tau_j, \Gamma_j)</span> - times and
-trades indexed by instruments with <span class="math inline">\tau_0 &lt;
-\cdots &lt; \tau_n</span><br />
+<section id="trading" class="level3">
+<h3>Trading</h3>
+<p>A trading strategy <span class="math inline">(\tau_j,
+\Gamma_j)</span> - times and trades indexed by instruments with <span
+class="math inline">\tau_0 &lt; \cdots &lt; \tau_n</span><br />
 <span class="math inline">\Delta_t</span> - trades accumulate to a
 position <span class="math inline">\Delta_t = \sum_{\tau_j &lt; t}
 \Gamma_j = \sum_{s &lt; t} \Gamma_s</span><br />
 It takes some time for a trade to settle into a position.</p>
 </section>
-<section id="accounting" class="level2">
-<h2>Accounting</h2>
+<section id="accounting" class="level3">
+<h3>Accounting</h3>
 <p><span class="math inline">V_t = (\Delta_t + \Gamma_t)\cdot X_t</span>
 - value (mark-to-market) at time <span
 class="math inline">t</span><br />
 <span class="math inline">A_t = \Delta_t\cdot C_t - \Gamma_t\cdot
 X_t</span> - amount deposited in trading account at time <span
 class="math inline">t</span></p>
+</section>
 </section>
 <section id="arbitrage" class="level2">
 <h2>Arbitrage</h2>
@@ -125,6 +264,29 @@ class="math inline">t \le u</span> and <span class="math display">
 \tag{3} X_t D_t = X_0 M_t - \sum_{s \le t} C_s D_s.
 </span></p>
 </section>
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-BlaSch1973" class="csl-entry" role="listitem">
+Black, Fischer, and Myron Scholes. 1973. <span>“The Pricing of Options
+and Corporate Liabilities.”</span> <em>Journal of Political Economy</em>
+81 (3): 637–54. <a
+href="http://www.jstor.org/stable/1831029">http://www.jstor.org/stable/1831029</a>.
+</div>
+<div id="ref-Mer1973" class="csl-entry" role="listitem">
+Merton, Robert C. 1973. <span>“Theory of Rational Option
+Pricing.”</span> <em>Bell Journal of Economics and Management
+Science</em> 4 (1): 141–83. <a
+href="https://www.jstor.org/stable/3003143">https://www.jstor.org/stable/3003143</a>.
+</div>
+<div id="ref-Ros1978" class="csl-entry" role="listitem">
+Ross, Stephen A. 1978. <span>“A Simple Approach to the Valuation of
+Risky Streams.”</span> <em>The Journal of Business</em> 51 (3): 453–75.
+<a
+href="https://www.jstor.org/stable/2352277">https://www.jstor.org/stable/2352277</a>.
+</div>
+</div>
 </section>
 </body>
 </html>

@@ -21,26 +21,7 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    /* CSS for citations */
-    div.csl-bib-body { }
-    div.csl-entry {
-      clear: both;
-    }
-    .hanging-indent div.csl-entry {
-      margin-left:2em;
-      text-indent:-2em;
-    }
-    div.csl-left-margin {
-      min-width:2em;
-      float:left;
-    }
-    div.csl-right-inline {
-      margin-left:2em;
-      padding-left:1em;
-    }
-    div.csl-indent {
-      margin-left: 2em;
-    }  </style>
+  </style>
   <link rel="stylesheet" href="math.css" />
   
   <script defer=""
@@ -66,45 +47,49 @@
 <header id="title-block-header">
 <h1 class="title">Vector Space Speed Run</h1>
 <p class="author">Keith A. Lewis</p>
-<p class="date">Nov 4, 2026</p>
+<p class="date">Nov 22, 2026</p>
 </header>
-<p>https://wikihack.netlify.app/a/1451/apl-programming-language</p>
-<p>Karpathy</p>
-<p>Fasten your seatbelt.</p>
-<p>If you don’t know what a vector space is, just assume it is the set
-of <span class="math inline">n</span>-tuples <span
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#todo" id="toc-todo">TODO</a></li>
+</ul>
+</nav>
+<p>I assume you are familiar with the vector space of <span
+class="math inline">n</span>-tuples <span
 class="math inline">{\boldsymbol{{R}}^n = \{\boldsymbol{{x}} =
 (x_1,\ldots,x_n)\mid x_j\in\boldsymbol{{R}}, 1\le j\le n\}}</span> where
 <span class="math inline">\boldsymbol{{R}}</span> is the <em>field</em>
-of <em>real numbers</em>. We use bold face <span
-class="math inline">\boldsymbol{{x}}</span> to indicate a vector tuple.
-Any field will do, e.g., the <em>complex numbers</em> <span
+of <em>real numbers</em>. Any field<a href="#fn1" class="footnote-ref"
+id="fnref1" role="doc-noteref"><sup>1</sup></a> will do, e.g., the
+<em>complex numbers</em> <span
 class="math inline">\boldsymbol{{C}}</span> or <em>finite fields</em>
 <span class="math inline">{\boldsymbol{{Z}}_p =
 \boldsymbol{{Z}}/p\boldsymbol{{Z}}}</span> of integers modulo a prime
 number <span class="math inline">p</span>. We will use <span
-class="math inline">\boldsymbol{{F}}</span> to denote any field.</p>
+class="math inline">\boldsymbol{{F}}</span> to denote an arbitrary
+field.</p>
 <p>Vector spaces have a <em>scalar multiplication</em> and <em>vector
 addition</em>. For <span class="math inline">a\in\boldsymbol{{F}}</span>
 and <span
 class="math inline">\boldsymbol{{x}},\boldsymbol{{y}}\in\boldsymbol{{F}}^n</span>
-the scalar multiplication is <span class="math inline">a(x_i) =
-(ax_i)</span> and the vector addition is <span
-class="math inline">(\boldsymbol{{x}} + \boldsymbol{{y}})_i = x_i +
-y_i</span>, <span class="math inline">1\le i\le n</span>.</p>
+the scalar multiplication and vector addition are defined
+<em>pointwise</em> by <span class="math inline">(a\boldsymbol{{x}})_i =
+ax_i</span> and <span class="math inline">{(\boldsymbol{{x}} +
+\boldsymbol{{y}})_i = x_i + y_i}</span>, <span class="math inline">{1\le
+i\le n}</span>.</p>
 <p>A different, but equivalent, way to represent <span
 class="math inline">\boldsymbol{{F}}^n</span> is the set of all
 functions <span
 class="math inline">x\colon\{1,\ldots,n\}\to\boldsymbol{{F}}</span>
 where <span class="math inline">x_i</span> corresponds to <span
-class="math inline">x(i)</span>. There seems to be no generally accepted
-mathematical notation to distinguish them.</p>
-<p>This was figured out long ago by <span class="citation"
-data-cites="Ive1980">(<a href="#ref-Ive1980"
-role="doc-biblioref">Iverson 1980</a>)</span> when he was dissatisfied
-with the expressive power of Fortran two decades earlier. His brilliant
-APL: A Programming Language is still alive and kicking in its latest
-incarnation: kdb.</p>
+class="math inline">x(i)</span>.</p>
+<p>We now have two different, but equivalent, ways of expressing the
+underlying field <span class="math inline">\boldsymbol{{F}}</span>.</p>
+<p><strong>Exercise</strong>: Show the field <span
+class="math inline">\boldsymbol{{F}}</span> can be identified with the
+1-tuple <span class="math inline">\boldsymbol{{F}}^1 = \{\{a\}\}\mid
+a\in\boldsymbol{{F}}\}</span> and the set of all functions <span
+class="math inline">{1}\to\boldsymbol{{F}}</span>_.</p>
 <p>For any set <span class="math inline">I</span> define the <em>set
 product</em> <span class="math inline">{\Pi_I\boldsymbol{{F}}= \Pi_{i\in
 I}\boldsymbol{{F}}= \{\boldsymbol{{x}} = (x_i)\mid
@@ -114,18 +99,21 @@ I\to\boldsymbol{{F}}\}}</span> is equivalent by identifying <span
 class="math inline">x_i</span> with <span
 class="math inline">x(i)</span>, <span class="math inline">i\in
 I</span>.</p>
-<p>Let’s give an explicit name to this implicit correspondence <span
-class="math inline">\Pi =
-\Pi_{\boldsymbol{{F}},I}\colon\boldsymbol{{F}}^I\to\Pi_I\boldsymbol{{F}}</span>
-where <span class="math inline">(\Pi x)(i) = x_i</span>.</p>
+<p>Let’s give an explicit name to this implicit correspondence. <span
+class="math inline">{\Pi =
+\Pi_{\boldsymbol{{F}},I}\colon\boldsymbol{{F}}^I\to\Pi_I\boldsymbol{{F}}}</span>
+where <span class="math inline">{(\Pi x)_i = x(i)}</span>.</p>
 <p>This is our first example of a <em>linear operator</em>.</p>
 <p><strong>Exercise</strong>. <em>Show <span class="math inline">\Pi(a x
 + y) = a\Pi(x) + \Pi(y)</span></em>.</p>
-<p>Hint: This follows from the laws satisfied by the field.</p>
-<p><strong>Exercise</strong>. _Show <span class="math inline">\Pi(ax) =
-aPi(x)</span> and <span class="math inline">\Pi(x + y) = \Pi(x) +
+<p>Hint: If <span class="math inline">u,v\in\Pi_I\boldsymbol{{F}}</span>
+then <span class="math inline">u = v</span> if and only if <span
+class="math inline">u_i = v_i</span> for all <span
+class="math inline">i\in I</span>.</p>
+<p><strong>Exercise</strong>. <em>Show <span class="math inline">\Pi(ax)
+= aPi(x)</span> and <span class="math inline">\Pi(x + y) = \Pi(x) +
 \Pi(y)</span>, <span class="math inline">a\in\boldsymbol{{F}}</span>,
-<span class="math inline">x,y\in \Pi_I \boldsymbol{{F}}</span>.</p>
+<span class="math inline">x,y\in \Pi_I \boldsymbol{{F}}</span></em>.</p>
 <p><em>Hint</em>: Use <span class="math inline">\Pi(0) = 0</span> and
 <span class="math inline">1x = x</span>.</p>
 <p>If <span class="math inline">V</span> is a vector space then a subset
@@ -148,11 +136,18 @@ the <em>quotient</em> space <span class="math inline">{V/U = \{v + U\mid
 v\in V\}}</span> with scalar multiplication <span
 class="math inline">{a(v + U) = av + U}</span> and vector addition <span
 class="math inline">{(v + U) + (w + U) = (v + w) + U}</span>.</p>
+<p><strong>Exercise</strong>. <em>Show <span class="math inline">v + U =
+w + U</span> if and only if <span class="math inline">v - w\in
+U</span></em>.</p>
+<p><em>Hint</em>: If <span class="math inline">v + u = w + u&#39;</span>
+for some <span class="math inline">u, u&#39;\in U</span> then <span
+class="math inline">v - w = u&#39; - u</span>.</p>
 <p><strong>Exercise</strong>. <em>Show scalar multiplication and vector
 addition are well-defined</em>.</p>
-<p><em>Hint</em>: This means if <span class="math inline">v + U = w +
-U</span> then <span class="math inline">a(v + U) = a(w + U)</span>
-and</p>
+<p><em>Hint</em>: This means if <span class="math inline">{v + U = w +
+U}</span> then <span class="math inline">{av + U = aw + U}</span> and if
+<span class="math inline">{v&#39; + U = w&#39; + U}</span> then <span
+class="math inline">{(v + v&#39;) + U = (w + w&#39;) + U}</span>.</p>
 <p>Let <span class="math inline">{\operatorname{L}(V,W) = \{T\colon V\to
 W\mid T\text{ is linear}\}}</span> be the set of all linear operators
 from the vector space <span class="math inline">V</span> to the vector
@@ -163,23 +158,115 @@ U(v)</span>, <span class="math inline">a\in\boldsymbol{{F}}</span>,
 <span class="math inline">v\in V</span>. This is also written as <span
 class="math inline">\operatorname{Hom}(V,W)</span> for the set of
 <em>homomorphism</em>: functions that preserve the vector space
-structure.</p>
+structure. If <span class="math inline">V = W</span> we write <span
+class="math inline">\operatorname{End}(V)</span> for <span
+class="math inline">\operatorname{Hom}(V,V)</span>, the set of
+<em>endomorphisms</em> for a vectorspace to itself.</p>
 <p>The <em>kernel</em> of a linear oprator <span
 class="math inline">T\in\operatorname{L}(V,W)</span> is <span
 class="math inline">\operatorname{ker}T = \{v\in V\mid Tv = 0\}</span>
 and the <em>range</em> is <span
 class="math inline">\operatorname{ran}T\{Tv\mid v\in V\}\subseteq
 W</span>.</p>
-<p>If <span class="math inline">V = W</span> we write <span
-class="math inline">\operatorname{End}(V)</span> for <span
-class="math inline">\operatorname{Hom}(V,V)</span>, the set of
-<em>endomorphisms</em> for a vectorspace to itself.</p>
-<div id="refs" class="references csl-bib-body hanging-indent"
-role="list">
-<div id="ref-Ive1980" class="csl-entry" role="listitem">
-Iverson, Kenneth E. 1980. <span>“Notation as a Tool of Thought.”</span>
-<em>Communications of the ACM</em> 23 (8): 444–65.
-</div>
-</div>
+<section id="todo" class="level2">
+<h2>TODO</h2>
+<p><span class="math inline">\sigma\colon\nn\to\nn</span> premutation.
+<span class="math inline">\sigma(i j \ldots)</span> is <span
+class="math inline">0\to i</span>, <span class="math inline">1\to
+j</span>, <span class="math inline">\ldots</span>.</p>
+<p><em>Curry</em> pre <span class="math inline">,\colon(A\times B)^C\to
+A^{(B^C)}</span> by <span class="math inline">(,f(a))(b) =
+f(a,b)</span>.</p>
+<p><em>Uncurry</em> post <span class="math inline">,\colon
+A^{(B^C)}\to(A\times B)^C</span> by <span class="math inline">g,(a,b) =
+(g(a))b</span></p>
+<p><strong>Exercise</strong>. <em>Show <span class="math inline">(,f), =
+f</span> and <span class="math inline">,(g,) = g</span></em>.</p>
+<p>If <span class="math inline">J\subseteq I</span> and <span
+class="math inline">x\in\boldsymbol{{F}}^I</span> then <span
+class="math inline">x(J)\colon\boldsymbol{{F}}^I\to\boldsymbol{{F}}^J</span></p>
+<p><span class="math inline">()\colon\boldsymbol{{F}}^I\times
+2^I\to\boldsymbol{{F}}^J</span> by <span class="math inline">()(x,J) =
+x(J)</span> with <span class="math inline">x(J)(j) = x(j)</span>, <span
+class="math inline">j\in J</span>.</p>
+<p><span class="math inline">R</span> a relation on <span
+class="math inline">\boldsymbol{{F}}</span> then <span
+class="math inline">R\colon\boldsymbol{{F}}^I\times\boldsymbol{{F}}^I\to\boldsymbol{{B}}^I</span>
+is defined by <span class="math inline">(x R y)(i) = x(i) R y(i)</span>
+for <span class="math inline">i\in I</span>.</p>
+<p><em>mask</em>/<em>replicate</em> <span
+class="math inline">/\colon\boldsymbol{{N}}^I\times\boldsymbol{{F}}^I\to\boldsymbol{{F}}^J</span>
+For <span class="math inline">m\in\boldsymbol{{N}}^I</span> and <span
+class="math inline">x\in\boldsymbol{{F}}^I</span> repeats <span
+class="math inline">x(i)</span> <span class="math inline">m(i)</span>
+times.</p>
+<p><span class="math inline">\boldsymbol{{F}}^{I_\le}</span></p>
+<p>https://wikihack.netlify.app/a/1451/apl-programming-language</p>
+<p>Karpathy</p>
+<p><span class="math inline">\boldsymbol{{F}}^n</span> and <span
+class="math inline">\boldsymbol{{F}}^{\boldsymbol{{n}}}</span></p>
+<p>Replace <span class="math inline">\boldsymbol{{n}}</span> by any
+index set <span class="math inline">I</span>. <span
+class="math inline">\boldsymbol{{F}}^I</span> for any index set <span
+class="math inline">I</span>. <span
+class="math inline">\Pi_I\boldsymbol{{F}}</span>.</p>
+<p>Products have <em>projections</em>.<br />
+<span class="math inline">\pi_i\colon\Pi_I\boldsymbol{{F}}</span> by
+<span class="math inline">\pi_i(x_1,\ldots,x_n) = x_i</span>
+projections.</p>
+<p>How do we write this without dots?<br />
+Products are mathematically problematical.</p>
+<p>Aside: <span class="math inline">(a,b) = \{\{a\},\{a,b\}\}</span></p>
+<p><span class="math inline">\pi_A\colon A\times B\to A</span>, <span
+class="math inline">\pi_B\colon A\times B\to B</span>.<br />
+If <span class="math inline">p_A\colon C\to A</span> and <span
+class="math inline">p_B\colon C\to B</span> then there exists <span
+class="math inline">p\colon C\to A\times B</span> with <span
+class="math inline">p_A = \pi_A p</span> and <span
+class="math inline">p_B = \pi_B p</span>.</p>
+<p>Exercise. Any set with this property is isomorphic to the
+product.</p>
+<p>Exercise. <span class="math inline">x = y</span> if and only if <span
+class="math inline">\pi_i(x) = \pi_i(y)</span> for all <span
+class="math inline">i\in I</span>.</p>
+<p>Hint: Use abstract definition???</p>
+<p>Set exponentials have <em>evaluations</em>.<br />
+<span
+class="math inline">e_i\colon\boldsymbol{{F}}^I\to\boldsymbol{{F}}</span>
+by <span class="math inline">e_i(x) = x(i)</span>.</p>
+<p>Exercise. <span class="math inline">x = y</span> iff <span
+class="math inline">e_i(x) = e_i(y)</span> for all <span
+class="math inline">i\in I</span>.</p>
+<p>Hint: This is just function equality.</p>
+<p>One reason to prefer exp to prod.</p>
+<p>Define <span
+class="math inline">\Pi_I\colon\boldsymbol{{F}}^I\to\Pi_{i\in
+I}\boldsymbol{{F}}</span> by <span class="math inline">\pi_i\Pi_I =
+e_i</span> on <span class="math inline">\boldsymbol{{F}}^I</span>.</p>
+<p>Exercise: <span class="math inline">x = \sum_i x(i) e_i</span>.</p>
+<p>span, independent</p>
+<p>Euclidean norm. Sup-norm, <span class="math inline">p</span>-norm
+<span class="math inline">(\boldsymbol{{F}}^I)_p</span> ?</p>
+<p>Every norm gives same topology. <span class="math inline">x_n\to
+x</span> on one topology implies all topologies..</p>
+<p><span class="math inline">\|x\|_1 \le \|x\|_p \le
+\|x\|_\infty</span>.</p>
+<p><span class="math inline">(\boldsymbol{{F}}^I)^* \cong
+\boldsymbol{{F}}^I</span>$</p>
+<p>Define <span class="math inline">*\colon
+(\boldsymbol{{F}}^I)^*\to\boldsymbol{{F}}^I</span> by <span
+class="math inline">(*x)(i) = x(e_i)</span>.</p>
+</section>
+<aside id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Mathematicians have to pick words to describe
+mathematical objects. Richard Feynman said, “I learned very early the
+difference between knowing the name of something and knowing
+something.”<a href="#fnref1" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
 </body>
 </html>

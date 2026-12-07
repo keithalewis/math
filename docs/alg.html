@@ -5,8 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Keith A. Lewis" />
-  <meta name="dcterms.date" content="2026-05-30" />
-  <title>Algebras of Sets</title>
+  <title>Algebras</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -45,35 +44,146 @@
 </head>
 <body>
 <header id="title-block-header">
-<h1 class="title">Algebras of Sets</h1>
+<h1 class="title">Algebras</h1>
 <p class="author">Keith A. Lewis</p>
-<p class="date">May 30, 2026</p>
+<p class="date">Nov 15, 2026</p>
+<div class="abstract">
+<div class="abstract-title">Abstract</div>
+Algebras are sets with operations satisfying rules
+</div>
 </header>
-<p>If <span class="math inline">S</span> is a set then an
-<em>algebra</em> of sets on <span class="math inline">S</span> is a
-collection of subsets of <span class="math inline">S</span> that is
-closed under complement and union.</p>
-<p><strong>Exercise</strong>. <em>If <span class="math inline">A</span>
-and <span class="math inline">B</span> are in an algebra, then so is
-their intersection</em>.</p>
-<p><em>Hint</em>: De Morgan’s laws.</p>
-<p>If <span class="math inline">\mathcal{A}</span> is an algebra of sets
-on <span class="math inline">S</span> and <span class="math inline">s\in
-S</span> let <span class="math inline">[s] = \cap\{A\in\mathcal{A}\mid
-s\in A\}</span> be the intersecton of all sets in the algebra that
-contain <span class="math inline">s</span>. Define <span
-class="math inline">[\mathcal{A}] = \{[s]\mid s\in S\}</span>.</p>
-<p><strong>Exercise</strong>. <em>If <span
-class="math inline">\mathcal{A}</span> is finite show <span
-class="math inline">[\mathcal{A}]</span> is a partition of <span
-class="math inline">S</span></em>.</p>
-<p><em>Hint</em>. If <span class="math inline">s\in S</span> then <span
-class="math inline">s\in[s]</span> so <span
-class="math inline">\cup_{s\in S}[s] = S</span>. If <span
-class="math inline">[s] \cap [t]</span> is not empty then it belongs to
-<span class="math inline">\mathcal{A}</span>. Since <span
-class="math inline">s</span> belongs to the intersection it must be a
-superset of <span class="math inline">[s]</span>, likewise for <span
-class="math inline">t</span>. Hence</p>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#binary-operation" id="toc-binary-operation">Binary
+Operation</a></li>
+<li><a href="#semigroup" id="toc-semigroup">Semigroup</a></li>
+<li><a href="#monoid" id="toc-monoid">Monoid</a></li>
+<li><a href="#group" id="toc-group">Group</a></li>
+<li><a href="#ring" id="toc-ring">Ring</a></li>
+<li><a href="#domains" id="toc-domains">Domains</a>
+<ul>
+<li><a href="#integral-domain" id="toc-integral-domain">Integral
+Domain</a></li>
+<li><a href="#principle-ideal-domain"
+id="toc-principle-ideal-domain">Principle Ideal Domain</a></li>
+<li><a href="#unique-factorization-domain"
+id="toc-unique-factorization-domain">Unique Factorization
+Domain</a></li>
+</ul></li>
+<li><a href="#field" id="toc-field">Field</a></li>
+<li><a href="#module" id="toc-module">Module</a></li>
+<li><a href="#vector-space" id="toc-vector-space">Vector Space</a></li>
+</ul>
+</nav>
+<p>An <em>algebra</em> is a set with operations that satisfy rules. A
+<em>homomorphism</em> is a function from an algebra to an algebra that
+respects the algebraic rules. An <em>isomorphism</em> is a one-to-one
+and onto (bijective) homomorphism. The game mathemeticians like to play
+is finding a simple way to classify algebras up to isomorphism.</p>
+<p>Vector spaces are a mathematical sweet spot. Two vector spaces are
+isomorphic if and only if they have the same dimension. The only thing
+simpler is sets: they are isomorphic if and only if they have the same
+number of element.</p>
+<!--
+These two things are related.
+-->
+<section id="binary-operation" class="level2">
+<h2>Binary Operation</h2>
+<p>A <em>binary operation</em> on a set <span
+class="math inline">S</span> is a function <span
+class="math inline">m\colon S\times S\to S</span>.</p>
+<p>It is <em>commutative</em>/<em>abelian</em> if <span
+class="math inline">m(a,b) = m(b,a)</span> for <span
+class="math inline">a,b\in S</span>.</p>
+</section>
+<section id="semigroup" class="level2">
+<h2>Semigroup</h2>
+<p>A <em>semigroup</em> is a set with an associative binary operation:
+<span class="math inline">m\colons S\times S\to S</span> with <span
+class="math inline">m(m(a,b)c) = m(a,m(b,c))</span>.</p>
+<p>Writing <span class="math inline">ab</span> for <span
+class="math inline">m(a,b)</span> gives <span class="math inline">(ab)c
+= a(bc)</span> so <span class="math inline">abc</span> has a unique
+reading.</p>
+<p>Map-Reduce</p>
+</section>
+<section id="monoid" class="level2">
+<h2>Monoid</h2>
+<p>A <em>monoid</em> is a semigroup with identity. A monoid <span
+class="math inline">M</span> has identity element <span
+class="math inline">e\in M</span> satisfying <span
+class="math inline">em = m = me</span> for all <span
+class="math inline">m\in M</span>.</p>
+<p><strong>Exercise</strong>: <em>Show the identity is unique</em>.</p>
+<p><strong>Exercise</strong>: <em>If <span class="math inline">em =
+m</span> for all <span class="math inline">m\in M</span> then <span
+class="math inline">me = m</span> for all <span class="math inline">m\in
+M</span></em>.</p>
+<p>Every semigroup can be made into a monoid. Given a semigroup <span
+class="math inline">S</span> pick an element <span
+class="math inline">e\not\in S</span> and let <span
+class="math inline">M = S\cup\{e\}</span>. Define <span
+class="math inline">ab = ab</span> if <span class="math inline">a,b\in
+S</span>, <span class="math inline">ae = a</span> if <span
+class="math inline">a\in S</span>, and <span class="math inline">eb =
+b</span> if <span class="math inline">b\in S</span>. This defines <span
+class="math inline">ab</span> for all <span class="math inline">a,b\in
+M</span>.</p>
+<p><strong>Exercise</strong>: <em>Show <span
+class="math inline">M</span> is a monoid</em>.</p>
+<p><em>Hint</em>. Show the extended binary product is associative.</p>
+</section>
+<section id="group" class="level2">
+<h2>Group</h2>
+<p>A group is a monoid where every element has an <em>inverse</em>: for
+every <span class="math inline">g\in G</span> there exist <span
+class="math inline">g&#39;</span> with <span class="math inline">gg&#39;
+= e</span>.</p>
+<p><strong>Exercise</strong>: <em>Show <span
+class="math inline">g&#39;</span> is unique</em>.</p>
+<p><strong>Exercise</strong>: <em>Show if <span
+class="math inline">g&#39;g = e</span> for all <span
+class="math inline">g\in G</span></em>.</p>
+<p>The notation <span class="math inline">g&#39;</span> for the inverse
+is not standard. It is written <span class="math inline">g^{-1}</span>
+for multiplicative binary operations an <span
+class="math inline">-g</span> for additive binary operations.</p>
+</section>
+<section id="ring" class="level2">
+<h2>Ring</h2>
+<p>A <em>ring</em> is an additive abelian group, multiplicaive
+semigroup, left and right distributive <span class="math inline">a(b +
+c) = ab + ac</span> and <span class="math inline">(a + b)c = ac +
+bc</span>.</p>
+<p>Ring with unity multiplication is a monoid.</p>
+</section>
+<section id="domains" class="level2">
+<h2>Domains</h2>
+<section id="integral-domain" class="level3">
+<h3>Integral Domain</h3>
+<p>Commutative ring with identity where <span class="math inline">ab =
+0</span> implies <span class="math inline">a = 0</span> or <span
+class="math inline">b = 0</span>.</p>
+<p>Allows cancellation.</p>
+<p><strong>Exercise</strong>: <em>Show <span class="math inline">ab =
+ac</span> implies <span class="math inline">b = c</span></em>.</p>
+</section>
+<section id="principle-ideal-domain" class="level3">
+<h3>Principle Ideal Domain</h3>
+</section>
+<section id="unique-factorization-domain" class="level3">
+<h3>Unique Factorization Domain</h3>
+</section>
+</section>
+<section id="field" class="level2">
+<h2>Field</h2>
+<p>Commutative ring where multiplication is a group.</p>
+</section>
+<section id="module" class="level2">
+<h2>Module</h2>
+</section>
+<section id="vector-space" class="level2">
+<h2>Vector Space</h2>
+</section>
 </body>
 </html>

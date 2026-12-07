@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Keith A. Lewis" />
+  <title>The Dual of Probability Theory</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <link rel="stylesheet" href="math.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: true
+   });
+}}});
+  </script>
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">The Dual of Probability Theory</h1>
+<p class="author">Keith A. Lewis</p>
+<p class="date">Nov 15, 2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#boolean-algebra" id="toc-boolean-algebra">Boolean
+Algebra</a></li>
+<li><a href="#predicate-calculus" id="toc-predicate-calculus">Predicate
+Calculus</a></li>
+<li><a href="#natural-deduction" id="toc-natural-deduction">Natural
+Deduction</a></li>
+<li><a href="#probability" id="toc-probability">Probability</a>
+<ul>
+<li><a href="#algebra-of-sets" id="toc-algebra-of-sets">Algebra of
+Sets</a></li>
+</ul></li>
+<li><a href="#logical-entropy" id="toc-logical-entropy">Logical
+Entropy</a></li>
+<li><a href="#unorganized" id="toc-unorganized">Unorganized</a></li>
+</ul>
+</nav>
+<blockquote>
+<p>“Probability is to subsets as information is to partitions.”</p>
+</blockquote>
+<section id="boolean-algebra" class="level2">
+<h2>Boolean Algebra</h2>
+<p>We assume you are familiar with <span class="citation"
+data-cites="Boo1854">(<a href="#ref-Boo1854" role="doc-biblioref">Boole
+1854</a>)</span> who showed how to reduce logic to algebraic
+calculation. He generalized Aristotle’s verbal syllogisms by introducing
+variables for propositions, statements that can only be “true” or
+“false”, and specifying the rules they satisfy.</p>
+</section>
+<section id="predicate-calculus" class="level2">
+<h2>Predicate Calculus</h2>
+<p>Boolean algebra does not account for Aristotle’s use of the words
+“some” or “all”. In 1879 <span class="citation" data-cites="Fre1967">(<a
+href="#ref-Fre1967" role="doc-biblioref">Frege 1967</a>)</span>
+introduced the idea of quantifying propositions over parameters. The
+modern notation for the existential quantifier, <span
+class="math inline">\exists</span>, was invented by <span
+class="citation" data-cites="Pea1897">(<a href="#ref-Pea1897"
+role="doc-biblioref">Peano 1897</a>)</span>. <span class="citation"
+data-cites="Gen1935">(<a href="#ref-Gen1935"
+role="doc-biblioref">Gentzen 1935</a>)</span> invented the modern
+notation for the universal quantifier, <span
+class="math inline">\forall</span>.</p>
+<p>One of Peano’s most famous inventions was <em>mathematical
+induction</em>: If <span class="math inline">P(n)</span> is a
+proposition parameterized by the natural numbers <span
+class="math inline">n\in\boldsymbol{{N}}= \{0, 1, 2, \ldots\}</span>,
+<span class="math inline">P(0)</span> is true and(<span
+class="math inline">\wedge</span>) <span class="math inline">P(n)</span>
+is true implies(<span class="math inline">\Rightarrow</span>) <span
+class="math inline">P(n + 1)</span> is true then for all(<span
+class="math inline">\forall</span>) <span class="math inline">n</span>
+<span class="math inline">P(n)</span> is true. In Gentzen’s modern
+notation for the predicate calculus <span class="math display">
+    (P(0) \wedge (P(n)\Rightarrow P(n + 1)))\Rightarrow\forall n\; P(n).
+</span> <span class="citation" data-cites="Pea1888">(<a
+href="#ref-Pea1888" role="doc-biblioref">Peano 1888</a>)</span> seems to
+be the first serious mathematician to pay attention to the high school
+teacher <span class="citation" data-cites="Gra1844">(<a
+href="#ref-Gra1844" role="doc-biblioref">Grassmann 1844</a>)</span> and
+his brilliant Geometric Algebra.</p>
+<p>Two of Gentzen’s most famous inventions were natural deduction and
+the sequent calculus.</p>
+</section>
+<section id="natural-deduction" class="level2">
+<h2>Natural Deduction</h2>
+<p>The method of proof used in informal mathematics is to write down
+<em>axioms</em>, statement that are assumed to be true for a particular
+theory, then use <em>modus ponens</em>: If the propositions <span
+class="math inline">A</span> and <span class="math inline">A\Rightarrow
+B</span> are true, then <span class="math inline">B</span> is true. As
+any of us who have learned to write proofs using natural deduction, it
+is not always clear what sequence of steps are the shortest. When
+Gentzen ran into this issue he invented a new notation for proofs called
+the sequent calculus and show how to remove such detours.</p>
+</section>
+<section id="probability" class="level2">
+<h2>Probability</h2>
+<p>Boole - probability</p>
+<p><span class="citation" data-cites="Kol1931">(<a href="#ref-Kol1931"
+role="doc-biblioref">Kolmogorov 1931</a>)</span></p>
+<p>Given a sample space (set) <span class="math inline">S</span>, a
+probability measure <span class="math inline">P</span> takes subsets of
+<span class="math inline">S</span> to a number between 0 and 1. It must
+satisfy <span class="math inline">P(S) = 1</span>, <span
+class="math inline">P(A\cup B) = P(A) + P(B) - P(A\cap B)</span> for
+<span class="math inline">A,B\subseteq S</span> and <span
+class="math inline">P(\emptyset) = 0</span> where <span
+class="math inline">\emptyset = \{\}</span> is the <em>empty set</em>
+with no elements. Measures do not count things twice and the measure of
+nothing is zero.</p>
+<p><strong>Exercise</strong>: <em>Show <span class="math inline">P(A\cup
+B) = P(A) + P(B)</span> if <span class="math inline">A\cap B =
+\emptyset</span></em>.</p>
+<p><em>Hint</em>: Use <span class="math inline">P(A\cup B) = P(A) + P(B)
+- P(A\cap B)</span> and <span class="math inline">P(\emptyset) =
+0</span>.</p>
+<p>Define <em>set complement</em>, <span
+class="math inline">A&#39;</span>, of <span class="math inline">A</span>
+in <span class="math inline">S</span> to be all elements of <span
+class="math inline">S</span> that are not in <span
+class="math inline">A</span>. This is a special case of <em>set
+difference</em>, <span class="math inline">A\setminus B</span>, of all
+elements of <span class="math inline">A</span> that are not in <span
+class="math inline">B</span>.</p>
+<!--
+Algebra of indicator functions???
+-->
+<p><strong>Exercise</strong>: <em>Show if <span
+class="math inline">S</span> is finite then <span
+class="math inline">P(A) = \#A/\#S</span> is a probability measure where
+<span class="math inline">\#A</span> is the number of elements of <span
+class="math inline">A\subseteq S</span></em>.</p>
+<p>We let <span class="math inline">U_n</span> denote this uniform
+measure on the set <span class="math inline">\{1,\ldots,n\}</span>.</p>
+<section id="algebra-of-sets" class="level3">
+<h3>Algebra of Sets</h3>
+<p>An <em>algebra of sets</em> is a collection of subsets closed under
+union and complement. By DeMorgan’s Laws it is also closed under
+intersection.</p>
+<p>A <em>partition</em>, <span class="math inline">\Pi</span>, of a set
+is a collection of pairwise disjoint subsets whose union is equal to the
+set – <span class="math inline">{\Pi = \{A_i\}_{i\in I}}</span> where
+<span class="math inline">{A_i\cap A_j = \emptyset}</span> when <span
+class="math inline">{i\not=j}</span>, <span class="math inline">i,j\in
+I</span>, and <span class="math inline">{\cup_{i\in I} A_i =
+S}</span></p>
+<p>(Partial) information is represented by a <em>partition</em> Full
+information is knowing exactly which <span class="math inline">s\in
+S</span> occurred. The finest partition of singletons <span
+class="math inline">\{\{s\}\mid s\in S\}</span> represents complete
+information. The coarsest singleton partition <span
+class="math inline">\{S\}</span> represents no information. Knowing
+which <span class="math inline">i\in I</span> satisfies <span
+class="math inline">s\in A_i</span> is <em>partial information</em>.</p>
+<p>The sample space for a 6-sided die is <span class="math inline">S =
+\{1,2,3,4,5,6\}</span>. The partition <span
+class="math inline">\{\{1,3,5\},\{2,4,6\}\}</span> represents knowing if
+a roll was an odd or an even number.</p>
+<p><strong>Exercise</strong>. <em>Let <span class="math inline">S = [0,
+1)</span> and <span class="math inline">\mathcal{A}</span> be the
+partition <span class="math inline">\{[0,1/2), [1/2, 1)\}</span>. Show
+<span class="math inline">\mathcal{A}</span> represents knowing the
+first base 2 digit of <span class="math inline">s\in
+[0,1)</span></em>.</p>
+<p><em>Hint</em>: The first binary digit of <span
+class="math inline">s\in[0,1)</span> is the integer part of <span
+class="math inline">2s</span>.</p>
+<p>Uniform measure restricted to a partition.</p>
+<p>Discrete measure <span class="math inline">S = \{s_i\}</span>, <span
+class="math inline">P(\{s_i\}) = p_i</span>, <span
+class="math inline">p_i &gt; 0</span>, <span class="math inline">\sum_i
+p_i = 1</span>.</p>
+<p><span class="math inline">p_i = q_i/r_i</span> where <span
+class="math inline">q_i, r_i\in\boldsymbol{{N}}</span>.</p>
+<p>Let <span class="math inline">n =
+\operatorname{lcm}\{r_i\}</span></p>
+<p>Partition <span class="math inline">n</span> into sets <span
+class="math inline">A_i</span> of size <span class="math inline">q_i
+r_i/n</span>.</p>
+<p>Discrete (finite, rational) measure is <span
+class="math inline">U_n\mid\{A_i\}</span>.</p>
+</section>
+</section>
+<section id="logical-entropy" class="level2">
+<h2>Logical Entropy</h2>
+<p>A <em>distinction</em> is a pair <span class="math inline">i,j</span>
+with <span class="math inline">A_i\not=A_j</span>.</p>
+<p>The probability <span class="math inline">A_i</span> is distinct from
+<span class="math inline">A_j</span> is <span
+class="math inline">P(A_i\cap A_j) = 0</span>.</p>
+<p><span class="math inline">P(A_i\cap A_j) = P(A_i) P(A_j\mid A_i) =
+p_i\delta_{ij}</span>.</p>
+<p><span class="math inline">P(A_i&#39;\cup A_j&#39;) = 1 -
+P((A_i&#39;\cup A_j&#39;)&#39;) = 1 - P(A_i\cap A_j) = 1 -
+p_i\delta_{ij}</span>.</p>
+<p><span class="math inline">L(P) = \sum_i p_i(1 - p_i)</span>.</p>
+<p><span class="math inline">H(P) = -\sum_i p_i \log p_i</span>.</p>
+<p><span class="math inline">p(1 - p)</span> vs <span
+class="math inline">-p \log p</span>?</p>
+<p>both 0 at <span class="math inline">p = 0</span> and <span
+class="math inline">p = 1</span>.</p>
+<p>derivative at <span class="math inline">p = 1</span> is <span
+class="math inline">-1</span>.</p>
+<p>derivative at <span class="math inline">p = 0</span> is 1 and <span
+class="math inline">\infty</span>.</p>
+</section>
+<section id="unorganized" class="level2">
+<h2>Unorganized</h2>
+<p>Boole showed <span class="math inline">\max\{0, P(A) + P(B) - 1\} \le
+P(A\cap B) \le \min\{P(A), P(B)\}</span>.</p>
+<p><span class="math inline">P(A\cap B) = P(A) P(B\mid A) \le
+P(A)</span>.</p>
+<p><span class="math inline">P(A\cap B) = P((A&#39;\cup B&#39;)&#39;) =
+1 - P(A&#39;\cup B&#39;) = 1 - (P(A&#39;) + P(B&#39;) - P(A&#39;\cap
+B&#39;)</span>.</p>
+<p>Fréchet-Hoeffding <span class="math inline">\max\{u + v - 1, 0\} \le
+C(u,v) \le \min\{u, v\}</span>.</p>
+<p><span class="math inline">1_{A\cap B} = 1_A 1_B</span></p>
+<p><span class="math inline">1_{A\cup B} = 1_A + 1_B - 1_{A\cap
+B}</span></p>
+<p><span class="math inline">1_{A&#39;) = 1 - 1_A</span></p>
+<p>Inclusion exclusion <span class="math inline">1_{A_1\cup\cdots A_n} =
+\sum_i 1_{A_i} - \sum_{i &lt; j} 1_{A_i\cap A_j} + \sum_{i &lt; j &lt;
+k} 1_{A_i\cap A_j\cap A_k}...</span></p>
+<p>$1_A_1A_2} = 1_{A_1} + 1_{A_2} - 1_{A_1A_2}</p>
+<p><span class="math inline">1_{A_1\cup A_2\cup A_3} = 1_{A_1\cup A_2} +
+1_{A_3} - 1_{(A_1\cup A_2)\cap A_3}</span>.</p>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-Boo1854" class="csl-entry" role="listitem">
+Boole, George. 1854. <em>An Investigation of the Laws of Thought, on
+Which Are Founded the Mathematical Theories of Logic and
+Probabilities</em>. London: Walton; Maberly.
+</div>
+<div id="ref-Fre1967" class="csl-entry" role="listitem">
+Frege, Gottlob. 1967. <span>“Begriffsschrift, a Formula Language,
+Modeled Upon That of Arithmetic, for Pure Thought.”</span> In <em>From
+Frege to g<span>ö</span>del: A Source Book in Mathematical Logic,
+1879–1931</em>, edited by Jean van Heijenoort, 1–82. Cambridge, MA:
+Harvard University Press.
+</div>
+<div id="ref-Gen1935" class="csl-entry" role="listitem">
+Gentzen, Gerhard. 1935. <span>“Untersuchungen <span
+class="nocase">ü</span>ber Das Logische Schlie<span>ß</span>en.
+II.”</span> <em>Mathematische Zeitschrift</em> 39 (3): 405–31.
+</div>
+<div id="ref-Gra1844" class="csl-entry" role="listitem">
+Grassmann, Hermann Günther. 1844. <em>Die Ausdehnungslehre: Vollständig
+Und in Strenger Form Bearbeitet</em>. Leipzig: Otto Wigand.
+</div>
+<div id="ref-Kol1931" class="csl-entry" role="listitem">
+Kolmogorov, A. N. 1931. <span>“<span>Ü</span>ber Die Analytischen
+Methoden in Der Wahrscheinlichkeitsrechnung.”</span> <em>Mathematische
+Annalen</em> 104: 415–58.
+</div>
+<div id="ref-Pea1888" class="csl-entry" role="listitem">
+Peano, Giuseppe. 1888. <em>Calcolo Geometrico Secondo l’ausdehnungslehre
+Di h. Grassmann Preceduto Dalle Operazioni Della Logica Deduttiva</em>.
+Torino: Fratelli Bocca.
+</div>
+<div id="ref-Pea1897" class="csl-entry" role="listitem">
+———. 1897. <em>Formulaire de Math<span>é</span>matiques</em>. Vol. 2.
+Turin: Bocca Fr<span>è</span>res; Ch. Clausen.
+</div>
+</div>
+</section>
+</body>
+</html>

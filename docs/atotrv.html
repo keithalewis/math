@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Keith A. Lews" />
+  <title>Three Kinds of Random Variables</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <link rel="stylesheet" href="math.css" />
+  
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: true
+   });
+}}});
+  </script>
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Three Kinds of Random Variables</h1>
+<p class="author">Keith A. Lews</p>
+<p class="date">Nov 20, 2026</p>
+<div class="abstract">
+<div class="abstract-title">Abstract</div>
+Try the third kind. You’ll like it.
+</div>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#bscong-bas" id="toc-bscong-bas"><span
+class="math inline">B(S)^*\cong ba(S)</span></a></li>
+<li><a href="#algebraic-integration"
+id="toc-algebraic-integration">Algebraic Integration</a></li>
+</ul>
+</nav>
+<p>Some Wisenheimer once remarked there are two kinds of random
+variables: a “physicists” random variable and a “mathematicians” random
+variable.</p>
+<p>The physicists definition of a random variable <span
+class="math inline">X</span> is the <em>cumulative distribution
+function</em> (or <em>law</em>) <span class="math inline">F</span>
+defined by <span class="math inline">{F(x) = P(X \le x)}</span>, the
+probability <span class="math inline">X</span> is less than or equal to
+<span class="math inline">x\in\boldsymbol{{R}}</span>. Two (not
+necessarily equal) random variables with the same law have identical
+statistics – same mean, variance, mode, quantiles, etc. There is no
+statistical test that can distinguish random variables having the same
+law.</p>
+<p>The mathematicians definition specifies a <em>sample space</em> <span
+class="math inline">\Omega</span> of possible outcomes, a positive,
+countably additive measure <span class="math inline">P</span> having
+mass 1 on a <span class="math inline">\sigma</span>-algebra of sets
+<span class="math inline">\mathcal{A}</span> on <span
+class="math inline">\Omega</span>. A <em>random variable</em> is a
+function <span
+class="math inline">X\colon\Omega\to\boldsymbol{{R}}</span> that is
+<span class="math inline">\mathcal{A}</span>-measurable. Its cumulative
+distribution function is <span class="math inline">{F(x) =
+P(\{\omega\in\Omega\mid F(\omega)\le x\})}</span>.</p>
+<blockquote>
+<p>“Mathematicians are like Frenchmen: whatever you say to them they
+translate into their own language and forthwith it is something entirely
+different.” ― Johann Wolfgang von Goethe</p>
+</blockquote>
+<p>Or as my thesis advisor Scott Brown, who solved the invariant
+subspace problem for bounded normal operators on a Hilbert space, put it
+more succinctly, “There you have it, clear as mud.”</p>
+<p>How do we come up with <span class="math inline">\Omega</span>, <span
+class="math inline">P</span>, and <span
+class="math inline">\mathcal{A}</span>?</p>
+<p>This Wisenheimer points out there is a third kind: a random variable
+can also be identified with a <em>measure</em>. The random variable
+<span class="math inline">X</span> defined using a probability measure
+<span class="math inline">P</span> can be identified with the measure
+<span class="math inline">XP</span>. A function times a measure is a
+measure. Real-valued functions take elements of a set to a real number.
+Measures take subsets of a set to a number, don’t count things twice,
+and the measure of the emptyset is <span class="math inline">0</span>.
+Measures give rise to linear functionals by integration. The measure
+<span class="math inline">XP</span> gives rise to the linear functional
+<span class="math inline">{f\mapsto E[f(X)] = \int_\Omega
+f(X(\omega))\,dP(\omega)}</span> for any bounded function <span
+class="math inline">f</span>.</p>
+<section id="bscong-bas" class="level2">
+<h2><span class="math inline">B(S)^*\cong ba(S)</span></h2>
+<p>The vector space dual of bounded functions on a set is isometrically
+isomorphic to the space of bounded finitely-additive measures on <span
+class="math inline">S</span>. This means there is a one-to-one and onto
+correspondence <span class="math inline">{L\in
+B(S)^*\leftrightarrow\lambda\in ba(S)}</span> with <span
+class="math inline">{\|L\| = \|\lambda\|}</span> that preserves the
+vector space structure.</p>
+<p>Let <span class="math inline">S</span> be a set and <span
+class="math inline">B(S)</span> the set of bounded real-valued functions
+on <span class="math inline">S</span>: for every <span
+class="math inline">f\in B(S)</span> there exists <span
+class="math inline">M\in\boldsymbol{{R}}</span> with <span
+class="math inline">|f(s)|\le M</span> for all <span
+class="math inline">s\in S</span>.</p>
+<p><strong>Exercise</strong>. <em>Show if <span class="math inline">f\in
+B(S)</span> then <span class="math inline">af\in B(S)</span> for <span
+class="math inline">a\in\boldsymbol{{R}}</span></em>.</p>
+<p><em>Hint</em>: If <span class="math inline">|f|\le M</span> then
+<span class="math inline">|af|\le |a|M</span>.</p>
+<p><strong>Exercise</strong> <em>Show if <span
+class="math inline">f,g\in B(S)</span> then <span class="math inline">f
++ g\in B(S)</span></em>.</p>
+<p><em>Hint</em>: If <span class="math inline">|f| \le M</span> and
+<span class="math inline">|g| \le N</span> then <span
+class="math inline">|f + g|\le M+N</span>.</p>
+<p>The vector space dual of the set of bounded functions can be
+identified with the vector space of finitely-additive measures on <span
+class="math inline">S</span>, <span class="math inline">ba(S)</span>.
+Given a linear functional <span class="math inline">L\colon
+B(S)\to\boldsymbol{{R}}</span> in the dual define <span
+class="math inline">\lambda(E) = L(1_E)</span> for <span
+class="math inline">E\subseteq S</span>, where <span
+class="math inline">1_E(s) = 1</span> if <span class="math inline">s\in
+E</span> and 0 otherwise is the <em>indicator function</em> of <span
+class="math inline">E</span>.</p>
+<p><strong>Exercise</strong>. <em>Show <span
+class="math inline">\lambda</span> is a finitely-additive measure on
+<span class="math inline">S</span></em>.</p>
+<p><em>Hint</em>: Use <span class="math inline">1_{E\cup F} = 1_E + 1_F
+- 1_{E\cap F}</span> (measures don’t count things twice) and <span
+class="math inline">1_\emptyset = 0</span> (the measure of the emptyset
+is 0)</p>
+<p>Given a finitely-additive measure <span
+class="math inline">\lambda</span> on <span class="math inline">S</span>
+define <span class="math inline">{L(\sum_i a_i 1_{E_i}) = \sum_i a_i
+\lambda(E_i)}</span> for any linear combination of indicator functions,
+<span class="math inline">a_i\in\boldsymbol{{R}}</span>, <span
+class="math inline">E_i\subseteq S</span>.</p>
+<p>There are many ways <span class="math inline">{\sum_i a_i
+1_{E_i}}</span> can be equal to <span class="math inline">{\sum_j b_j
+1_{F_j}}</span>. We just saw one: <span class="math inline">{1_{E\cup F}
++ 1_{E\cap F} = 1_E + 1_F}</span>. We must show <span
+class="math inline">{\sum_i a_i 1_{E_i} = \sum_j b_j 1{F_j}}</span>
+implies <span class="math inline">{\sum_i a_i \lambda(E_i) = \sum_i b_j
+\lambda(F_j)}</span> for <span class="math inline">L</span> to be
+<em>well-defined</em>.</p>
+<p><strong>Exercise</strong>. <em>If <span class="math inline">L</span>
+is linear then <span class="math inline">L\boldsymbol{{0}} =
+0</span></em>.</p>
+<p><em>Hint</em>: We write <span
+class="math inline">\boldsymbol{{0}}</span> for the vector space
+additive identity. Note <span class="math inline">L(\boldsymbol{{0}}) =
+L(\boldsymbol{{0}} + \boldsymbol{{0}}) = L(\boldsymbol{{0}}) +
+L(\boldsymbol{{0}})</span> and <span
+class="math inline">L(\boldsymbol{{0}})\in\boldsymbol{{R}}</span>.</p>
+<p>Since <span class="math inline">L</span> is linear we only need show
+<span class="math inline">\sum_k c_k 1_{G_k} = \boldsymbol{{0}} =
+1_\emptyset</span> implies <span class="math inline">\sum_k c_k
+\lambda(G_k) = 0</span>. If the <span class="math inline">\{G_k\}</span>
+are pairwise disjoint we can pick <span class="math inline">s_k\in
+G_k</span> for each <span class="math inline">k</span> to get <span
+class="math inline">c_k = 0</span> for all <span
+class="math inline">k</span>.</p>
+<p><strong>Exercise</strong>. <em>Show we can write <span
+class="math inline">\sum_i a_i 1_{E_i} = \sum_j b_j 1_{F_j}</span> where
+<span class="math inline">\{F_j\}</span> are pairwise disjoint</em>.</p>
+<p><em>Hint</em>: <span class="math inline">1_{E\cup F} = 1_{E\setminus
+F} + 1_{E\cap F} + 1_{F\setminus E}</span> where the <em>set
+difference</em> <span class="math inline">A\setminus B</span> is the set
+of elments in <span class="math inline">A</span> that are not in <span
+class="math inline">B</span>.</p>
+<p>A norm can be defined on <span class="math inline">ba(S)</span> by
+<span class="math inline">\|\lambda\| = \sup_{\{E_i\}}\sum_{E_i}
+|\lambda(E_i)|</span> where <span class="math inline">\{E_i\}</span>
+range over partitions of <span class="math inline">S</span>.</p>
+<p><strong>Exercise</strong>. <em>Show <span class="math inline">\|L\| =
+\|\lambda\|</span></em>.</p>
+<p><em>Hint</em>: <span class="math inline">\lambda(E) =
+a|\lambda(E)|</span> for some <span
+class="math inline">a\in\boldsymbol{{R}}</span> with <span
+class="math inline">|a| = 1</span>.</p>
+<p>Since elementary linear combinations of indicator functions are norm
+dense in <span class="math inline">B(S)</span> we can extend <span
+class="math inline">L</span> to <span class="math inline">B(S)</span>.
+The above shows <span class="math inline">B(S)^*</span> is isometrically
+isomorphic to <span class="math inline">ba(S)</span>.</p>
+<p>For <span class="math inline">g\in B(S)</span> define <span
+class="math inline">M_g\colon B(S)\to B(S)</span> by <span
+class="math inline">M_g(f) = gf</span>, <span class="math inline">f\in
+B(S)</span>. The adjoint of multiplication by <span
+class="math inline">g</span> is <span class="math inline">M_g^*\colon
+ba(S)\to ba(S)</span> where the dual pairing <span
+class="math inline">{\langle M_g(f),\lambda\rangle = \langle f,
+M_g^*(\lambda)\rangle}</span>. This defines multiplication of a measure
+by a bounded function. We write <span
+class="math inline">g\lambda</span> for <span
+class="math inline">M_t^*(\lambda)</span> so <span
+class="math inline">{\langle gf,\lambda\rangle = \langle
+f,g\lambda\rangle}</span> for <span class="math inline">f,g\in
+B(S)</span> and <span class="math inline">\lambda\in ba(S)</span>.</p>
+</section>
+<section id="algebraic-integration" class="level2">
+<h2>Algebraic Integration</h2>
+<p>This is not new. <span class="citation" data-cites="Sea1954">(<a
+href="#ref-Sea1954"
+role="doc-biblioref"><strong>Sea1954?</strong></a>)</span></p>
+<p>My NYU colleague, William Segal, is the son of Irving Segal who had a
+profound impact on my thoughts about integration.</p>
+<p>He was motivated by John von Neumann’s dissatisfaction with the
+theory of quantum mechanics at the time. Von Neumann figured out
+Heisenberg’s and Schrodinger’s theories were equivalent. They were
+special cases of the theory of unbounded self-adjoint operators on
+Hilbert spaces.</p>
+<p>Before von Neumann set his sights on building computers to help with
+the Manhattan Project, and convincing politicians to back his notion of
+mutually assured destruction, he came up with von Neumann algebras.</p>
+<p>to address that. Segal’s papers showing to move that forward were a
+revelation to me how far you can get with an algebraic approach to
+integration to replace all the complicated machinery of <span
+class="math inline">\sigma</span>-algebras and measurable sets.</p>
+<p>This goes back to <span class="citation" data-cites="Boo1854">(<a
+href="#ref-Boo1854" role="doc-biblioref">Boole 1854</a>)</span>. The set
+of functions from a set <span class="math inline">S</span> to <span
+class="math inline">\{0,1\}</span>, <span
+class="math inline">2^S</span>, where <span class="math inline">2 =
+\{0,1\}</span> is a Boolean algebra.</p>
+<p>If <span class="math inline">S</span> is a set and <span
+class="math inline">B(S)</span> is the set of bounded functions on <span
+class="math inline">S</span></p>
+<p>The random variable <span class="math inline">X</span> can be
+identified with the measure <span class="math inline">XP</span> using
+the Radon-Nykodym derivative: <span class="math inline">X =
+d(XP)/dP</span>.</p>
+<p>As <span class="citation" data-cites="Ive1980">(<a
+href="#ref-Ive1980" role="doc-biblioref">Iverson 1980</a>)</span>
+pointed out, notation is a tool of thought. It is useful to have
+distinct notation for equivalent, but different, things.</p>
+<!--
+One example is there are two ways to think about vector spaces.
+When I first learned about them I was told they were tuples of real numbers
+${\RR^n = \{(x_1,\ldots,x_n)\mid x_i\in\RR\}}$.
+It is not a deep mathematical fact that we can identify
+$\RR^n$ with the set of function $\bs{x}\colon\{1,\ldots,n\}\to\RR$
+where $\bs{x}(i) = x_i$.
+
+A _linear transformation_ is a function $T\colon\RR^I\to\RR^J$ that
+preserves the vector space structure:
+$T(a x + y) = a(Tx) + Ty$ for $a\in\RR$, $x,y\in\RR^I$.
+The set of all such linear transformations is denoted $\Hom(\RR^I,\RR^J)$.
+It is easy to show this is also a vector space under pointwise scalar multiplication
+$(aT)(i) = a(T(i))$ and addition addition $(T + U)(i) = T(i) + U(i)$.
+The _matrix_ of a linear transformation is $t_{i,j} = T(i)?$.
+
+__Exercise__: _Show $\Hom(\RR^I,\RR^J)$ is isomorphic to $\RR^{I\times J}$_.
+
+Iverson figured that out long ago. He was unhappy about the lack
+of expressive power of Fortran
+
+
+The mathematician definition starts with "What is P?"
+
+DiFinnetii
+
+Kolmogorov
+
+
+Let $P(X = k_j) = q_j$, $j = 1,\ldots,n$ and suppose
+$f = E[X]$ and $p_j = E[(k_j - X)^+] = \sum_{k_i < k_j} (k_j - k_i)q_i$.
+$p = Aq$ where $A_{ij} = (k_j - k_i)^+$.
+
+Minimize
+$$
+\Phi = (1/2)(1 - q'q) - \lambda(q'1 - 1) - \mu (q'k - f) - \nu'(Aq - p)
+$$
+so $0 = -q - \lambda 1 - \mu k - \nu'A$.
+
+$1 = 1'q = (-\lambda n - \mu 1'k - 1'\nu'A)$.
+
+$f = k'q = (-\lambda k'1 - mu k'k - \nu 1'A$.
+
+$p = Aq = ... $
+-->
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-Boo1854" class="csl-entry" role="listitem">
+Boole, George. 1854. <em>An Investigation of the Laws of Thought, on
+Which Are Founded the Mathematical Theories of Logic and
+Probabilities</em>. London: Walton; Maberly.
+</div>
+<div id="ref-Ive1980" class="csl-entry" role="listitem">
+Iverson, Kenneth E. 1980. <span>“Notation as a Tool of Thought.”</span>
+<em>Communications of the ACM</em> 23 (8): 444–65.
+</div>
+</div>
+</section>
+</body>
+</html>

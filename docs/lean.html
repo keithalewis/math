@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Keith A. Lewis" />
+  <title>Lean</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="math.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: true
+   });
+}}});
+  </script>
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Lean</h1>
+<p class="author">Keith A. Lewis</p>
+<p class="date">Nov 26, 2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#well-formed-formula"
+id="toc-well-formed-formula">Well-Formed Formula</a></li>
+<li><a href="#natural-deduction" id="toc-natural-deduction">Natural
+Deduction</a></li>
+</ul>
+</nav>
+<section id="well-formed-formula" class="level2">
+<h2>Well-Formed Formula</h2>
+<p>Every mathematical system has rules (<em>syntax</em>) for what
+symbols can be written for a valid formula. There are many different
+mathematical systems each with their own rules. For example, in
+Propositional Calculus if <span class="math inline">P</span> and <span
+class="math inline">Q</span> are well-formed then so is <span
+class="math inline">P\wedge Q</span>. A complete list of rules in BNF
+is</p>
+<pre><code>    variable ::= &lt;single character&gt; | ⫟ | ⫠
+    formula  ::= variable
+               | ¬ formula
+               | (formula ∧ formula)
+               | (formula ∨ formula)
+               | (formula → formula)
+               | (formula ↔ formula)</code></pre>
+<p>As usual in mathematics, simple definitions get complicated with
+niggling details. (dogs and other philosophers) The single character may
+not be <span class="math inline">\top</span>, <span
+class="math inline">\bot</span>, <span class="math inline">\neg</span>,
+or any of the four other logical connectives. There is also the
+possibility we will run out of characters. There a are finite number of
+<a href="https://www.unicode.org/faq/basic_q.html">Unicode</a> code
+points of which only 159,801 correspond to characters. A <em>code
+point</em> corresponds to a non-negative integer and is denoted
+<code>U+&lt;n&gt;</code> where <code>&lt;n&gt;</code> is in the range
+<code>0</code> to hexadecimal <code>10FFFF</code>. The propositional
+calculus is not constrained by Unicode so we have a countably infinite
+set of “characters”.</p>
+<p>The Unicode standard does not specify the screen rendering of a
+<em>glyph</em> corresponding to a code point. The character “P” has
+several renderings:</p>
+<table style="width:89%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 18%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Glyph</th>
+<th>Code Point</th>
+<th style="text-align: left;"> Name</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P</td>
+<td><code>U+0050</code></td>
+<td style="text-align: left;"> LATIN CAPITAL LETTER P</td>
+</tr>
+<tr class="even">
+<td>ℙ</td>
+<td><code>U+2119</code></td>
+<td style="text-align: left;"> DOUBLE-STRUCK CAPITAL P</td>
+</tr>
+<tr class="odd">
+<td>𝑃</td>
+<td><code>U+1D443</code></td>
+<td style="text-align: left;"> MATHEMATICAL ITALIC CAPITAL P</td>
+</tr>
+<tr class="even">
+<td>𝐏</td>
+<td><code>U+1D40F</code></td>
+<td style="text-align: left;"> MATHEMATICAL BOLD CAPITAL P</td>
+</tr>
+<tr class="odd">
+<td>𝑷</td>
+<td><code>U+1D477</code></td>
+<td style="text-align: left;"> MATHEMATICAL BOLD ITALIC CAPITAL P</td>
+</tr>
+<tr class="even">
+<td>𝔓</td>
+<td><code>U+1D513</code></td>
+<td style="text-align: left;"> MATHEMATICAL FRAKTUR CAPITAL P</td>
+</tr>
+</tbody>
+</table>
+<!-- lean code to write propositions -->
+<p>We can use the BNF grammar to generator formulas such as <span
+class="math inline">P</span>, <span class="math inline">\neg P</span>,
+<span class="math inline">Q</span>, <span class="math inline">\neg P\vee
+Q</span>, etc.</p>
+</section>
+<section id="natural-deduction" class="level2">
+<h2>Natural Deduction</h2>
+<p>Gentzen invented natural deduction to formalize mathematical
+reasoning. if <span class="math inline">A</span> and <span
+class="math inline">A\Rightarrow B</span> then <span
+class="math inline">B</span>.</p>
+<p>A <em>sequent</em> <span
+class="math inline">\Gamma\vdash\Delta</span> where the
+<em>antecdent</em> <span class="math inline">\Gamma</span> and
+<em>succeedent</em> <span class="math inline">\Delta</span> are
+collections (possibly empty) of well-formed formulas. A sequent is also
+called a <em>judgement</em> and is read “If all formulas in <span
+class="math inline">\Gamma</span> hold then at least one formula in
+<span class="math inline">\Delta</span> holds.</p>
+</section>
+</body>
+</html>

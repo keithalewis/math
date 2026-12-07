@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Keith A. Lewis" />
+  <title>Simple Unified Model</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <link rel="stylesheet" href="math.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: true
+   });
+}}});
+  </script>
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Simple Unified Model</h1>
+<p class="author">Keith A. Lewis</p>
+<p class="date">Nov 15, 2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#one-period-model" id="toc-one-period-model">One-Period
+Model</a>
+<ul>
+<li><a href="#remarks" id="toc-remarks">Remarks</a></li>
+</ul></li>
+<li><a href="#simple-unified-model" id="toc-simple-unified-model">Simple
+Unified Model</a></li>
+</ul>
+</nav>
+<p>Every finance professional is familiar with the work of <span
+class="citation" data-cites="BlaSch1973">(<a href="#ref-BlaSch1973"
+role="doc-biblioref">Black and Scholes 1973</a>)</span> and <span
+class="citation" data-cites="Mer1973">(<a href="#ref-Mer1973"
+role="doc-biblioref">Merton 1973</a>)</span> but few seem to be aware of
+<span class="citation" data-cites="Ros1978">(<a href="#ref-Ros1978"
+role="doc-biblioref">Ross 1978</a>)</span>. Ross simplified their
+proofs, generalized their results, and pointed out using the no
+arbitrage condition for option valuation has nothing to do with
+probablility – it is purely a geometric constraint.</p>
+<p>Black-Scholes/Merton had a 5 year head start but it is a mystery why
+so few have caught on 50 years down the road.</p>
+<p>Condition expectations are irrelevant? No need for prices to follow a
+diffusion process? No need for equilibrium? Experts in the academic
+field seem to have trouble realizing they can cast off their cognitive
+anchor in the unnecessary accoutrements of the classical Black-Scholes
+and Merton theory.</p>
+<p>Replace prob by measures</p>
+<p>One-period model to illustrate the measure theoretic approach.</p>
+<p>General model.</p>
+<section id="one-period-model" class="level2">
+<h2>One-Period Model</h2>
+<p>The <em>one-period model</em> is specified by a sample space <span
+class="math inline">\Omega</span> of possible outcomes over a single
+period of time, the set of instruments <span
+class="math inline">I</span> available for trading, <span
+class="math inline">x\in\boldsymbol{{R}}^I</span> indicating their
+initial prices and <span
+class="math inline">X\colon\Omega\to\boldsymbol{{R}}^I</span> their
+final prices given the outcome.</p>
+<p>binomial model</p>
+<p>interval model</p>
+<p>Arbitrage exists if there is a position <span
+class="math inline">\xi\in\boldsymbol{{R}}^I</span> with <span
+class="math inline">\xi\cdot x &lt; 0</span> and <span
+class="math inline">\xi\cdot X(\omega)\ge0</span> for all <span
+class="math inline">\omega\in\Omega</span> – you make money setting up
+the initial position and never lose money when unwound at the end of the
+period. If prices are bounded then there exists a positive <em>valuation
+measure</em> <span class="math inline">D</span> on <span
+class="math inline">\Omega</span> with <span class="math inline">{x =
+\int_\Omega X\,dD = (XD)(\Omega)}</span>.</p>
+<section id="remarks" class="level3">
+<h3>Remarks</h3>
+</section>
+</section>
+<section id="simple-unified-model" class="level2 unnumbered">
+<h2 class="unnumbered">Simple Unified Model</h2>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-BlaSch1973" class="csl-entry" role="listitem">
+Black, Fischer, and Myron Scholes. 1973. <span>“The Pricing of Options
+and Corporate Liabilities.”</span> <em>Journal of Political Economy</em>
+81 (3): 637–54. <a
+href="http://www.jstor.org/stable/1831029">http://www.jstor.org/stable/1831029</a>.
+</div>
+<div id="ref-Mer1973" class="csl-entry" role="listitem">
+Merton, Robert C. 1973. <span>“Theory of Rational Option
+Pricing.”</span> <em>Bell Journal of Economics and Management
+Science</em> 4 (1): 141–83. <a
+href="https://www.jstor.org/stable/3003143">https://www.jstor.org/stable/3003143</a>.
+</div>
+<div id="ref-Ros1978" class="csl-entry" role="listitem">
+Ross, Stephen A. 1978. <span>“A Simple Approach to the Valuation of
+Risky Streams.”</span> <em>The Journal of Business</em> 51 (3): 453–75.
+<a
+href="https://www.jstor.org/stable/2352277">https://www.jstor.org/stable/2352277</a>.
+</div>
+</div>
+</section>
+</body>
+</html>

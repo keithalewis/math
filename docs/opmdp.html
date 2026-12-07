@@ -65,7 +65,7 @@
 <header id="title-block-header">
 <h1 class="title">One-Period Model</h1>
 <p class="author">Keith A. Lewis</p>
-<p class="date">Oct 30, 2026</p>
+<p class="date">Nov 21, 2026</p>
 <div class="abstract">
 <div class="abstract-title">Abstract</div>
 The simplest formal model of a financial market.
@@ -79,22 +79,49 @@ The simplest formal model of a financial market.
 <li><a href="#references" id="toc-references">References</a></li>
 </ul>
 </nav>
-<p>The <em>one-period model</em> is specified by the vector of initial
-prices indexed by market instruments <span class="math inline">I</span>,
-<span class="math inline">x\in\boldsymbol{R}^I</span>, and their final
-prices <span class="math inline">X\colon\Omega\to\boldsymbol{R}^I</span>
-where <span class="math inline">\Omega</span> is the set of possible
-outcomes over the period. A fundamental problem in finance is to specify
-a probability measure on <span class="math inline">\Omega</span> that
-can be used to make decisions about an investment <span
-class="math inline">\xi\in\boldsymbol{R}^I</span> that results in <span
-class="math inline">\xi\cdot X(\omega)</span> when marked-to-market or
-liquidated at the end of the period.</p>
+<p>Notation <span class="math inline">B^A</span>, <span
+class="math inline">\boldsymbol{R}^I</span>, <span
+class="math inline">(\boldsymbol{R}^I)^* = \boldsymbol{R}_I</span></p>
+<p>A <em>one-period model</em> is specified by the vector of initial
+<em>prices</em> indexed by market <em>instruments</em> <span
+class="math inline">I</span>, <span
+class="math inline">x\in\boldsymbol{R}^I</span>, and their final prices
+<span class="math inline">X\colon\Omega\to\boldsymbol{R}^I</span> where
+<span class="math inline">\Omega</span> is the set of possible outcomes
+over the period. A <em>position</em> is a function from prices to the
+<em>value</em> of the position: <span
+class="math inline">\xi^*\colon\boldsymbol{R}^I\to\boldsymbol{R}</span>.
+By the <em>law of one price</em> it must satisfy <span
+class="math inline">\xi^*(tx + y) = t\xi^*x + \xi^*y</span>, <span
+class="math inline">t\in\boldsymbol{R}</span>, <span
+class="math inline">x,y\in\boldsymbol{R}^I</span>. This implies <span
+class="math inline">\xi^*</span> so is a linear functional belonging to
+the dual space <span class="math inline">(\boldsymbol{R}^I)^*</span>
+which we write as <span class="math inline">\boldsymbol{R}_I</span>.</p>
+<p><span
+class="math inline">\xi^*\colon\boldsymbol{R}^I\to\boldsymbol{R}</span>
+so <span class="math inline">\xi^*\in(\boldsymbol{R}^I)^* =
+\boldsymbol{R}_I</span>. The <em>return</em> on position <span
+class="math inline">\xi^*</span> is the value <span
+class="math inline">\xi^*X(\omega)</span> given <span
+class="math inline">\omega\in\Omega</span> occurred. The <em>realized
+return</em> on a position <span
+class="math inline">\xi^*\in\boldsymbol{R}^I</span> is the normalized
+return of investing 1 unit at the beginning of the period: <span
+class="math inline">R_{\xi^*} = \xi^* X/\xi^*x</span>.</p>
+<p>A fundamental problem in finance is to specify a probability measure
+on <span class="math inline">\Omega</span> that can be used to make
+decisions about an investment <span
+class="math inline">\xi^*\in(\boldsymbol{R}^I)^* =
+\boldsymbol{R}_I</span> that results in <span class="math inline">\xi^*
+X(\omega)</span> when marked-to-market or liquidated at the end of the
+period.</p>
 <p>Models allowing arbitrage are not useful. Every arbitrage-free model
-has (generally non-unique) risk-neutral “Q” pricing measures but they
-are blind to the trade-off between risk and return. It is a mistake to
-assume they are real-world “P” probabilities that traders and portfolio
-managers care about.</p>
+has (generally non-unique) risk-neutral “<span
+class="math inline">Q</span>” pricing measures but they are blind to the
+trade-off between risk and return. It is a mistake to assume they are
+real-world “<span class="math inline">P</span>” probabilities that
+traders and portfolio managers care about.</p>
 <p>We review well-known results about the one-period Fundamental Theory
 of Asset Pricing and historical attempts to limit candidate real-world
 “P” measures that are amenable to estimation by historical and current
@@ -102,28 +129,28 @@ market information.</p>
 <section id="arbitrage" class="level2">
 <h2>Arbitrage</h2>
 <p>Arbitrage exists if there is a position <span
-class="math inline">{\xi\in\boldsymbol{R}^I}</span> with <span
-class="math inline">{\xi\cdot x &lt; 0}</span> and <span
-class="math inline">{\xi\cdot X(\omega)\ge0}</span> for all <span
-class="math inline">{\omega\in\Omega}</span>: you make money putting on
+class="math inline">{\xi^*\in\boldsymbol{R}_I}</span> with <span
+class="math inline">{\xi^* x &lt; 0}</span> and <span
+class="math inline">{\xi^* X(\omega)\ge0}</span> for all <span
+class="math inline">{\omega\in\Omega}</span> – you make money putting on
 the position and never lose money unwinding it at the end. Note this
 definition does not involve probability.</p>
 <p>It is not a definition traders and portfolio managers find
-acceptable. If <span class="math inline">|\xi\cdot x|</span> is much
-smaller than <span class="math inline">|\xi|\cdot|x|</span> they would
-have to tie up a lot of capital over the period to enter the arbitrage.
-It makes no sense to use $1MM just to make one buck.</p>
+acceptable. If <span class="math inline">|\xi^* x|</span> is much
+smaller than <span class="math inline">|\xi^*||x|</span> they would have
+to tie up a lot of capital over the period to enter the arbitrage. It
+makes no sense to use $1MM just to make one buck.</p>
 <p><strong>Exercise</strong>: <em>Show if <span
-class="math inline">\xi</span> is an arbitrage so is <span
-class="math inline">t\xi</span> for <span class="math inline">t &gt;
+class="math inline">\xi^*</span> is an arbitrage so is <span
+class="math inline">t\xi^*</span> for <span class="math inline">t &gt;
 0</span></em>.</p>
 <p>While this is mathematically true, it eventually fails for large
 <span class="math inline">t</span>. At some point you will run out of
-intruments to purchase.</p>
+instruments to purchase.</p>
 <p><strong>Exercise</strong>: <em>Show if <span
-class="math inline">\xi</span> and <span class="math inline">\nu</span>
-are arbitrages so is <span class="math inline">\xi +
-\nu</span></em>.</p>
+class="math inline">\xi^*</span> and <span
+class="math inline">\nu</span> are arbitrages so is <span
+class="math inline">\xi^* + \nu</span></em>.</p>
 <p>The exercises show the set of arbitrages are a <em>cone</em>: a
 subset of a vector space that is closed under multiplication by positive
 scalars and addition.</p>
@@ -144,22 +171,19 @@ C\}</span></p>
 real world) there is no arbitrage if and only if there exists a
 finitely-additive positive measure <span class="math inline">D</span> on
 <span class="math inline">\Omega</span> with <span class="math inline">x
-= \int_\Omega X\,dD</span>. Such measures are called <em>risk-neutral
-valuation measure</em>. It is not unique except for unrealistic toy
-models.</p>
+= \langle X, D\rangle</span>. Such measures are called _risk-neutral
+valuation measure_s. It is in general not unique except for unrealistic
+toy models.</p>
+<p><strong>Exercise</strong>. <em>Show <span
+class="math inline">\#\Omega \#I</span>…</em>.</p>
 <p>The <span class="math inline">Q</span>-measure <span
 class="math inline">D/D(\omega)</span> is called a <em>risk-neutral
 probability measure</em> but it is a mistake to assume it is the
 probability of anything. Its existence is equivalent to the geometric
 fact <span class="math inline">x</span> belongs to the smallest closed
 cone containing the range of <span class="math inline">X</span>.</p>
-<p>The <em>realized return</em> on a portfolio <span
-class="math inline">\xi\in\boldsymbol{R}^I</span> is <span
-class="math inline">R_\xi = \xi\cdot X/\xi\cdot x</span>: investing 1
-unit at the beginning of the period results in a payoff of <span
-class="math inline">R_\xi</span>.</p>
 <p><strong>Exercise</strong>: <em>Show for any risk-neutral probability
-measure <span class="math inline">E_Q[R_\xi] =
+measure <span class="math inline">E_Q[R_\xi^*] =
 1/D(\Omega)</span></em>.</p>
 <p>This shows risk-neutral measures are risk-blind: every portfolio has
 the same realized return. They cannot be used to evaluate the risk
@@ -168,8 +192,8 @@ versus return of a portfolio.</p>
 <section id="estimation" class="level2">
 <h2>Estimation</h2>
 <p><span class="math display">
-\min_{\xi\in(\boldsymbol{R}^I)^*} \frac{1}{2}\operatorname{Var}(\xi^*X)
-- \lambda(\xi^* x - 1)
+\min_{\xi^*\in(\boldsymbol{R}^I)^*}
+\frac{1}{2}\operatorname{Var}(\xi^*^*X) - \lambda(\xi^*^* x - 1)
 </span> The minium satsifies <span class="math display">
     0 = \xi^* V - \lambda x^*
 </span> where <span class="math inline">V = E[XX^*] -
