@@ -10,7 +10,7 @@ abstract: Trading strategies create synthetic market instruments
 \newcommand\bs[1]{\boldsymbol{{#1}}}
 \newcommand\RR{\bs{R}}
 \renewcommand\AA{\mathcal{A}}
-\renewcommand\BB{\mathcal{B}}
+\newcommand\BB{\mathcal{B}}
 
 Market instruments have prices and cash flows. 
 Trading of market instruments results in values and amounts
