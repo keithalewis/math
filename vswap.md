@@ -149,8 +149,14 @@ $$
 + \sum_{0\le j < n} \frac{2/X_j - 2/z}{D_j}\Delta X_j - S_j
 $$
 This shows a variance swap can be replicated using a static hedge and
-a dynamic hedge with error $\sum -S_j$. Note the daily errors
-are highly correlated with $R_j^3$ so cancellation in the sum ameliorates the error.
+a dynamic hedge with error $\sum -S_j$.
+Since $f'''(x) = -4/x^3$ we have $-S_j \approx (2/3)(\Delta X_j/X_j)^3$.
+Recall $(\Delta X/X)^2 = (\Delta \log X)^2 + (2/3)(\Delta X/X)^3$ out to 
+third order so 
+$$
+\sum_{0\le j < n} (\Delta\log X_j)^2 = -2\log \frac{X_n}{X_0} + 2(X_n - X_0)/z
++ \sum_{0\le j < n} \frac{2/X_j - 2/z}{D_j}\Delta X_j + O((\Delta X_j/X_j)^4)
+$$
 
 The static hedge is a European option
 that can be approximated using the Carr-Madan formula.
@@ -164,30 +170,46 @@ Note if $z = X_0$ then the initial dynamic futures hedge is zero.
 
 The static hedge is $-2\log X_n/X_0 + (X_n - X_0)/z$ and can be approximately replicated
 with a cash position, a forward, and a portfolio of puts and calls.
-Recall the Carr-Madan formula for a twice differentiable function $f\colon [0, \infty)\to\RR$ is
+Recall the Carr-Madan formula for a twice continuously differentiable function $f\colon [0, \infty)\to\RR$ is
 $$
 	f(x) = f(a) + f'(a)(x - a) + \int_0^a f''(k) (k - x)^+ \, dk + \int_a^\infty f''(k) (x - k)^+\,dk
 $$
 If puts with strikes $(L_j)$ and calls with strikes $(H_j)$ are available at $t_n$
-then given $K$
-we consider the piecewise continuous linear function $\tilde{f}$ determined by by the points
+then given $K$ 
+we consider the piecewise continuous linear function $\bar{f}$ determined by by the points
 $(L_j, f(L_j))$, $L_j < K$, and $(H_j, f(H_j))$, $H_j \ge K$. We assume linear extrapolation
 on the left using the two lowest put strikes and on the right by the two highest call strikes.
-Typically $K$ is chosen to be close to the  forward at option expiration.
+Typically $K$ is chosen to be the futures quote of the underlying so the initial
+futures position is zero.
 
-<!--
-## Cubic Term
+## Risk
 
-The cubic term typically describes 95% of variance swap P&L over each period.
+The mismatch between the log contract and piecewise linear Carr-Madan static hedge
+is known if the underlying settles between the lowest strike put and
+highest strike call. The linear approximation mismatch above the highest strike call
+is much less risky than the linear approximation mismatch below the lowest strike put.
+The log payoff goes to infinity as the underlying price goes to zero.
 
-Since $f'''(x) = -4/x^3$ the error term $R_j$ over the period $[t_j, t_{j+1}]$ is
-$R_j = (1/2)\int_{X_j}^{X_{j+1}} -4/t^3 (X_{j+1} - t)^2\, dt$.
-Using $t$ is between $X_j$ and $X_{j+1}$ we have
-$$
-\begin{aligned}
-	|R_j| &\le \frac{2}{\min\{X_j, X_{j+1}\}^3} \left|\int_{X_j}^{X_{j+1}} (X_{j+1} - t)^2\, dt\right| \\
-		&= \frac{2}{\min\{X_j, X_{j+1}\}^3} \frac{1}{3}|X_{j+1} - X_j|^3 \\
-		&= \frac{2}{3} \frac{|\Delta X_j|^3}{\min\{X_j, X_{j+1}\}^3}
-\end{aligned}
-$$
--->
+Traders don't like buying out of the money puts when the implied
+volatility is downward sloping. They know cabinet prices for a deep out
+of the money puts are fictitious and low put strikes are expensive.
+
+They load up on the lowest strike put they think is reasonably priced
+to over hedge, then sell those off if the underlying goes down and use
+the proceeds to buy lower strike puts when they are cheaper to cover
+the contract obligations.
+
+## Corridor
+
+This risk motivated the introduction of corridor variance swaps.
+The first contracts Peter Carr and I were asked to model at Banc of America
+Securities were only about the lower corridor. 
+This was entirely driven by how to get rid of that risk.
+
+As a sell side firm, they started offering buy side firms a product that
+would only give them the square of the return when the underlying
+was above a contractually specified level.
+
+$R_j 1(X_j > l)$
+
+## References
