@@ -7,6 +7,48 @@ abstract: Abeunt studia in mores.
 
 [Metamath](https://us.metamath.org/downloads/finiteaxiom.pdf)
 
+Turing machines are actually a better model of calculation
+than the lambda calculus.
+
+Update to the lambda calculus.
+
+```
+Expr ::= <Var> | λ<Var>. Expr | (Expr Expr)
+```
+
+A machine for math.
+
+A program is a sequence of characters. 
+
+Executing a program is applying rewrite rules (axioms) to
+produce a new sequence of characters.
+
+A _character_ is a UNICODE code point.
+
+A _language_ specifies certain characters
+to be _constants_ that cannot be rewritten.
+
+A _variable_ is any any non-constant character.
+
+Not all sequences of characters form a program.
+A _well-formed-program_ has _production rules_.
+
+You can write a non-constant character. You can
+write the constant $\neg$ followed by a character.
+You can write the constant $\implies$ followed by two characters.
+
+This is all you need to understand [@Boo1854].  He layed the foundation
+for computer science by abstracting Aristotelean logic from "All men
+are mortal, Socretes is a man, therefore Socretes is mortal"
+to if $P$ implies $Q$ is true and $P$ is true, then $Q$ is true.
+[@Gen1935] 
+
+Introducing _propostional variables_ $P$ and $Q$ to generalize
+application. 
+
+
+
+
 Metamath formalizes the syntax of languages having a finite number of
 non-logical symbols and a notion of equality. It replaces the tricky
 notion of bound and unbound variables with a simple explicit notion of
@@ -34,7 +76,7 @@ x(y + z) = xy + xz
 
 ## Propositional Calculus
 
-[@Bol1854] showed how to reduce Aristotelian logic to calculation thus laying the
+[@Boo1854] showed how to reduce Aristotelian logic to calculation thus laying the
 foundations for computer science. It uses _propositional variables_: symbols for
 statements that can only be either "true" or "false."
 
