@@ -4,7 +4,7 @@ author: Keith A. Lewis
 institution: KALX, LLC
 email: kal@kalx.net
 classoption: fleqn
-abstract: Value, hedge, and manage risk of variance swaps.
+abstract: Value, hedge, and manage the risk of variance swaps.
 ...
 
 \newcommand\mb[1]{\mathbf{#1}}
@@ -21,7 +21,7 @@ a static position in European puts and calls
 and dynamically traded futures on the underlying
 that expire at the maturity of the variance swap
 Their daily P&L is well explained by the cube of the realized return.
-Classic Black-Scholes/Merton greeks are needed for managing risk.
+Classic Black-Scholes/Merton greeks are not needed for managing risk.
 
 ## One Period
 
