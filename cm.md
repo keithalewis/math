@@ -36,7 +36,7 @@ $$
 $$
 If $x > a$ then $(x - k)^+ = 0$ for $k > x$ so
 $$
-	\int_a^x (x - k) f''(k)\,dk = \int_a^\infty\ (x - k)+ f''(k)\,dk
+	\int_a^x (x - k) f''(k)\,dk = \int_a^\infty\ (x - k)^+ f''(k)\,dk
 $$
 If $0\le x < a$ then $(k - x)^+ = 0$ for $k < x$ so
 $$
@@ -44,6 +44,20 @@ $$
 	\int_a^x (x - k) f''(k)\,dk &= \int_x^a (k - x) f''(k)\,dk \\
 		&= \int_0^a (k - x)^+ f''(k)\,dk.
 \end{aligned}
+$$
+for $f\colon[0,\infty)\to\RR$ when $f''$ is integrable and $x,a\ge0$.
+
+We can also prove $(1)$ by noting it holds at $x = a$.
+Taking derivatives we have
+$$
+\begin{aligned}
+f'(x) &= f'(a) + \int_0^a -1(x \le k) f''(k)\,dk + \int_a^\infty 1(x > k) f''(k)\,dk \\
+    &= f'(a) - \int_{\min\{x,a\}}^a f''(k)\,dk + \int_a^{\max\{x,a\}} f''(k)\,dk \\
+\end{aligned}
+$$
+which holds at $x = a$. Taking another derivate yields
+$$
+    f''(x) = f''(x)1(x \le a) + f''(x)1(x > a).
 $$
 
 If $f$ is piecewise linear and continuous then $f'$ is piecewise constant and $f''$

@@ -201,15 +201,18 @@ the contract obligations.
 
 ## Corridor
 
-This risk motivated the introduction of corridor variance swaps.
+Corridor variance swaps only pay the realized return when the underlying
+is between a lower and upper value.
 The first contracts Peter Carr and I were asked to model at Banc of America
-Securities were only about the lower corridor. 
-This was entirely driven by how to get rid of that risk.
+Securities only involed the lower corridor. 
+This was entirely driven by how to get rid of the risk involved when
+the underlying moves below the lowest strike put in the static hedge.
 
-As a sell side firm, they started offering buy side firms a product that
-would only give them the square of the return when the underlying
-was above a contractually specified level.
+The payoff for each period becomes $R_j^2 1(X_j > L)$ so we want $f''(x) = 1(x > L)2/x^2$.
 
-$R_j 1(X_j > l)$
+
+
+
+so $f'(x) = -21(x > L)/x + 21(x > L)/z$ and $f(x) = (-2\log x + 2x/z)1(x > L)$.
 
 ## References
