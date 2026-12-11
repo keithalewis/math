@@ -7,7 +7,7 @@ abstract: Abeunt studia in mores.
 
 [Metamath](https://us.metamath.org/downloads/finiteaxiom.pdf)
 
-Turing machines are actually a better model of calculation
+Turing machines provide a better model of implementing calculation
 than the lambda calculus.
 
 Update to the lambda calculus.
@@ -24,6 +24,7 @@ Executing a program is applying rewrite rules (axioms) to
 produce a new sequence of characters.
 
 A _character_ is a UNICODE code point.
+Our math machine just considers that to be a non-negative integer.
 
 A _language_ specifies certain characters
 to be _constants_ that cannot be rewritten.
@@ -31,11 +32,18 @@ to be _constants_ that cannot be rewritten.
 A _variable_ is any any non-constant character.
 
 Not all sequences of characters form a program.
-A _well-formed-program_ has _production rules_.
-
-You can write a non-constant character. You can
-write the constant $\neg$ followed by a character.
+A _well-formed-program_ has _production rules_:
+You can write a non-constant character.  
+You can write the constant $\neg$ followed by a character.  
 You can write the constant $\implies$ followed by two characters.
+
+We use Polish notation to avoid parentheses.
+If you have used a Hewlett-Packard calculator you
+know reverse Polish notation. Put numbers on the
+stack then call a function to consume them and
+put the result at the top of the stack.
+
+Lukesevic.
 
 This is all you need to understand [@Boo1854].  He layed the foundation
 for computer science by abstracting Aristotelean logic from "All men
