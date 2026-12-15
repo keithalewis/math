@@ -179,8 +179,8 @@ then given $K$
 we consider the piecewise continuous linear function $\bar{f}$ determined by by the points
 $(L_j, f(L_j))$, $L_j < K$, and $(H_j, f(H_j))$, $H_j \ge K$. We assume linear extrapolation
 on the left using the two lowest put strikes and on the right by the two highest call strikes.
-Typically $K$ is chosen to be the futures quote of the underlying so the initial
-futures position is zero.
+Typically $K$ is chosen to be the forward of the underlying and $z$ equal
+to the current futures quote so the initial futures position is zero.
 
 ## Risk
 
@@ -204,15 +204,20 @@ the contract obligations.
 Corridor variance swaps only pay the realized return when the underlying
 is between a lower and upper value.
 The first contracts Peter Carr and I were asked to model at Banc of America
-Securities only involed the lower corridor. 
+Securities involved only the lower corridor. 
 This was entirely driven by how to get rid of the risk involved when
 the underlying moves below the lowest strike put in the static hedge.
 
-The payoff for each period becomes $R_j^2 1(X_j > L)$ so we want $f''(x) = 1(x > L)2/x^2$.
+The payoff for each period of a corridor variance swap is ${R_j^2 1(X_j > L)}$
+so the corresponding put payoff is ${\max\{K - X_j\}1(X_j > L)}$.
+This truncated put payoff in not traded in the market but can be
+approximated (using the Carr-Madan formula) by buying $(K - L)/\epsilon$
+puts at strike $L - \epsilon$, selling ${(1 + (K - L)/\epsilon}$ puts
+at strike $L$, and buying one put at strike $k. Of course $\epsilon$
+must be an integral multiple of minimum tick size but additional cost
+of placing the trades is the bid-ask spread times $(K - L)/\epsilon$.
 
-
-
-
-so $f'(x) = -21(x > L)/x + 21(x > L)/z$ and $f(x) = (-2\log x + 2x/z)1(x > L)$.
+No puts with strike below $L - \epsilon$ are purchased for the static hedge and the
+dynamic futures hedge is not entered when the underlying is below $L$.
 
 ## References
