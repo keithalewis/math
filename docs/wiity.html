@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Keith A. Lewis" />
+  <title>Simple Unified Model</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <link rel="stylesheet" href="math.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: true
+   });
+}}});
+  </script>
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Simple Unified Model</h1>
+<p class="author">Keith A. Lewis</p>
+<p class="date">Dec 15, 2026</p>
+<div class="abstract">
+<div class="abstract-title">Abstract</div>
+Trading strategies create synthetic market instruments.
+</div>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#derivative" id="toc-derivative">Derivative</a></li>
+<li><a href="#examples" id="toc-examples">Examples</a></li>
+<li><a href="#math" id="toc-math">Math</a>
+<ul>
+<li><a href="#partial-information" id="toc-partial-information">Partial
+Information</a></li>
+<li><a href="#normed-linear-space" id="toc-normed-linear-space">Normed
+Linear Space</a></li>
+<li><a href="#dual-space" id="toc-dual-space">Dual Space</a></li>
+</ul></li>
+<li><a href="#todo" id="toc-todo">TODO</a></li>
+<li><a href="#remarks" id="toc-remarks">Remarks</a>
+<ul>
+<li><a href="#the-enigma-posed" id="toc-the-enigma-posed">The Enigma
+Posed</a></li>
+</ul></li>
+<li><a href="#conclusiong" id="toc-conclusiong">Conclusiong</a></li>
+<li><a href="#references" id="toc-references">References</a></li>
+</ul>
+</nav>
+<p>What if I told you every financial market model can be parameterized
+by the equation <span class="math display">
+\tag{1} X_t D_t = X_0 M_t - \sum_{s\le t} C_s D_s
+</span> where <span class="math inline">X_t</span> is a vector of prices
+at time <span class="math inline">t</span> indexed by market
+instruments, <span class="math inline">D_t</span> is a positive measure
+depending only on information available at time <span
+class="math inline">t</span>, <span class="math inline">M_t</span> is a
+martingale measure, and <span class="math inline">C_t</span> is a vector
+of cash flows indexed by instruments paid to instrument holders?</p>
+<p>This all goes back to <span class="citation"
+data-cites="GraDod1934">(<a href="#ref-GraDod1934"
+role="doc-biblioref">Graham and Dodd 1934</a>)</span> and <span
+class="citation" data-cites="Sam1965">(<a href="#ref-Sam1965"
+role="doc-biblioref">Samuelson 1965</a>)</span>. A trivial consequence
+of <span class="math inline">(1)</span> is <span class="math display">
+\tag{2}    X_t D_t = (\sum_{t &lt; s \le u} C_s D_s + X_u D_u)|_t
+</span></p>
+<p><em>Hint</em>: Replace <span class="math inline">X_u D_u</span> by
+<span class="math inline">(1)</span> with <span
+class="math inline">t</span> replaced by <span
+class="math inline">u</span>.</p>
+<p>Read equation <span class="math inline">(2)</span> as the discounted
+price at time <span class="math inline">t</span> is the sum of
+appropriately discounted cash flows plus the forward discounted price
+given information available at time <span class="math inline">t</span>.
+As <span class="math inline">t</span> gets large <span
+class="math inline">X_t D_t</span> goes to zero and we get the
+Graham-Dodd <em>Securities Analysis</em> ansatz that the value of a
+stock is the present value of future cash flows. If there are no cash
+flows this is the Samuelson “Proof That Properly Anticipated Prices
+Fluctuate Randomly.”</p>
+<p>When I made this claim to Peter Carr he laughed and told me that it
+is not possible. Over the next six months he took me through every model
+he knew, and he probably knew every existing model at the time, before
+admitting that is a correct statement.<a href="#fn1"
+class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>The canonical example is the <span class="citation"
+data-cites="BlaSch1973">(<a href="#ref-BlaSch1973"
+role="doc-biblioref">Black and Scholes 1973</a>)</span> and <span
+class="citation" data-cites="Mer1973">(<a href="#ref-Mer1973"
+role="doc-biblioref">Merton 1973</a>)</span> model where <span
+class="math inline">{X_t = (R_t, S_t)}</span> are the money market and
+stock price with <span class="math inline">{R_t = e^{\rho t}}</span> and
+<span class="math inline">{S_t = se^{\rho t + \sigma B_t -
+\sigma^2t/2}}</span> where <span class="math inline">(B_t)</span> is
+Brownian motion. The deflator is <span class="math inline">D_t =
+e^{-\rho t}P</span> where <span class="math inline">P</span> is Wiener
+measure on the sample space of continuous functions from <span
+class="math inline">[0,\infty)</span> to the real numbers, <span
+class="math inline">C([0,\infty)</span>. The martingale measure is <span
+class="math inline">M_t = (1, e^{\sigma B_t - \sigma^2t/2})P</span>.
+Money market accounts have no cash flows and Black-Scholes/Merton
+assumed no dividends so <span class="math inline">C_t =
+(0,0)</span>.</p>
+<p>A trivial consequence of <span class="math inline">(1)</span> is
+<span class="math display">
+\tag{2}    X_t D_t = (\sum_{t &lt; s \le u} C_s D_s + X_u D_u)_t.
+</span></p>
+<p><em>Hint</em>: Replace <span class="math inline">X_u D_u</span> by
+<span class="math inline">(1)</span> with <span
+class="math inline">t</span> replaced by <span
+class="math inline">u</span>.</p>
+<p>Read equation <span class="math inline">(2)</span> as: the discounted
+price at time <span class="math inline">t</span> is the sum of
+appropriately discounted cash flows plus the forward discounted price
+given information available at time <span class="math inline">t</span>.
+When <span class="math inline">X_t = 0</span> for <span
+class="math inline">u</span> sufficiently large (e.g., the heat death of
+the universe) we get the Graham-Dodd <em>Securities Analysis</em> ansatz
+that the value of a stock is the present value of future cash flows. If
+there are no cash flows this is the Samuelson “Proof That Properly
+Anticipated Prices Fluctuate Randomly.”</p>
+<p>A trading strategy is a finite increasing sequence of trading times
+<span class="math inline">\tau_0 &lt; \cdots &lt; \tau_n</span> and a
+vectors indexed by market instruments of the number of corresponding
+shares/contracts to trade <span class="math inline">\Gamma_0, \ldots,
+\Gamma_n</span>. These accumulate to a position <span
+class="math inline">\Delta_t = \sum_{\tau_j &lt; t} \Gamma_j</span>. It
+takes time for a trade to settle so we use strict inequality. We write
+<span class="math inline">\Delta_t = \sum_{s &lt; t} \Gamma_s</span>
+where <span class="math inline">\Gamma_s = \Gamma_j</span> when <span
+class="math inline">s = \tau_j</span> and is zero otherwise.</p>
+<p>Trading strategies result in some accounting. The mark-to-market is
+the value of (potentially) unwinding the existing position and shares
+just traded at prevailing market prices, <span class="math inline">{V_t
+= (\Delta_t + \Gamma_t)\cdot X_t}</span>. The amounts showing up in the
+trading account are cash flows credited proportional to the existing
+position and trades just executed must be paid for, <span
+class="math inline">{A_t = \Delta_t\cdot C_t - \Gamma_t\cdot
+X_t}</span>. It is a less trivial consequence of <span
+class="math inline">(2)</span> that <span class="math display">
+\tag{3}    V_t D_t = (\sum_{t &lt; s \le u} A_s D_s + C_u D_u)_t.
+</span></p>
+<p><em>Hint</em>: Start by replacing <span class="math inline">V_t
+D_t</span> on the left with <span class="math inline">(\Delta_t +
+\Gamma_t)\cdot X_t D_t</span> then <span class="math inline">X_t
+D_t</span> using equation <span class="math inline">(2)</span>.</p>
+<p>Note how the value of a trading strategy corresponds to price and
+amount corresponds to cash flow.</p>
+<blockquote>
+<p><strong>Trading strategies create synthetic market
+instruments</strong>.</p>
+</blockquote>
+<section id="derivative" class="level2">
+<h2>Derivative</h2>
+<p>We now show how to use the Simple Unified Model to value, hedge, and
+manage the risk of a derivative. A (cash settled) derivative instrument
+is specified by payment amounts <span
+class="math inline">\hat{A}_j</span> at payment dates <span
+class="math inline">\hat{\tau_j}</span>. If we could find a trading
+strategy <span class="math inline">(\tau_j, \Gamma_j)</span> with <span
+class="math inline">A_{\hat{\tau}_j} = \hat{A}_j</span> and zero
+otherwise we would have a “perfect” hedge.</p>
+<p>From equation <span class="math inline">(3)</span> we have <span
+class="math inline">{V_t D_t = \sum_j \hat{A}_j
+D_{\hat{\tau_j}}</span>)_t$. Note this can be calculation from the
+contract terms and deflator <span class="math inline">(D_t)</span>.
+Since <span class="math inline">V_0 = \Gamma_0\cdot X_0</span> we have
+<span class="math inline">\Gamma_0 = D_{X_0} V_0</span> where <span
+class="math inline">D_{X_0}</span> is the Fréchet derivative<a
+href="#fn2" class="footnote-ref" id="fnref2"
+role="doc-noteref"><sup>2</sup></a>. This is the classical B-S/M initial
+delta hedge (the derivative of option value with respect to underlying
+price).</p>
+<p>The initial trade settles into the position <span
+class="math inline">\Delta_t = \Gamma_0</span>, <span
+class="math inline">t &gt; 0</span>, until the next trade. After time 0
+we have <span class="math inline">V_t = (\Delta_t + \Gamma_t)\cdot
+X_t</span> so <span class="math inline">D_{X_t} V_t = \Delta_t +
+\Gamma_t</span>. Since the position <span
+class="math inline">\Gamma_0</span> is known at time <span
+class="math inline">t</span> we can trade <span
+class="math inline">\Gamma_t = D_{X_t}V_t - \Delta_t</span>. The SUM
+does not specify <em>when</em> to make the next trade and never provides
+a “perfect” hedge. The B-S/M assumption of continuous time trading is a
+mathematical fiction that prevents analysis of this important practical
+point. No hedge is “perfect” and the SUM provides a rigorous
+mathematical foundation for managing risk.</p>
+<!--
+Stocks pay dividends, fixed income bonds pay coupons and their price
+is zero after maturity, futures have price zero
+and cash flows of the change in their periodic market quotes.
+Futures quotes are naturally occurring martingales.
+
+Equation $(1)$ goes back to [@Sam1965] "That Properly Anticipated Prices Fluctuate Randomly."
+He did use the word "martingale" in his paper, but never used the words "cash flow" or "dividend."
+Like [@Ros1978], Samuelson's context was the equity world. 
+Instead of introducing an explicit variable for cash flows they made the implicit
+assumption stock prices jumped down when they paid a dividend. Equation $(1)$ makes that explicit.
+
+Andy Kalotay seems to be the first person to point out the bond market is
+different from the stock market when he button holed Edward O. Thorpe in and airport
+and asked him about callable bonds.
+Bonds are defined entirely by their cash flows.
+
+
+
+When I made this claim to Peter Carr he laughed and told me that it is not possible.
+Over the next six months he took me through every model he knew, and he
+probably knew every existing model at the time, before admitting that
+is a correct statement.[^2]
+
+[^2]: Peter did find a models that could not be paramterize. Ross, Simple
+-->
+</section>
+<section id="examples" class="level2">
+<h2>Examples</h2>
+<p>The flotsam and jetsam</p>
+</section>
+<section id="math" class="level2">
+<h2>Math</h2>
+<p>We present the mathematics required.</p>
+<section id="partial-information" class="level3">
+<h3>Partial Information</h3>
+</section>
+<section id="normed-linear-space" class="level3">
+<h3>Normed Linear Space</h3>
+<p>We assume you know what a vector space is. A <em>normed linear
+space</em> if a vector space with a norm <span
+class="math inline">\|\cdot\|\colon X\to\RR</span> satisfying <span
+class="math inline">\|ax\| = |a|\|x\|</span>, <span
+class="math inline">\|x + y\| \le \|x\| + \|y\|</span> and <span
+class="math inline">\|x\| = 0</span> implies <span class="math inline">x
+= 0</span>, <span class="math inline">a\in\RR</span>, <span
+class="math inline">x,y\in X</span>.</p>
+</section>
+<section id="dual-space" class="level3">
+<h3>Dual Space</h3>
+<p><span class="math inline">B(S)^* \cong ba(S)</span>.</p>
+<p>No need for random variable. <span class="math inline">f\to
+E[f(X)]</span> is a measure.</p>
+</section>
+</section>
+<section id="todo" class="level2">
+<h2>TODO</h2>
+<p>Samuelson</p>
+<p>Underestimating the sample space.</p>
+</section>
+<section id="remarks" class="level2">
+<h2>Remarks</h2>
+<section id="the-enigma-posed" class="level3">
+<h3>The Enigma Posed</h3>
+<p>In competitive markets there is a buyer for every seller. If one
+could be sure that a price will rise, it would have already risen.
+Arguments like this are used to deduce that competitive prices must
+display price changes over time, <span class="math inline">X_{t+1} -
+X_t</span>, that perform a random walk with no predictable bias.</p>
+<p>Is this a correct fact about well-organized wheat or other commodity
+markets? About stock exchange prices for equity shares? About futures
+markets for wheat or other commodities, as contrasted to the actual
+“spot prices” for the concrete commodity.</p>
+<p>Or is it merely an interesting (refutable) hypothesis about actual
+markets that can somehow be put to empirical testing?</p>
+<p>Or is it a valid deduction (like the Pythagorean Theorem applicable
+to Euclidean triangles) whose truth is as immutable as <span
+class="math inline">2 + 2 = 4</span>? Does its truth follow follow from
+the very definition of “free, competitive markets?” (If so, can there
+fail to exist in New York and London actual stock and commodity markets
+with those properties; and must any failures of truism turn up be
+attributable to “manipulation,” “thinness of markets,” or other market
+imperfections?)</p>
+<p>The more one thinks about the problem, the more one wonders what it
+is that could be established by such abstract argumentation. Is the fact
+that American stocks have shown an average annual rise of more than 5
+percent over many decades compatible with “fair game” (or martingale
+property) of an unbiased random walk? Is it an exception that spot wheat
+prices generally rise (presumably because of storage costs) from the
+July harvest time to the following spring and drop during June? Is the
+fact that the price of next July’s future shows much less strong
+seasonal patterns a confirmation of the alleged truism? If so, what
+about the alleged Keynes-Hicks-Houthakker-Cootner pattern of “normal
+backwardation,” in which next July’s wheat future could be expected to
+rise in price a little (as a result of say, the following March need of
+holders of the crop to coax out, at a risk-disliking speculators with
+whom to make short-hedging transactions) ; and what about the Cootner
+pattern in which, once wheat stocks become low in March, processors
+wishing to be sure of having a minimum of wheat to process, seek
+short-selling speculators with whom to make long-hedging transactions,
+even at the cost of having the July quotation dropping a little in price
+in months like April and May?</p>
+<p>Consideration of such prosaic and mundane facts raises doubt that
+there is anything much in celestial <em>a priori reasoning</em> from the
+axiom that what can be perceived about the future must already be
+“discounted” in current price quotations. Indeed, suppose that all
+participants in actual markets are necessarily boobs when it comes to
+foreseeing the unforeseeable future. Why should “after-the-fact” price
+changes show <em>any</em> systematic pattern, such as non-bias? Are the
+very mathematical notions of probability of any relevance to actual
+market quotations? If so, how could decide that this is indeed so?</p>
+<p>Whatever the answers to these questions, I think we can suspect that
+there is no <em>a priori</em> necessity for actual Board of Trade grain
+prices to act in accordance with specific probability models.</p>
+</section>
+</section>
+<section id="conclusiong" class="level2">
+<h2>Conclusiong</h2>
+<p>People underestimate sample spaces.</p>
+<p>The real problem is describing partial information.</p>
+</section>
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-BlaSch1973" class="csl-entry" role="listitem">
+Black, Fischer, and Myron Scholes. 1973. <span>“The Pricing of Options
+and Corporate Liabilities.”</span> <em>Journal of Political Economy</em>
+81 (3): 637–54. <a
+href="http://www.jstor.org/stable/1831029">http://www.jstor.org/stable/1831029</a>.
+</div>
+<div id="ref-GraDod1934" class="csl-entry" role="listitem">
+Graham, Benjamin, and David L. Dodd. 1934. <em>Security Analysis</em>.
+New York: Whittlesey House, McGraw-Hill.
+</div>
+<div id="ref-Mer1973" class="csl-entry" role="listitem">
+Merton, Robert C. 1973. <span>“Theory of Rational Option
+Pricing.”</span> <em>Bell Journal of Economics and Management
+Science</em> 4 (1): 141–83. <a
+href="https://www.jstor.org/stable/3003143">https://www.jstor.org/stable/3003143</a>.
+</div>
+<div id="ref-Sam1965" class="csl-entry" role="listitem">
+Samuelson, Paul A. 1965. <span>“Proof That Properly Anticipated Prices
+Fluctuate Randomly.”</span> <em>Industrial Management Review</em> 6 (2):
+41–49.
+</div>
+</div>
+</section>
+<aside id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>A function <span class="math inline">F\colon X\to
+Y</span> between two normed vector spaces has a Fréchet derivative at
+<span class="math inline">x\in X</span> if there exists a linear
+operator <span class="math inline">D_x F\colon X\to Y</span> with <span
+class="math inline">F(x + h) = F(x) + D_x F(h) + o(\|h\|)</span>.<a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>A function <span class="math inline">F\colon X\to
+Y</span> between two normed vector spaces has a Fréchet derivative at
+<span class="math inline">x\in X</span> if there exists a linear
+operator <span class="math inline">D_x F\colon X\to Y</span> with <span
+class="math inline">F(x + h) = F(x) + D_x F(h) + o(\|h\|)</span>.<a
+href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+</body>
+</html>

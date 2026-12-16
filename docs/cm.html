@@ -46,7 +46,7 @@
 <header id="title-block-header">
 <h1 class="title">Carr-Madan Formula</h1>
 <p class="author">Keith A. Lewis</p>
-<p class="date">Dec 4, 2026</p>
+<p class="date">Dec 9, 2026</p>
 <div class="abstract">
 <div class="abstract-title">Abstract</div>
 European option payoffs can be replicated with cash, a forward, and a
@@ -89,7 +89,7 @@ f&#39;&#39;(k)\,dk \\
 </span> If <span class="math inline">x &gt; a</span> then <span
 class="math inline">(x - k)^+ = 0</span> for <span class="math inline">k
 &gt; x</span> so <span class="math display">
-    \int_a^x (x - k) f&#39;&#39;(k)\,dk = \int_a^\infty\ (x - k)+
+    \int_a^x (x - k) f&#39;&#39;(k)\,dk = \int_a^\infty\ (x - k)^+
 f&#39;&#39;(k)\,dk
 </span> If <span class="math inline">0\le x &lt; a</span> then <span
 class="math inline">(k - x)^+ = 0</span> for <span class="math inline">k
@@ -99,6 +99,23 @@ class="math inline">(k - x)^+ = 0</span> for <span class="math inline">k
 f&#39;&#39;(k)\,dk \\
         &amp;= \int_0^a (k - x)^+ f&#39;&#39;(k)\,dk.
 \end{aligned}
+</span> for <span
+class="math inline">f\colon[0,\infty)\to\mathbf{R}</span> when <span
+class="math inline">f&#39;&#39;</span> is integrable and <span
+class="math inline">x,a\ge0</span>.</p>
+<p>We can also prove <span class="math inline">(1)</span> by noting it
+holds at <span class="math inline">x = a</span>. Taking derivatives we
+have <span class="math display">
+\begin{aligned}
+f&#39;(x) &amp;= f&#39;(a) + \int_0^a -1(x \le k) f&#39;&#39;(k)\,dk +
+\int_a^\infty 1(x &gt; k) f&#39;&#39;(k)\,dk \\
+    &amp;= f&#39;(a) - \int_{\min\{x,a\}}^a f&#39;&#39;(k)\,dk +
+\int_a^{\max\{x,a\}} f&#39;&#39;(k)\,dk \\
+\end{aligned}
+</span> which holds at <span class="math inline">x = a</span>. Taking
+another derivate yields <span class="math display">
+    f&#39;&#39;(x) = f&#39;&#39;(x)1(x \le a) + f&#39;&#39;(x)1(x &gt;
+a).
 </span></p>
 <p>If <span class="math inline">f</span> is piecewise linear and
 continuous then <span class="math inline">f&#39;</span> is piecewise
