@@ -7,7 +7,7 @@ classoption: fleqn
 fleqn: true
 ---
 
-What if I told you every financial market model can be parameterized by the equation
+What if I told you every arbitrage-free financial market model can be parameterized by the equation
 $$
 \tag{1} X_t D_t = X_0 M_t - \sum_{s\le t} C_s D_s
 $$
@@ -16,29 +16,42 @@ by market instruments, $D_t$ is a positive measure depending only on information
 available at time $t$, $M_t$ is a martingale measure, and
 $C_t$ is a vector of cash flows indexed by instruments
 paid to instrument holders?
+If you don't believe me, read on.
 
-This all goes back to [@GraDod1934] and [@Sam1965]. A trivial consequence of $(1)$ is
+When I made this claim to Peter Carr he laughed and told me that something
+so simple cannot possibly be true.
+Over the next six months he took me through every model he knew, and he
+probably knew every existing model at the time, before admitting that
+this is a true mathematical statement.[^1]
+
+[^1]: Peter did find a model I was unable to parameterize.
+
+TODO: find citation
+
+A trivial consequence of $(1)$ is
 $$
-\tag{2}    X_t D_t = (\sum_{t < s \le u} C_s D_s + X_u D_u)|_t
+\tag{2}    X_t D_t = (X_u D_u + \sum_{t < s \le u} C_s D_s)|_t
 $$
 
-_Hint_: Replace $X_u D_u$ by $(1)$ with $t$ replaced by $u$.
+Read this as discounted prices at time $t$ are future discounted
+prices plus the sum of appropriately discounted future cash flows
+paid by holding an instrument given
+information available at time $t$.
 
-Read equation $(2)$ as the discounted price at time $t$ is the
-sum of appropriately discounted cash flows plus the forward discounted price
-given information available at time $t$.
-As $t$ gets large $X_t D_t$ goes to zero and we get the Graham-Dodd
+_Proof_: Use equation $(2)$ with $t$ substituded by $u$.
+$$
+\begin{aligned}
+(X_u D_u + \sum_{t < s \le u} C_s D_s)|_t
+    &= ((X_u D_u - \sum_{t < s \le u} C_s D_s) + \sum_{t < s \le u} C_s D_s)|_t
+\end{aligned}
+$$
+
+
+
+As $t$ gets large $X_t D_t$ goes to zero and we get the [@GraDod1934]
 _Securities Analysis_ ansatz that the value of a stock is the present value of
 future cash flows. If there are no cash flows this is the Samuelson
 "Proof That Properly Anticipated Prices Fluctuate Randomly."
-
-When I made this claim to Peter Carr he laughed and told me that it is not possible.
-Over the next six months he took me through every model he knew, and he
-probably knew every existing model at the time, before admitting that
-is a correct statement.[^1]
-
-[^1]: Peter did find a models that could not be paramterize. Ross, Simple
-If you don't believe me, read on.
 
 The canonical example is the [@BlaSch1973] and [@Mer1973] model 
 where ${X_t = (R_t, S_t)}$ are the money market and stock price
@@ -51,15 +64,8 @@ The martingale measure is $M_t = (1, e^{\sigma B_t - \sigma^2t/2})P$.
 Money market accounts have no cash flows and Black-Scholes/Merton
 assumed no dividends so $C_t = (0,0)$. 
 
-A trivial consequence of $(1)$ is
-$$
-\tag{2}    X_t D_t = (\sum_{t < s \le u} C_s D_s + X_u D_u)_t.
-$$
-
-_Hint_: Replace $X_u D_u$ by $(1)$ with $t$ replaced by $u$.
-
 Read equation $(2)$ as: the discounted price at time $t$ is the
-sum of appropriately discounted cash flows plus the forward discounted price
+sum of appropriately discounted future cash flows plus the forward discounted price
 given information available at time $t$.
 When $X_t = 0$ for $u$ sufficiently large (e.g., the heat death of
 the universe) we get the Graham-Dodd
@@ -107,10 +113,10 @@ have a "perfect" hedge.
 From equation $(3)$ we have ${V_t D_t = \sum_j \hat{A}_j D_{\hat{\tau_j}}$)_t$.
 Note this can be calculation from the contract terms and deflator $(D_t)$.
 Since $V_0 = \Gamma_0\cdot X_0$ we have $\Gamma_0 = D_{X_0} V_0$
-where $D_{X_0}$ is the Fréchet derivative[^1]. This is the classical
+where $D_{X_0}$ is the Fréchet derivative[^2]. This is the classical
 B-S/M initial delta hedge (the derivative of option value with respect to underlying price).
 
-[^1]: A function $F\colon X\to Y$ between two normed vector spaces
+[^2]: A function $F\colon X\to Y$ between two normed vector spaces
 has a Fréchet derivative at $x\in X$ if there exists a linear
 operator $D_x F\colon X\to Y$ with
 $F(x + h) = F(x) + D_x F(h) + o(\|h\|)$.
