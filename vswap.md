@@ -19,19 +19,19 @@ A remarkable fact about variance swaps is that they do not
 require a mathematical model of the underlying price, only
 a static position in European puts and calls
 and dynamically traded futures on the underlying
-that expire at the maturity of the variance swap
+that expire at the maturity of the variance swap.
 Their daily P&L is well explained by the cube of the realized return.
 Classic Black-Scholes/Merton greeks are not relevant for managing their risk.
 
 ## One Period
 
-Consider an underlying with (known) price $x$ at the beginning of a period
-and (unknown) price $X$ at the end of the period.
+Consider an underlying with known price $x$ at the beginning of a period
+and unknown price $X$ at the end of the period.
 If an option with payoff $X^2 - x^2$ at the
 end of the period has price $A$ and an option with payoff
 $(X - x)^2$ has price $B$ then $A = B$ if futures are available,
 assuming the absence of arbitrage.
-Futures pay $X - x$ at the end of the period and have price 0.
+A futures contract pays $X - x$ at the end of the period and has price 0.
 
 This follows from elementary algebra:
 $$
@@ -44,7 +44,7 @@ Note this is Taylor's formula for $f(x) = x^2$ since cubic and higher order deri
 The one-period of analog of a variance swap pays the square of the realized
 return, $((X - x)/x)^2$, at the end of the period.
 Since $x$ is known at the beginning of the period we only need to 
-replicate ${(X - x)^2 = X^2 - x^2 - 2x(X-x)}$ and scale by $1/x^2$.
+replicate ${(X - x)^2 = X^2 - x^2 - 2x(X-x)}$ and scale by the know quantity $1/x^2$.
 The first two terms on the right-hand side are a European option that can be approximately replicated
 using puts and calls via the [@CarMad2001] formula. The last term corresponds to
 shorting $2x$ futures at the beginning of the period.
@@ -67,7 +67,7 @@ Variance swap contracts are specified by an underlying instrument, observation t
 and an annualization constant.
 If the price of the underlying is $X_t$ at time $t$ and the observation times
 are ${t_0 < t_1 < \cdots < t_n}$ then 
-the annualized _realized variance_ at time $t_n$ is
+the _annualized realized variance_ at time $t_n$ is
 $$
 	\frac{1}{T}\sum_{j = 0}^{n-1} R_j^2 
 $$
@@ -80,16 +80,23 @@ the buyer to enhance their vigorish.
 
 This is the actual market definition. Mathematical finance papers
 define the average realized variance as ${(1/T)\int_0^T \sigma_t^2\,dt}$
-where $\sigma_t$ is a parameter defined in some mathematical model.
+where $\sigma_t$ is a parameter defined in some mathematical model
+that obscures the actual contract payoff.
 
-Variance swaps pay the (annualized) average realized variance minus a constant $\sigma_0^2$
-where the _par volatility_ $\sigma_0$ is negotiated to make the contract
-price zero at $t_0$.
+Variance swaps pay the (annualized) average realized variance minus a
+constant $\sigma_0^2$ at expiration where the _par volatility_ $\sigma_0$
+is negotiated to make the contract price zero at $t_0$.
 
-The ISDA standard template for variance swap contracts specifies the realized return over
+The ISDA standard template for OTC variance swap contracts specifies the realized return over
 the period $[t_j, t_{j+1}]$ by
 the _log return_ ${R_j = \log X_{j+1}/X_j = \Delta \log X_j}$
-where $\log$ is the natural logarithm.
+where $\log$ is the base $e$ natural logarithm.
+
+The first variance swap contract I saw at Banc of America Securities
+actually specified the approximation $e = 2.718281828459045$.
+ISDA's [Revised 2007 European variance swap master confirmation-agreement](https://www.isda.org/book/revised-2007-european-variance-swap-master-confirmation-agreement/)
+has "improved" the accuracy to $e=2.71828182845904523536$.
+This makes no financial sense to traders, but lawyers seem to find it important.
 
 We will use the standard definition of realized return
 $R_j = (X_{j+1} - X_j)/X_j = \Delta X_j/X_j$ to simplify the mathematical exposition.
@@ -100,12 +107,13 @@ $$
 
 __Exercise__. _Show $(\Delta \log X)^2 = (\Delta X/X)^2 - (2/3)(\Delta X/X)^3 + O((\Delta X/X)^4)$_.
 
-This shows the relationship between the log return and realized return contracts.
+This shows how log return and realized return contracts depend on $(\Delta X/X)^3$.
 
 ## Hedge
 
 The payoff of a variance swap can be approximately replicated by a
-_static hedge_ and a _dynamic hedge_.
+_static hedge_ using put and call options, a cash and forward position, and a _dynamic hedge_
+using futures.
 The static hedge is a European log contract
 and the dynamic hedge uses futures at each observation date except the last.
 The options, futures, and variance swap expiration must be the same.
