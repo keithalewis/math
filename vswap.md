@@ -105,7 +105,7 @@ $$
 	\Delta \log X = (\Delta X/X) - (1/2)(\Delta X/X)^2 + (1/3)(\Delta X/X)^3 + O((\Delta X/X)^4).
 $$
 
-__Exercise__. _Show $(\Delta \log X)^2 = (\Delta X/X)^2 - (2/3)(\Delta X/X)^3 + O((\Delta X/X)^4)$_.
+__Exercise__. _Show $(\Delta \log X)^2 = (\Delta X/X)^2 - (\Delta X/X)^3 + O((\Delta X/X)^4)$_.
 
 This shows how log return and realized return contracts depend on $(\Delta X/X)^3$.
 
@@ -152,20 +152,21 @@ $$
 -2\log X_n + 2 X_n/z + 2\log X_n - 2 X_0/z
 	= \sum_{0\le j < n} \frac{-2/X_j + 2/z}{D_j}\Delta X_j + (\Delta X_j/X_j)^2 + S_j
 $$
+Since $f'''(x) = -4/x^3$ we have $S_j \approx (-2/3)(\Delta X_j/X_j)^3$.
 Rearranging terms and simplifying gives
 $$
 \sum_{0\le j < n} \left(\frac{\Delta X_j}{X_j}\right)^2 = -2\log \frac{X_n}{X_0} + 2(X_n - X_0)/z
-+ \sum_{0\le j < n} \frac{2/X_j - 2/z}{D_j}\Delta X_j - S_j
++ \sum_{0\le j < n} \frac{2/X_j - 2/z}{D_j}\Delta X_j + (2/3)(\Delta X_j/X_j)^3
 $$
-This shows a variance swap can be replicated using a static hedge and
-a dynamic hedge with error $\sum -S_j$.
-Since $f'''(x) = -4/x^3$ we have $-S_j \approx (2/3)(\Delta X_j/X_j)^3$.
-Recall $(\Delta X/X)^2 = (\Delta \log X)^2 + (2/3)(\Delta X/X)^3$ to 
-third order so 
+to third order.
+Recall $(\Delta X/X)^2 = (\Delta \log X)^2 + (\Delta X/X)^3 + O((\Delta X_j/X_j)^4)$
+so
 $$
 \sum_{0\le j < n} (\Delta\log X_j)^2 = -2\log \frac{X_n}{X_0} + 2(X_n - X_0)/z
-+ \sum_{0\le j < n} \frac{2/X_j - 2/z}{D_j}\Delta X_j + O((\Delta X_j/X_j)^4)
++ \sum_{0\le j < n} \frac{2/X_j - 2/z}{D_j}\Delta X_j - (1/3)(\Delta X_j/X_j)^3
 $$
+to third order. The cubic terms explain the P\&L of variance swaps
+without involving classical Black-Scholes/Merton greeks.
 
 The static hedge is a European option
 that can be approximated using the Carr-Madan formula.
@@ -223,13 +224,8 @@ This truncated put payoff in not traded in the market but can be
 approximated (using the Carr-Madan formula) by buying $(K - L)/\epsilon$
 puts at strike $L - \epsilon$, selling ${(1 + (K - L)/\epsilon}$ puts
 at strike $L$, and buying one put at strike $k$. Of course $\epsilon$
-must be an integral multiple of minimum tick size so additional cost
+must be an integral multiple of minimum tick size. The additional cost
 of placing the trades is the bid-ask spread times $(K - L)/\epsilon$.
 This is compounded for every put in the static hedge.
-
-No puts with strike below $L - \epsilon$ are purchased for the static hedge and the
-dynamic futures hedge is not entered when the underlying is below $L$.
-
-The gamma profile as the underlying hits $L$ is problematic. 
 
 ## References

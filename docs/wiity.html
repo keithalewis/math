@@ -65,7 +65,7 @@
 <header id="title-block-header">
 <h1 class="title">Simple Unified Model</h1>
 <p class="author">Keith A. Lewis</p>
-<p class="date">Dec 15, 2026</p>
+<p class="date">Dec 16, 2026</p>
 <div class="abstract">
 <div class="abstract-title">Abstract</div>
 Trading strategies create synthetic market instruments.
@@ -93,8 +93,8 @@ Posed</a></li>
 <li><a href="#references" id="toc-references">References</a></li>
 </ul>
 </nav>
-<p>What if I told you every financial market model can be parameterized
-by the equation <span class="math display">
+<p>What if I told you every arbitrage-free financial market model can be
+parameterized by the equation <span class="math display">
 \tag{1} X_t D_t = X_0 M_t - \sum_{s\le t} C_s D_s
 </span> where <span class="math inline">X_t</span> is a vector of prices
 at time <span class="math inline">t</span> indexed by market
@@ -102,34 +102,40 @@ instruments, <span class="math inline">D_t</span> is a positive measure
 depending only on information available at time <span
 class="math inline">t</span>, <span class="math inline">M_t</span> is a
 martingale measure, and <span class="math inline">C_t</span> is a vector
-of cash flows indexed by instruments paid to instrument holders?</p>
-<p>This all goes back to <span class="citation"
-data-cites="GraDod1934">(<a href="#ref-GraDod1934"
-role="doc-biblioref">Graham and Dodd 1934</a>)</span> and <span
-class="citation" data-cites="Sam1965">(<a href="#ref-Sam1965"
-role="doc-biblioref">Samuelson 1965</a>)</span>. A trivial consequence
-of <span class="math inline">(1)</span> is <span class="math display">
-\tag{2}    X_t D_t = (\sum_{t &lt; s \le u} C_s D_s + X_u D_u)|_t
+of cash flows indexed by instruments paid to instrument holders? If you
+don’t believe me, read on.</p>
+<p>When I made this claim to Peter Carr he laughed and told me that
+something so simple cannot possibly be true. Over the next six months he
+took me through every model he knew, and he probably knew every existing
+model at the time, before admitting that this is a true mathematical
+statement.<a href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a></p>
+<p>TODO: find citation</p>
+<p>A trivial consequence of <span class="math inline">(1)</span> is
+<span class="math display">
+\tag{2}    X_t D_t = (X_u D_u + \sum_{t &lt; s \le u} C_s D_s)|_t
 </span></p>
-<p><em>Hint</em>: Replace <span class="math inline">X_u D_u</span> by
-<span class="math inline">(1)</span> with <span
-class="math inline">t</span> replaced by <span
-class="math inline">u</span>.</p>
-<p>Read equation <span class="math inline">(2)</span> as the discounted
-price at time <span class="math inline">t</span> is the sum of
-appropriately discounted cash flows plus the forward discounted price
-given information available at time <span class="math inline">t</span>.
-As <span class="math inline">t</span> gets large <span
-class="math inline">X_t D_t</span> goes to zero and we get the
-Graham-Dodd <em>Securities Analysis</em> ansatz that the value of a
-stock is the present value of future cash flows. If there are no cash
-flows this is the Samuelson “Proof That Properly Anticipated Prices
-Fluctuate Randomly.”</p>
-<p>When I made this claim to Peter Carr he laughed and told me that it
-is not possible. Over the next six months he took me through every model
-he knew, and he probably knew every existing model at the time, before
-admitting that is a correct statement.<a href="#fn1"
-class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>Read this as discounted prices at time <span
+class="math inline">t</span> are future discounted prices plus the sum
+of appropriately discounted future cash flows paid by holding an
+instrument given information available at time <span
+class="math inline">t</span>.</p>
+<p><em>Proof</em>: Use equation <span class="math inline">(2)</span>
+with <span class="math inline">t</span> substituded by <span
+class="math inline">u</span>. <span class="math display">
+\begin{aligned}
+(X_u D_u + \sum_{t &lt; s \le u} C_s D_s)|_t
+    &amp;= ((X_u D_u - \sum_{t &lt; s \le u} C_s D_s) + \sum_{t &lt; s
+\le u} C_s D_s)|_t
+\end{aligned}
+</span></p>
+<p>As <span class="math inline">t</span> gets large <span
+class="math inline">X_t D_t</span> goes to zero and we get the <span
+class="citation" data-cites="GraDod1934">(<a href="#ref-GraDod1934"
+role="doc-biblioref">Graham and Dodd 1934</a>)</span> <em>Securities
+Analysis</em> ansatz that the value of a stock is the present value of
+future cash flows. If there are no cash flows this is the Samuelson
+“Proof That Properly Anticipated Prices Fluctuate Randomly.”</p>
 <p>The canonical example is the <span class="citation"
 data-cites="BlaSch1973">(<a href="#ref-BlaSch1973"
 role="doc-biblioref">Black and Scholes 1973</a>)</span> and <span
@@ -148,24 +154,17 @@ class="math inline">M_t = (1, e^{\sigma B_t - \sigma^2t/2})P</span>.
 Money market accounts have no cash flows and Black-Scholes/Merton
 assumed no dividends so <span class="math inline">C_t =
 (0,0)</span>.</p>
-<p>A trivial consequence of <span class="math inline">(1)</span> is
-<span class="math display">
-\tag{2}    X_t D_t = (\sum_{t &lt; s \le u} C_s D_s + X_u D_u)_t.
-</span></p>
-<p><em>Hint</em>: Replace <span class="math inline">X_u D_u</span> by
-<span class="math inline">(1)</span> with <span
-class="math inline">t</span> replaced by <span
-class="math inline">u</span>.</p>
 <p>Read equation <span class="math inline">(2)</span> as: the discounted
 price at time <span class="math inline">t</span> is the sum of
-appropriately discounted cash flows plus the forward discounted price
-given information available at time <span class="math inline">t</span>.
-When <span class="math inline">X_t = 0</span> for <span
-class="math inline">u</span> sufficiently large (e.g., the heat death of
-the universe) we get the Graham-Dodd <em>Securities Analysis</em> ansatz
-that the value of a stock is the present value of future cash flows. If
-there are no cash flows this is the Samuelson “Proof That Properly
-Anticipated Prices Fluctuate Randomly.”</p>
+appropriately discounted future cash flows plus the forward discounted
+price given information available at time <span
+class="math inline">t</span>. When <span class="math inline">X_t =
+0</span> for <span class="math inline">u</span> sufficiently large
+(e.g., the heat death of the universe) we get the Graham-Dodd
+<em>Securities Analysis</em> ansatz that the value of a stock is the
+present value of future cash flows. If there are no cash flows this is
+the Samuelson “Proof That Properly Anticipated Prices Fluctuate
+Randomly.”</p>
 <p>A trading strategy is a finite increasing sequence of trading times
 <span class="math inline">\tau_0 &lt; \cdots &lt; \tau_n</span> and a
 vectors indexed by market instruments of the number of corresponding
@@ -373,22 +372,13 @@ Pricing.”</span> <em>Bell Journal of Economics and Management
 Science</em> 4 (1): 141–83. <a
 href="https://www.jstor.org/stable/3003143">https://www.jstor.org/stable/3003143</a>.
 </div>
-<div id="ref-Sam1965" class="csl-entry" role="listitem">
-Samuelson, Paul A. 1965. <span>“Proof That Properly Anticipated Prices
-Fluctuate Randomly.”</span> <em>Industrial Management Review</em> 6 (2):
-41–49.
-</div>
 </div>
 </section>
 <aside id="footnotes" class="footnotes footnotes-end-of-document"
 role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>A function <span class="math inline">F\colon X\to
-Y</span> between two normed vector spaces has a Fréchet derivative at
-<span class="math inline">x\in X</span> if there exists a linear
-operator <span class="math inline">D_x F\colon X\to Y</span> with <span
-class="math inline">F(x + h) = F(x) + D_x F(h) + o(\|h\|)</span>.<a
+<li id="fn1"><p>Peter did find a model I was unable to parameterize.<a
 href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn2"><p>A function <span class="math inline">F\colon X\to
 Y</span> between two normed vector spaces has a Fréchet derivative at

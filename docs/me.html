@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Keith A. Lewis" />
+  <title>Manipulating Equations</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="math.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: true
+   });
+}}});
+  </script>
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Manipulating Equations</h1>
+<p class="author">Keith A. Lewis</p>
+<p class="date">Dec 20, 2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#tree" id="toc-tree">Tree</a></li>
+<li><a href="#ski-combinator-calculus"
+id="toc-ski-combinator-calculus">SKI Combinator Calculus</a></li>
+</ul>
+</nav>
+<p>We learned when studying algebra how to manipulate equations. Since
+addition is <em>commutative</em> we can replace <span
+class="math inline">x + y</span> by <span class="math inline">y +
+x</span>, and since it is <em>associative</em> we can replace <span
+class="math inline">x + (y + z)</span> by <span class="math inline">(x +
+y) + z</span>. This allows us to write <span class="math inline">x + y +
+z</span> unambiguously.</p>
+<p><strong>Exercise</strong>. <em>Show multiplication is also
+commutative and associative</em>.</p>
+<p><em>Hint</em>: You can’t. <span class="math inline">xy = yx</span>
+and <span class="math inline">x(yz) = (xy)z</span> are <em>axioms</em>
+that are assumed to be true.</p>
+<p>Addition and multiplication satisfy the <em>distributive law</em>
+<span class="math inline">x(y + z) = xy + xz</span></p>
+<p><strong>Exercise</strong>. <em>Show <span class="math inline">x(y +
+z) = zx + xy</span></em>.</p>
+<p><em>Hint</em>: Use the axioms to manipulate the equations. <span
+class="math display">
+\begin{aligned}
+    x(y + z) &amp;=xy + xz &amp;&amp;\langle\text{distributive
+law}\rangle\\
+        &amp;=xz + xy      &amp;&amp;\langle\text{additive commutative
+law}\rangle\\
+        &amp;=zx + xy      &amp;&amp;\langle\text{multiplicative
+commutative law}\rangle\\
+\end{aligned}
+</span></p>
+<pre><code>binop { symbol, lhs, rhs }
+commute binop(a, b) -&gt; binop(b, a)
+distribute binop0(a, binop1(b, c)) -&gt; binop0(binop1(a, b), binop1(a, c))</code></pre>
+<section id="tree" class="level2">
+<h2>Tree</h2>
+<p>Let <span class="math inline">\boldsymbol{{N}}</span> denote the
+natural numbers and for <span
+class="math inline">n\in\boldsymbol{{N}}</span> let <span
+class="math inline">\boldsymbol{{n}} = \{0,1,\ldots,n-1\}</span> be the
+set of natural numbers less than <span class="math inline">n</span>. For
+any set <span class="math inline">S</span> the set exponential <span
+class="math inline">S^{\boldsymbol{{n}}}</span> is the set of all
+functions <span
+class="math inline">\boldsymbol{{s}}\colon\boldsymbol{{n}}\to S</span>
+and the Kleene star <span class="math inline">S^* = \cup_{n\in
+N}S^{\boldsymbol{{n}}}</span> is the set of all finite ordered sequence
+of elements of <span class="math inline">S</span>. The sequence having
+no elements (empty string) is denoted <span
+class="math inline">\epsilon</span>.</p>
+<p><strong>Exercise</strong>. <em>Show <span
+class="math inline">S^{\boldsymbol{{n}}}</span> can be identified with
+the set of tuples <span class="math inline">S^n =
+\{(s_0,\ldots,s_{n-1})\mid s_j\in S, 0\le j\le n\}</span></em>.</p>
+<p><em>Hint</em>: For <span class="math inline">\boldsymbol{{s}}\in
+S^{\boldsymbol{{n}}}</span> let <span
+class="math inline">\boldsymbol{{s}}(j)</span> correspond to <span
+class="math inline">s_j</span>, <span class="math inline">0\le j\le
+n</span>, for <span class="math inline">s\in S^n</span>.</p>
+<p>In what follows we will dispense with the bold font and leave the
+reader to determine whether something is a function or a tuple.</p>
+<p>If <span class="math inline">s,t\in S^*</span> define <span
+class="math inline">st</span> to be the sequence <span
+class="math inline">s</span> concatenated with the sequence <span
+class="math inline">t</span>: if <span class="math inline">s\in
+S^m</span> and <span class="math inline">t\in S^n</span> then <span
+class="math inline">st\in S^{m+n}</span> where <span
+class="math inline">st(i) = s(i)</span> if <span class="math inline">i
+&lt; m</span> and <span class="math inline">st(j) =t(j - m)</span> if
+<span class="math inline">m\le j &lt; m + n</span>.</p>
+<p><strong>Exercise</strong>. <em>Show <span
+class="math inline">s\epsilon = s = \epsilon s</span> for <span
+class="math inline">s\in S^*</span></em>.</p>
+<p><em>Hint</em>: Consider the cases <span class="math inline">m =
+0</span> or <span class="math inline">n = 0</span>.</p>
+<p><strong>Exercise</strong>. <em>Show <span class="math inline">s(tu) =
+(st)u</span> for <span class="math inline">s,t,u\in S^*</span></em>.</p>
+<p>This shows <span class="math inline">S^*</span> is a monoid.</p>
+<p>Define a partial order on <span class="math inline">S^*</span> by
+<span class="math inline">s</span> <em>precedes</em> <span
+class="math inline">t</span>, <span class="math inline">s\preceq
+t</span>, if <span class="math inline">s</span> in an initial segment of
+<span class="math inline">t</span>. A sequence <span
+class="math inline">s</span> is an <em>initial segment</em> of <span
+class="math inline">t</span> if there exists <span
+class="math inline">u\in S^*</span> with <span class="math inline">su =
+t</span>.</p>
+<p><strong>Exercise</strong>. <em>Show <span
+class="math inline">s\preceq s</span>, <span
+class="math inline">s\preceq t</span> and <span
+class="math inline">t\preceq s</span> imply <span class="math inline">s
+= t</span>, and if <span class="math inline">s\preceq t</span> and <span
+class="math inline">t\preceq u</span> then <span
+class="math inline">s\preceq u</span></em>.</p>
+<p><em>Hint</em>: <span class="math inline">s\epsilon = s</span>, if
+<span class="math inline">su = t</span> and <span class="math inline">tv
+= s</span> then <span class="math inline">tvu = t</span>, if <span
+class="math inline">sv = t</span> and <span class="math inline">tw =
+u</span> then <span class="math inline">svw = tw = u</span>.</p>
+<p>This show <span class="math inline">\preceq</span> is reflexive,
+antisymmetric, and transitive so it is a partial order. We use <span
+class="math inline">s\prec t</span> to denote <span
+class="math inline">s\preceq t</span> and <span
+class="math inline">s\not=t</span> and say <span
+class="math inline">s</span> <em>strictly precedes</em> <span
+class="math inline">t</span>.</p>
+<p>A <em>tree</em> on a set <span class="math inline">S</span> is a
+subset <span class="math inline">T\subseteq S^*</span> that is closed
+under initial segments: <span class="math inline">t\in T</span> and
+<span class="math inline">s\preceq t</span> implies <span
+class="math inline">s\in T</span>. We write $Tt = {sT<span
+class="math inline">s\preceq t\}</span>.</p>
+<p><strong>Exercise</strong>. <em>Show <span
+class="math inline">T\preceq t</span> is a tree</em>.</p>
+<p>We write <span class="math inline">s\prec t</span> if <span
+class="math inline">s\preceq t</span> and <span
+class="math inline">s\not=t</span> and <span
+class="math inline">s\succeq t</span> for <span
+class="math inline">s</span> is a successor of <span
+class="math inline">t</span> if and only if <span
+class="math inline">t\preceq s</span>.</p>
+<p>This definition might not seem to be what we usually think of as a
+tree. The <em>root</em> of the tree is <span
+class="math inline">\epsilon</span>. The level 1 <em>leaves</em> are
+<span class="math inline">\overline{T}= T\cap S^1</span> are length 1
+sequences in the tree. The level 1 <em>children</em> are <span
+class="math inline">\underline{T} = T\setminus\overline{T}</span>.</p>
+<p><strong>Exercise</strong>. <em>The children of a tree are
+trees</em>.</p>
+<p><span class="math inline">\underline{\underline{T}}</span></p>
+<p>For <span class="math inline">t\in T</span> define <span
+class="math inline">\underline{T}</span> recursively by <span
+class="math inline">\underline{\epsilon}</span> is represented by <span
+class="math inline">\mathtt{&quot;&quot;}</span>, <span
+class="math inline">\underline{s}</span> is represented by <span
+class="math inline">\mathtt{&quot;s&quot;}</span> for <span
+class="math inline">s\in S</span>, and <span
+class="math inline">\underline{s*} = ?</span>.</p>
+<p><span class="math inline">\underline(T) = \overline{T} \cup
+\cup_{a\in \overline{T}}</span></p>
+<pre><code>{a, b, c}
+abc
+
+{a, ab}
+{a, {b}}
+a(b)
+
+{a, b, aa}
+{a, {a}, b}
+
+
+{a, b, ab, ac, abc, bb}
+{a, {b, c, bc}, b, {b}}
+{a, {b, c, {b, {c}}, b, {b}}
+a(bc(b(c))b(b)</code></pre>
+</section>
+<section id="ski-combinator-calculus" class="level2">
+<h2>SKI Combinator Calculus</h2>
+<p>The <em>language</em> of the <span class="math inline">SKI</span>
+combinatory calculus is the set of all trees on the set <span
+class="math inline">{I,K,S}</span>.</p>
+<p>So <span class="math inline">S(KI) = \{S,SK,SI\}</span> and <span
+class="math inline">(SK)I = \{I, IS, IK\}</span></p>
+<p>so <span class="math inline">x\in\mathcal{L}</span> if and only if it
+it is a finite sequence of zero or more characters that can be either
+<span class="math inline">I</span>, <span class="math inline">K</span>,
+or <span class="math inline">S</span>. The <em>axioms</em> of the <span
+class="math inline">SKI</span> calculus are (1) for any <span
+class="math inline">x\in\mathcal{L}</span> we can replace <span
+class="math inline">Ix</span> with <span class="math inline">x</span>,
+(2) for any <span class="math inline">x,y\in\mathcal{L}</span> we can
+replace <span class="math inline">Kxy</span> by <span
+class="math inline">x</span>, and (3) for any <span
+class="math inline">x,y,z\in\mathcal{L}</span> we can replace <span
+class="math inline">Sxyz</span> by <span
+class="math inline">xy(xz)</span></p>
+</section>
+</body>
+</html>
