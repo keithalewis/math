@@ -1,10 +1,10 @@
 ---
-title: Lambda
+title: Lambda Calculus
 author: Keith A. Lewis
 institute: KALX, LLC
 classoption: fleqn
 fleqn: true
-abstract: The lambda calculus
+abstract: Alonzo Church's lambda calculus.
 ...
 
 \newcommand\ab{\Rightarrow}
@@ -15,28 +15,56 @@ is a $\lambda$-_expression_: a _variable_, an _abstraction_, or an _application_
 
 A variable is just a symbol. An abstraction is $(x\ab E)$ where $x$ is
 a variable and $E$ is an expression. Application is $(EF)$ where $E$ and $F$ are expressions.
-The standard notation for $x\ab E$ is $\lambda x.E$.
+Church's notation for $x\ab E$ is $\lambda x.E$.
 
-Expressions can be converted to equivalent expressions by _renaming_ and _replacing_.
+Expressions can be replace by equivalent expressions via _conversion_ and _reducing_.
 The abstraction $x\ab E[x]$ where $E$ is an expression involving the variable $x$ can be
 $\alpha$-converted to $y\ab E[y]$ renaming all (free) occurences of $x$ in $E$ as $y$.
 The application $(x\ab E)F$ can be $\beta$-reduced to $E[x\re F]$
 where all (free) occurences of $x$ in $E$ are replace by $F$.
-The standard notation for $E[x\re F]$ is $E[x:=F]$.
+Another notation for $E[x\re F]$ is $E[x:=F]$.
 
 For example, since the variable $x$ is also an expression, the abstraction
 $x\ab x$ is an expression.
 By $\alpha$-conversion we can write this as $y\ab y$ for any variable $y$.
-By $\beta$-reduction $(x\ab x)E$ is equivalent to $E$ for any expression $E$, 
+By $\beta$-reduction $(x\ab x)E$ is equivalent to $E$ for any expressions $E$, 
 so $x\ab x$ is the _identity function_.
+
+Variables in an expression can be either _bound_ or _free_.
+In an abstraction \(x\Rightarrow E\), the abstraction binds all free occurrences of
+\(x\) in \(E\). A variable occurrence is free if it is not bound by an enclosing abstraction.
+
+For example, in \(x\Rightarrow xy\), the occurrence of \(x\) is bound and the occurrence of \(y\) is free.
+
+Care must be taken when performing \(\beta\)-reduction to avoid *variable capture*. Consider
+
+\[
+(x\Rightarrow y\Rightarrow x)y.
+\]
+
+Simply replacing \(x\) by \(y\) would give \(y\Rightarrow y\), incorrectly changing the free occurrence of \(y\) in the argument into a bound occurrence.
+
+Instead, first use \(\alpha\)-conversion to rename the bound variable \(y\) to a fresh variable \(z\):
+
+\[
+(x\Rightarrow z\Rightarrow x)y.
+\]
+
+Now \(\beta\)-reduction gives
+
+\[
+z\Rightarrow y.
+\]
+
+In general, substitution must preserve the free variables of the expression being substituted. This is called *capture-avoiding substitution*.
 
 Variables in an expression can be either _bound_ or _free_.
 For an abstraction $x\ab E$ we say all free occurences of $x$ in $E$ are bound.
 A variable is free if it is not bound.
 In the abstraction $x\ab xy$ the variable $x$ is bound and $y$ is free.
 If we apply $(x\ab xy)x$ we would get $xx$ if we did not require $x$ to
-be free. We must first $\alpha$-convert/rename $x\ab xy$ to, e.g., $z\ab zy$
-to apply $(z\ab zy)x$ and $\beta$-reduce/replace to get the correct result $xy$.
+be free. We must first $\alpha$-convert $x\ab xy$ to, e.g., $z\ab zy$
+to apply $(z\ab zy)x$ and $\beta$-reduce to get the correct result $xy$.
 
 True is the expression $t = x\ab y\ab x = x\ab(y\ab x)$ 
 and false is $f = x\ab y\ab y = x\ab(y\ab y)$.
