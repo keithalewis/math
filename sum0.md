@@ -1,10 +1,40 @@
 ---
 title: Simple Unified Model
 author: Keith A. Lewis
+classoption: fleqn
+fleqn: true
 ---
+\newcommand\bs[1]{\boldsymbol{{#1}}}
+\newcommand\RR{\bs{R}}
 
-Stephen Ross generalized the Black-Scholes/Merton theory from a bond, stock, and option
-to any collection of instruments. He showed valuation had nothing to do with
+Every arbitrage free model of market instruments has the form
+$$
+    X_t D_t = M_t - \sum_{s\le t} C_s D_s
+$$
+where $X_t$ is the vector of market prices at time $t$ indexed by instruments,
+$D_t$ is a positive measure[^1] known at time $t$, $M_t$ is a vector-valued
+martingale indexed by instruments, and $C_s$ are
+the cash flows associated with holding an instrument.
+
+[^1]: This corresponds to the usual
+_stochastic discount_ $D_t = e^{-\int f_s\,ds}$ where
+$f_s$ is the short rate.
+
+This is similar to [@Sam1965] "Proof That Properly Anticipated Prices Vibrate Randomly,"
+but he did not make the distinction between real-world probability and
+risk-neutral "probability."
+
+The [@BlaSch1973] and [@Mer1972] model for a money market account and stock
+is $X_t = (R_t, S_t)$, the positive measure is $e^{\rho t}P$ where
+$P$ is Weiner measure on the sample space of
+continuous functions on the non-negative real numbers ${\Omega = C([0,\infty))}$.
+The martingale measure is ${M_t = (1, se^{\sigma B_t - \sigma^2 t/2})P}$ where $s$ is the
+initial stock price, $\sigma$ is its constant volatility and
+${B_t\colon\Omega\to\RR}$ by ${B_t(\omega) = \omega(t)}$ is Brownian motion.
+
+[@Ros1978] showed how to radically simplify the Black-Scholes/Merton theory
+and generalized it to any collection of instruments.
+He showed valuation had nothing to do with
 probability. Positive measures having mass 1 show up, but
 they are not the "probability" of anything.
 Instead of the sophisticated machinery of Ito processes and
@@ -37,3 +67,9 @@ Market instruments have both prices and cash flows. Trading strategies
 create synthetic market instruments where the mark-to-market
 corresponds to price and the amount involved in active trading
 corresponds to cash flows.
+
+## Remarks
+
+"A Rational Theory" Clifford Truesdell.
+
+## References

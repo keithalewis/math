@@ -12,9 +12,25 @@ abstract: A variable and the probability of the values it can have.
 \renewcommand{\o}[1]{\bar{#1}}
 
 A _random variable_ is a variable, a symbol that takes the place of
-number in an equation or inequality, and the probability of the values it can have.
-Random variables are specified by their _cumulative distribution function_
-$F^X(x)$, or just $F(x)$, if $X$ is understood, giving the probability $X\le x$.
+number in an equation or inequality, together with the probability of the values it can have.
+
+A _discrete random variable_ $X$ is defined by its possible values $(x_i)$ and
+the probability it takes on those values, $P(X = x_i) = p_i$ where
+$p_i\ge0$ and $\sum_i p_i = 1$.
+
+A _continuous random variable_ is defined by a _density function_ $f$ on possible
+values in $\RR$ where $f\ge0$ and $\int_\RR f(x)\,dx = 1$.
+The probability $X$ is less than or equal to $x$ is
+$F(x) = \int_{-\infty}^x f(u)\,du$.
+
+__Exercise__. _Show if $a < b$ then $F(a)\le F(b)$_.
+
+_Hint_: $\int_a^b f(x)\,dx \ge0$.
+
+__Exercise__. _Show if $f = 0$ on $[a,b]$ then $F(a) = F(b)$_.
+
+Every random variable is specified by its _cumulative distribution function_
+$F(x) = P(X\le x)$.
 
 Every cdf must satisfy $0\le F\le 1$ since it is a probability and
 is nondecreasing, $F(x) \le F(y)$ if $x < y$, since $X\le x$ implies $X\le y$.
