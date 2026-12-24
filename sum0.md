@@ -7,7 +7,7 @@ fleqn: true
 \newcommand\bs[1]{\boldsymbol{{#1}}}
 \newcommand\RR{\bs{R}}
 
-Every arbitrage free model of market instruments has the form
+Every arbitrage-free model of market instruments has the form
 $$
     X_t D_t = M_t - \sum_{s\le t} C_s D_s
 $$
@@ -22,14 +22,19 @@ $f_s$ is the short rate.
 
 This is similar to [@Sam1965] "Proof That Properly Anticipated Prices Vibrate Randomly,"
 but he did not make the distinction between real-world probability and
-risk-neutral "probability."
+risk-neutral "probability." Futures _quotes_ are naturally occuring
+martingales. The _price_ of a futures contract is always zero and pays the
+difference of quotes over an marking period at the end of the period.
+The quote at expiration is equal to the price of the underlying. Prior
+to that it is determined by the futures exchange order book.
 
-The [@BlaSch1973] and [@Mer1972] model for a money market account and stock
-is $X_t = (R_t, S_t)$, the positive measure is $e^{\rho t}P$ where
-$P$ is Weiner measure on the sample space of
+The [@BlaSch1973] and [@Mer1973] model for a money market account and stock
+is $X_t = (R_t, S_t)$, the positive measure is $e^{-\rho t}P$ where
+$\rho$ is the continuously compounded risk-free interest rate and
+$P$ is Wiener measure on the sample space of
 continuous functions on the non-negative real numbers ${\Omega = C([0,\infty))}$.
 The martingale measure is ${M_t = (1, se^{\sigma B_t - \sigma^2 t/2})P}$ where $s$ is the
-initial stock price, $\sigma$ is its constant volatility and
+initial stock price, $\sigma$ is its constant volatility, and
 ${B_t\colon\Omega\to\RR}$ by ${B_t(\omega) = \omega(t)}$ is Brownian motion.
 
 [@Ros1978] showed how to radically simplify the Black-Scholes/Merton theory
@@ -37,7 +42,7 @@ and generalized it to any collection of instruments.
 He showed valuation had nothing to do with
 probability. Positive measures having mass 1 show up, but
 they are not the "probability" of anything.
-Instead of the sophisticated machinery of Ito processes and
+Instead of the sophisticated machinery of It\hat{o} processes and
 partial differential equations he used the Hahn-Banach theorem:
 a point not in a convex set can be separated by a hyperplane.
 
