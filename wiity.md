@@ -252,7 +252,7 @@ no _a priori_ necessity for actual Board of
 Trade grain prices to act in accordance
 with specific probability models.
 
-## Conclusiong
+## Conclusion
 
 People underestimate sample spaces.
 
