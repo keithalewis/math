@@ -3,22 +3,36 @@ title: Simple Unified Model
 author: Keith A. Lewis
 classoption: fleqn
 fleqn: true
----
+...
+
 \newcommand\bs[1]{\boldsymbol{{#1}}}
 \newcommand\RR{\bs{R}}
+\newcommand\AA{\mathcal{A}}
+
+Introduction...
+
+This essay uses the simple fact that random variables are in one-to-one
+correspondence with positive finitely-additive measures having mass
+one[^1] where the measure of event $A$ is $E[1_A(X)]$ and the _indicator
+function_ is defined by $1_A(x) = 1$ if $x\in A$ and is zero otherwise.
+If $X$ is a random variable on sample space $\Omega$ we use $dX$ to denote the corresponding
+measure so $E[f(X)] = \int_\Omega f\,dX$.
+
+[^1]: This is the mathematical definition of a "probability measure"
+but this will be the first and last mention of that term.
+We also have no need for countably-additive measures.
+
+If $X$ is a random variable and $Y$ is a function on $\Omega$ then $YX$ is
+the measure ${A\mapsto E[Y 1_A(X)] = \int_A Y\,dX}$ for $A\subseteq\Omega$.
 
 Every arbitrage-free model of market instruments has the form
 $$
-    X_t D_t = M_t - \sum_{s\le t} C_s D_s
+\tag{1}    X_t\,dD_t = dM_t - \sum_{s\le t} C_s\,dD_s
 $$
 where $X_t$ is the vector of market prices at time $t$ indexed by instruments,
-$D_t$ is a positive measure[^1] known at time $t$, $M_t$ is a vector-valued
+$dD_t$ is a positive measure known at time $t$, $dM_t$ is a vector-valued
 martingale indexed by instruments, and $C_s$ are
 the cash flows associated with holding an instrument.
-
-[^1]: This corresponds to the usual
-_stochastic discount_ $D_t = e^{-\int f_s\,ds}$ where
-$f_s$ is the short rate.
 
 This is similar to [@Sam1965] "Proof That Properly Anticipated Prices Vibrate Randomly,"
 but he did not make the distinction between real-world probability and
@@ -29,29 +43,26 @@ The quote at expiration is equal to the price of the underlying. Prior
 to that it is determined by the futures exchange order book.
 
 The [@BlaSch1973] and [@Mer1973] model for a money market account and stock
-is $X_t = (R_t, S_t)$, the positive measure is $e^{-\rho t}P$ where
+is $X_t = (R_t, S_t)$, the positive measure is $dD_t = e^{-\rho t}P$ where
 $\rho$ is the continuously compounded risk-free interest rate and
 $P$ is Wiener measure on the sample space of
 continuous functions on the non-negative real numbers ${\Omega = C([0,\infty))}$.
-The martingale measure is ${M_t = (1, se^{\sigma B_t - \sigma^2 t/2})P}$ where $s$ is the
+The martingale measure is ${dM_t = (1, se^{\sigma B_t - \sigma^2 t/2})P}$ where $s$ is the
 initial stock price, $\sigma$ is its constant volatility, and
 ${B_t\colon\Omega\to\RR}$ by ${B_t(\omega) = \omega(t)}$ is Brownian motion.
 
 [@Ros1978] showed how to radically simplify the Black-Scholes/Merton theory
 and generalized it to any collection of instruments.
-He showed valuation had nothing to do with
-probability. Positive measures having mass 1 show up, but
-they are not the "probability" of anything.
+He showed valuation had nothing to do with probability.
 Instead of the sophisticated machinery of It\hat{o} processes and
 partial differential equations he used the Hahn-Banach theorem:
 a point not in a convex set can be separated by a hyperplane.
 
-This short note provides a simple and rigorous mathematical model for valuing, hedging,
-and managing the risk of all derivative instruments. It is based on [@Ros1978]
-"A Simple Approach to the Valuation of Risky Streams" where he showed
-
 > If there are no arbitrage opportunities in a market, then there must exist a (not generally unique)
 positive linear operator that can be used to value all marketed assets.
+
+This essay provides a simple and rigorous mathematical model for valuing, hedging,
+and managing the risk of all derivative instruments.
 
 Ross's "not generally unique positive linear operator" is a measure used
 to convert prices and cash flows to values that generalize [@GraDod1934] and [@Sam1965].
@@ -73,8 +84,94 @@ create synthetic market instruments where the mark-to-market
 corresponds to price and the amount involved in active trading
 corresponds to cash flows.
 
+## SUM
+
+The Simple Unified Model specifies a totally ordered set $T$ of trading times,
+a set $I$ of tradeable market instruments, a sample space $\Omega$ of
+all possible market out comes, and a collection of
+set algebras on $\Omega$, $(\AA_t)_{t\in T}$, where $\AA_t$ represents the
+information available at time $t$.
+
+### Market
+
+Instruments have _prices_ $X_t\colon\AA_t\to\RR^I$ and _cash flows_ $C_t\colon\AA_t\to\RR$
+where we use the notation $X\colon\AA\to\RR$ to indicate $X$ is measurable with
+respect to the algebra of sets $\AA$. If $\AA$ is finite then its
+atoms form a partition of the sample space and measurability corresponds
+to the function being constant on atoms. In this case $X$ _is_ a function
+on the atoms.
+
+### Trading
+
+A _trading strategy_ is a finite number of stopping times $\tau_0 < \cdots < \tau_n$
+and the number of shares to purchase at those times $\Gamma_j\colon\AA_{\tau_j}\to\RR^I$.
+The _position_ at time $t$ is the accumulated number of shares
+$\Delta_t = \sum_{\tau_j < t} \Gamma_j$. We use strict inequality to reflect
+the fact it takes times for trades to settle and write
+$\Delta_t = \sum_{s < t} \Gamma_s$ where $\Gamma_s = \Gamma_j$ when $s = \tau_j$
+and is zero otherwise.
+
+### Accounting
+
+Trading leads to accounting. The _value_ or mark-to-market of a trading
+strategy is the putative liquidated value of selling your existing
+positions and trades just executed at current market prices:
+${V_t = (\Delta_t + \Gamma_t)\cdot X_t}$.
+
+The _amounts_ associated with a trading strategy are
+receiving cash flows in proportion to your existing position
+and paying for trades just executed:
+${A_t = \Delta_t\cdot C_t - \Gamma_t\cdot X_t}$.
+
+## Consequences
+
+First we note equation $(1)$ implies
+$$
+\tag{2} X_t\,dD_t = (X_u\,dD_u + \sum_{t < s \le u} C_s\,dD_s)|_{\AA_t}
+$$
+where $dM|_{\AA}$ denotes a measure restricted to an algebra of sets.
+Replace $X_u\,dD_u$ by equation $(1)$ with $t$ substituted by $u$
+and simplify.
+
+A slightly more complicated consequence is
+$$
+\tag{3} V_t\,dD_t = (V_u\,dD_u + \sum_{t < s \le u} A_s\,dD_s)|_{\AA_t}.
+$$
+The proof involves $V_t\,dD_t = (\Delta_t + \Gamma_t)\cdot X_\,dD_t
+and replacing $X_t\,dD_t$ with equation $(2)$.
+
+### Derivative
+
+...
+
 ## Remarks
 
 "A Rational Theory" Clifford Truesdell.
+
+
+## Appendix
+
+This essay makes use of the simple observation that every random
+variable $X$ gives rise to a linear functional ${f\mapsto E[f(X)]}$
+where $f$ is a bounded function on the sample space $\Omega$.
+This gives rise to a finitely-additive measure $\Xi\in ba(\Omega)$
+by $\Xi(A) = E[1_A(X)]$ for any $A\subseteq\Omega$.
+
+__Exercise__. _Show ${\Xi(\emptyset) = 0}$ and ${\Xi(A\cup B)
+= \Xi(A) + \Xi(B)}$ when $A$ and $B$ are disjoint_.
+
+_Hint_: Use linearity and $1_\emptyset = 0$, ${1_{A\cap B} = 1_A + 1_B}$.
+
+This shows $\Xi$ is finitely-additive.
+
+Finitely-additive measures give rise to linear functionals
+on the space of bounded functions.
+Every bounded function can be uniformly approximated by
+a finite sum $\sum_i a_i 1_{A_i}$ using pairwise-disjoint sets
+$(A_i)$ with coefficient $a_i\in\RR$.
+
+__Exercise__. _Show if $f = \sum_i a_i \Xi(A_i)} = 0$ then 
+$a_i = 0$ for all $i$_.
+
 
 ## References
