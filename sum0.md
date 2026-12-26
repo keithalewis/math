@@ -14,7 +14,7 @@ based on [@Ros1978].
 Ross generalized their theory to
 _any_ collection of instruments, not just a bond, stock, and option.
 He also showed valuation, hedging, and managing the 
-risk of any arbitrage-free portfolio is a purely geometric fact;
+risk of any arbitrage-free portfolio is a purely geometric fact --
 there is no need for probability theory, much less Ito processes
 and partial differential equations.
 
@@ -43,31 +43,8 @@ on the atoms of $\AA$ and we write $X\colon\AA\to\RR$.
 The _law_ of $X$ is $F^X(x) = P(X\le x) = P(\omega\in\Omega\mid X(\omega)\le x)$
 for $x\in\RR$. Given a function $f\colon\RR\to\RR$ the _expected value_
 of $f(X)$ is $E[f(X)] = \int_\Omega f(X(\omega))\,dP(\omega)$.
-
-
-
-Random variables are defined by
-the probability they take on a value less than or equal to
-a given real number $x\in\RR$: $P(X\le x) = F(x)$.
-We call $F$ the _law_ of $X$.
-
-We will use the simple fact that random variables are in one-to-one
-correspondence with positive finitely-additive measures having mass
-
-one[^1].
-
-
-where the measure of event $A$ is $E[1_A(X)]$ and the _indicator
-function_ is defined by $1_A(x) = 1$ if $x\in A$ and is zero otherwise.
-If $X$ is a random variable on sample space $\Omega$ we use $dX$ to denote the corresponding
-measure so $E[f(X)] = \int_\Omega f\,dX$.
-
-[^1]: This is the mathematical definition of a "probability measure"
-but this will be the first and last mention of that term.
-We also have no need for countably-additive measures.
-
-If $X$ is a random variable and $Y$ is a function on $\Omega$ then $YX$ is
-the measure ${A\mapsto E[Y 1_A(X)] = \int_A Y\,dX}$ for $A\subseteq\Omega$.
+In what follows, we will use $dX$ to correspond to the
+probability measure for the random variable $X$.
 
 Every arbitrage-free model of market instruments has the form
 $$
