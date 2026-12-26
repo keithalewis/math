@@ -7,13 +7,57 @@ fleqn: true
 
 \newcommand\bs[1]{\boldsymbol{{#1}}}
 \newcommand\RR{\bs{R}}
-\newcommand\AA{\mathcal{A}}
+\renewcommand\AA{\mathcal{A}}
 
-Introduction...
+This essay provides a replacement for the [@BlaSch1973] and [@Mer1973] model
+based on [@Ros1978].
+Ross generalized their theory to
+_any_ collection of instruments, not just a bond, stock, and option.
+He also showed valuation, hedging, and managing the 
+risk of any arbitrage-free portfolio is a purely geometric fact;
+there is no need for probability theory, much less Ito processes
+and partial differential equations.
 
-This essay uses the simple fact that random variables are in one-to-one
+Experts in the academic field seem to have trouble realizing they can
+cast off their cognitive anchor in the unnecessary flotsam and jetsam of the
+classical Black-Scholes and Merton theory.
+Continuous-time trading is a mathematical fiction.
+Every trading strategy involves only a finite number of trades.
+The Simple Unified Model provides a rigorous foundation for
+the crucial considerations involved in when and how much to trade
+instead of sweeping them under the continuous-time rug.
+
+A _probability space_ is a _sample space_ $\Omega$ denoting the set of possible outcomes,
+an _algebra of sets_ $\AA$ on $\Omega$ representing partial information,
+and a _probability measure_ $P$ taking events in $\AA$ to a number
+between 0 and 1. A _random variable_ is
+a variable, a symbol that can take the place of
+a number in an equation or inequation, together with the probability
+of the values it can take on. They are modeled as functions $X\colon\Omega\to\RR$.
+that are measurable with respect to $\AA$.
+If $\AA$ is finite then its
+atoms form a partition of the sample space and measurability corresponds
+to the function being constant on atoms. In this case $X$ _is_ a function
+on the atoms of $\AA$ and we write $X\colon\AA\to\RR$.
+
+The _law_ of $X$ is $F^X(x) = P(X\le x) = P(\omega\in\Omega\mid X(\omega)\le x)$
+for $x\in\RR$. Given a function $f\colon\RR\to\RR$ the _expected value_
+of $f(X)$ is $E[f(X)] = \int_\Omega f(X(\omega))\,dP(\omega)$.
+
+
+
+Random variables are defined by
+the probability they take on a value less than or equal to
+a given real number $x\in\RR$: $P(X\le x) = F(x)$.
+We call $F$ the _law_ of $X$.
+
+We will use the simple fact that random variables are in one-to-one
 correspondence with positive finitely-additive measures having mass
-one[^1] where the measure of event $A$ is $E[1_A(X)]$ and the _indicator
+
+one[^1].
+
+
+where the measure of event $A$ is $E[1_A(X)]$ and the _indicator
 function_ is defined by $1_A(x) = 1$ if $x\in A$ and is zero otherwise.
 If $X$ is a random variable on sample space $\Omega$ we use $dX$ to denote the corresponding
 measure so $E[f(X)] = \int_\Omega f\,dX$.
@@ -54,7 +98,7 @@ ${B_t\colon\Omega\to\RR}$ by ${B_t(\omega) = \omega(t)}$ is Brownian motion.
 [@Ros1978] showed how to radically simplify the Black-Scholes/Merton theory
 and generalized it to any collection of instruments.
 He showed valuation had nothing to do with probability.
-Instead of the sophisticated machinery of It\hat{o} processes and
+Instead of the sophisticated machinery of Ito processes and
 partial differential equations he used the Hahn-Banach theorem:
 a point not in a convex set can be separated by a hyperplane.
 
@@ -137,7 +181,7 @@ A slightly more complicated consequence is
 $$
 \tag{3} V_t\,dD_t = (V_u\,dD_u + \sum_{t < s \le u} A_s\,dD_s)|_{\AA_t}.
 $$
-The proof involves $V_t\,dD_t = (\Delta_t + \Gamma_t)\cdot X_\,dD_t
+The proof involves ${V_t\,dD_t = (\Delta_t + \Gamma_t)\cdot X_t\,dD_t}$
 and replacing $X_t\,dD_t$ with equation $(2)$.
 
 ### Derivative
@@ -147,31 +191,5 @@ and replacing $X_t\,dD_t$ with equation $(2)$.
 ## Remarks
 
 "A Rational Theory" Clifford Truesdell.
-
-
-## Appendix
-
-This essay makes use of the simple observation that every random
-variable $X$ gives rise to a linear functional ${f\mapsto E[f(X)]}$
-where $f$ is a bounded function on the sample space $\Omega$.
-This gives rise to a finitely-additive measure $\Xi\in ba(\Omega)$
-by $\Xi(A) = E[1_A(X)]$ for any $A\subseteq\Omega$.
-
-__Exercise__. _Show ${\Xi(\emptyset) = 0}$ and ${\Xi(A\cup B)
-= \Xi(A) + \Xi(B)}$ when $A$ and $B$ are disjoint_.
-
-_Hint_: Use linearity and $1_\emptyset = 0$, ${1_{A\cap B} = 1_A + 1_B}$.
-
-This shows $\Xi$ is finitely-additive.
-
-Finitely-additive measures give rise to linear functionals
-on the space of bounded functions.
-Every bounded function can be uniformly approximated by
-a finite sum $\sum_i a_i 1_{A_i}$ using pairwise-disjoint sets
-$(A_i)$ with coefficient $a_i\in\RR$.
-
-__Exercise__. _Show if $f = \sum_i a_i \Xi(A_i)} = 0$ then 
-$a_i = 0$ for all $i$_.
-
 
 ## References
