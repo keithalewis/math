@@ -82,4 +82,25 @@ __Exercise__. _Show $\{A_i\mid i\in\NN\}$ is a partition of $S$_.
 
 $h(\pi) = \#dit(\pi)/#S^2$
 
+## Options
+
+Assume $P(X = k_i) = q_i$, $i\in I$, $E[X] = x$, and $E[(k_j - X)^+] = p_j$, $j\in J\subseteq J$.
+
+Maximize the logical entropy $(1 - \sum_i q_i^2)/2$ under these constraints.
+$$
+    0 = -q_i - \lambda k_i - \sum_{j\in J}\mu_j (k_j - k_i)^+
+$$
+    q_i = -\lambda k_i - (k-k_i)^+'\mu
+$$
+$$
+    q = -\lambda k - K\mu
+$$
+Where $K_{ij} = (k_j - k_i)^+$.
+$$
+\begin{aligned}
+    s &= k'(-\lambda k - K\mu \\
+    p &= K( -\lambda k - K\mu) \\
+\end{aligned}
+$$
+
 ## References
