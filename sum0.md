@@ -9,62 +9,105 @@ fleqn: true
 \newcommand\RR{\bs{R}}
 \renewcommand\AA{\mathcal{A}}
 
-This essay provides a replacement for the [@BlaSch1973] and [@Mer1973] model
-based on [@Ros1978].
-Ross generalized their theory to
-_any_ collection of instruments, not just a bond, stock, and option.
-He also showed valuation, hedging, and managing the 
-risk of any arbitrage-free portfolio is a purely geometric fact --
-there is no need for probability theory, much less Ito processes
-and partial differential equations.
+The Simple Unified Model is a replacement for the [@BlaSch1973]
+and [@Mer1973] model based on [@Ros1978].  Ross generalized their
+theory to _any_ collection of instruments, not just a bond, stock,
+and option.  He also showed valuation, hedging, and managing the risk
+of any arbitrage-free portfolio is a purely geometric fact -- there
+is no need for probability theory, much less Ito processes and partial
+differential equations.
 
-Experts in the academic field seem to have trouble realizing they can
+Academic experts seem to have trouble acknowledging they can
 cast off their cognitive anchor in the unnecessary flotsam and jetsam of the
 classical Black-Scholes and Merton theory.
-Continuous-time trading is a mathematical fiction.
-Every trading strategy involves only a finite number of trades.
-The Simple Unified Model provides a rigorous foundation for
-the crucial considerations involved in when and how much to trade
-instead of sweeping them under the continuous-time rug.
+Continuous-time trading is not just a mathematical fiction --
+it leads to untenable results such as the doubling strategy of [@HarKre1979].
+
+The Simple Unified Model insists every trading strategy involves only a finite number of trades
+and provides a rigorous foundation for
+the crucial considerations of when and how much to trade.
+The last half of the paper is devoted to applications of the SUM,
+its limitations, and suggestions for future research.
+
+## Probability
+
+We review basic probability concepts and define a notation $dX$ for the probability measure
+associated with a random variable $X$. For any bounded function $f$
+$$
+    E[f(X)] = \int_\Omega f(X(\omega))\,dX(\omega)
+$$
 
 A _probability space_ is a _sample space_ $\Omega$ denoting the set of possible outcomes,
-an _algebra of sets_ $\AA$ on $\Omega$ representing partial information,
-and a _probability measure_ $P$ taking events in $\AA$ to a number
-between 0 and 1. A _random variable_ is
-a variable, a symbol that can take the place of
+an algebra of sets $\AA$ on $\Omega$ representing partial information
+about $\Omega$, and a probability measure $P$ on $\AA$.
+
+An _algebra of sets_ on $\Omega$ is a collection of subsets
+of $\Omega$ that is closed under union and complement with
+respect to $\Omega$.
+
+__Exercise__. _Show algebras of sets are closed under intersection_.
+
+_Hint_: Use De Morgan's laws.
+
+If $\AA$ is finite then the atoms of $\AA$ are a partition of $\Omega$.
+An element $A\in\AA$ is an _atom_ if $B\in\AA$ and $B\subseteq A$ implies
+$B = \emptyset$ or $B = A$. A _partition_ of a set is a collection of
+pairwise disjoint subsets with union equal to the set.
+
+__Exercise__: _Show $A_\omega = \cap\{A\in\AA\mid\omega\in A\}$ is an atom of $\AA$
+containing $\omega\in\Omega$_.
+
+_Hint_: Show $A_\omega\cap A_{\omega'}\not=\emptyset$ implies $A_\omega = A_{\omega'}$
+using the fact $A_\omega\cap A_{\omega'}\in\AA$ and the definition of an atom.
+
+__Exercise__: _Show $\{A_\omega\mid\omega\in\Omega\}$ is a partition of $\Omega$_.
+
+_Hint_ Use the previous exercise and $\omega\in A_\omega$ for every $\omega\in\Omega$ so their union is $\Omega$.
+
+Partitions represent partial information about outcomes.
+Full information corresponds to the partition of singletons
+$\{\{\omega\}\mid\omega\in\Omega\}$ -- you know exactly which
+$\omega\in\Omega$ occurred.  No information corresponds to the
+singleton partition $\{\Omega\}$ -- you know only that $\omega\in\Omega$.
+Partial information is knowing which atom $\omega$ belongs to.
+
+A _random variable_ is a variable, a symbol that can take the place of
 a number in an equation or inequation, together with the probability
-of the values it can take on. They are modeled as functions $X\colon\Omega\to\RR$.
+of the values it can take on. They are modeled as functions
+from the sample space to the real numbers $X\colon\Omega\to\RR$
 that are measurable with respect to $\AA$.
 If $\AA$ is finite then its
-atoms form a partition of the sample space and measurability corresponds
+atoms form a partition of the sample space and _measurability_ corresponds
 to the function being constant on atoms. In this case $X$ _is_ a function
 on the atoms of $\AA$ and we write $X\colon\AA\to\RR$.
 
-The _law_ of $X$ is $F^X(x) = P(X\le x) = P(\omega\in\Omega\mid X(\omega)\le x)$
-for $x\in\RR$. Given a function $f\colon\RR\to\RR$ the _expected value_
-of $f(X)$ is $E[f(X)] = \int_\Omega f(X(\omega))\,dP(\omega)$.
-In what follows, we will use $dX$ to correspond to the
-probability measure for the random variable $X$.
+## Model
 
 Every arbitrage-free model of market instruments has the form
 $$
 \tag{1}    X_t\,dD_t = dM_t - \sum_{s\le t} C_s\,dD_s
 $$
-where $X_t$ is the vector of market prices at time $t$ indexed by instruments,
+where $X_t$ is the vector-valued random variable of market prices at time $t$ indexed by instruments,
 $dD_t$ is a positive measure known at time $t$, $dM_t$ is a vector-valued
 martingale indexed by instruments, and $C_s$ are
 the cash flows associated with holding an instrument.
+Note this is not a stochastic differential equation, it is simply
+equality of measures.
 
 This is similar to [@Sam1965] "Proof That Properly Anticipated Prices Vibrate Randomly,"
 but he did not make the distinction between real-world probability and
-risk-neutral "probability." Futures _quotes_ are naturally occuring
-martingales. The _price_ of a futures contract is always zero and pays the
-difference of quotes over an marking period at the end of the period.
+risk-neutral "probability." Futures _quotes_ are naturally occurring
+martingales. The _price_ of a futures contract is always zero, modulo
+setting up a margin account at an exchange, and pays the
+difference of quotes over each marking period at the end of the period.
 The quote at expiration is equal to the price of the underlying. Prior
-to that it is determined by the futures exchange order book.
+to that it is determined by the participants in the futures exchange order book.
 
-The [@BlaSch1973] and [@Mer1973] model for a money market account and stock
-is $X_t = (R_t, S_t)$, the positive measure is $dD_t = e^{-\rho t}P$ where
+### B-S/M
+
+The [@BlaSch1973] and [@Mer1973] model involves Brownian motion.
+They specify a money market account and stock
+by $X_t = (R_t, S_t)$, the positive measure is $dD_t = e^{-\rho t}P$ where
 $\rho$ is the continuously compounded risk-free interest rate and
 $P$ is Wiener measure on the sample space of
 continuous functions on the non-negative real numbers ${\Omega = C([0,\infty))}$.
