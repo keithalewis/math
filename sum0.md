@@ -83,8 +83,9 @@ atoms form a partition of the sample space and _measurability_ corresponds
 to the function being constant on atoms. In this case $X$ _is_ a function
 on the atoms of $\AA$ and we write $X\colon\AA\to\RR$.
 
-If $Y$ is another (bounded) random variable the define the measure
+If $Y$ is another (bounded) random variable define the measure
 $Y\,dX$ by $(Y\,dX)(A) = \int_A Y\,dX$ for $A\in\AA$.
+We say $Y$ is the _Radon-Nykodym derivative_ of $Y\,dX$ with respect to $dX$.
 
 ## Model
 
@@ -208,21 +209,25 @@ and replacing $X_t\,dD_t$ with equation $(2)$.
 
 ### Derivative
 
-A (cash settled) derivative contract is specified by stopping times ${\hat{\tau}_j}$ and cash
-flows $\hat{A}_j$.  If there exists a trading strategy
+A (cash settled) derivative contract is specified by stopping times ${\hat{\tau}_j}$ and _payments_
+$\hat{A}_j$.  If there exists a trading strategy
 $(\tau_j,\Gamma_j)$ with ${\sum_j \Gamma_j = 0}$, ${A_{\hat{\tau}_j} = \hat{A}_j}$
 and ${A_t = 0}$ (self-financing) otherwise, then a perfect hedge exists.
+Typically it is assumed there is a money-market account that can be used to
+satisfy the self-financing condition.
 The value of the derivative instrument is determined by
 $$
 \tag{4}	V_t D_t = (\sum_{\hat{\tau}_j > t} \hat{A}_j D_{\hat{\tau}_j})|_{\AA_t}.
 $$
-Note the right hand side is determined by the contract specifications and _deflator_ $D_t$.
+Note the right hand side is determined by the contract specifications and _deflator_ $(D_t)_{t\in T}$.
 Assuming $\tau_0 = 0$, $V_0 = \Gamma_0\cdot X_0$ so the initial hedge $\Gamma_0$ is the Fréchet 
 derivative $D_{X_0}V_0$ with respect to $X_0$.
 Since $V_t = (\Gamma_t + \Delta_t)\cdot X_t$ we have
 $\Gamma_t = D_{X_t}V_t - \Delta_t$. Note $\Delta_t$ is known prior to time $t$.
 
 > $\Delta$ is delta and $\Gamma$ is gamma.
+
+TODO: insert hedging table???
 
 What this theory does not tell us is
 when to trade. We could let $\tau_j = j\Delta t$
@@ -248,10 +253,13 @@ The SUM forces you to attune to this fundamental issue.
 
 ## Application
 
+We now show how to apply the SUM to valuing, hedging, and managing
+the risk of any portfolio of instruments.
+
 People tend to underestimate sample spaces. Of course the actual sample
 space consists of the entire universe, but as Jorge Luis Borges pointed
 out in "On Exactitude in Science", that is not particularly useful.
-They also tend to make implicit assumptions to prematurely simplify problems.
+People also tend to make implicit assumptions to prematurely simplify problems.
 
 Even the B-S/M sample space $\Omega = C([0,\infty)$ is underspecified.
 We need to augment this by its Cartesian product with $\RR^2$ indicating
@@ -266,16 +274,19 @@ at any time $\tau$ up to expiration. The sample space of possible
 stock prices must be extended to allow any $\tau\in(0,t]$.
 Assuming option holders exercise optimally allows you to ignore this.
 If you are modeling mortgage backed securities then you need models that
-do not assume mortgage holder execute their refinance option optimally,
-otherwise you would not be able to fix market traded prices.
+__do not__ assume individual mortgage holders execute their refinance option optimally,
+otherwise you would not be able to fit market traded prices.
+I now know I didn't with mine.
 
 ### Canonical Deflator
 
-If repurchase agreements are available they determine a _canonical deflator_.
+If repurchase agreements are available they determine a _canonical deflator_ $(D_t)_{t\in T}.
 A repurchase agreement over the interval $[t_j, t_{j+1}]$ is specified
 by a rate $f_j$ known at time $t_j$. The price at $t_j$ is $1$ and it
-has a cash flow of ${\exp(f_j\Delta t_j)\approx 1 + f_j\Delta t_j}$ at time $t_{j+1}$
+has a cash flow of ${\exp(f_j\Delta t_j)\approx 1 + f_j\Delta t_j}$[^1] at time $t_{j+1}$
 where $\Delta t_j = t_{j+1} - t_j$.
+
+[^1]: 
 
 By equation (1) we have ${D_j = \exp(f_j\Delta t_j)D_{j+1}|_{\AA_j}}$.
 If $D_{j+1}$ is known at time $t_j$ then ${D_{j+1} = \exp(-f_j\Delta t_j)D_j}$ and
@@ -312,11 +323,24 @@ This technically makes $D_0$ a "probability measure," but it is not the probabil
 
 Zero coupon bond prices are determined by the deflators.
 The [@BraGatMus1997] model corresponds to using the canonical deflator
-built from futures instead of repos.
-The [@HeaJarMor1992] model corresponds to using
-the continuous time forward rates.
+built from interest rate futures instead of repos.
+The [@HeaJarMor1992] model corresponds to using mathematical
+continuous time forward rates.
 Every stochastic interest rate model is a special case of these. They just
 have specific parameterizations to make calculations more convenient.
+
+### Convexity
+
+There is a relationship between the futures [@BraGatMus1997] use and the
+forwards [@HeaJarMor1992] use. Peter Kleidman figured this out before
+the academics in the in the early 90's at Bankers Trust and made them
+six bucks before the market caught on. I ran his P&L back then.
+
+If $F$ is a random forward interest rate then $\phi = E[F] = dF(\Omega)$ is
+the futures rate. The _par forward_ is determined by
+$0 = E[(F - f)D]$
+
+
 
 ### Fixed Income
 
