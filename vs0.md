@@ -9,6 +9,72 @@ fleqn: true
 \renewcommand\ker{\operatorname{ker}}
 \newcommand\ran{\operatorname{ran}}
 
+There has been a lot of chatter about tensors lately.
+Here are my thoughts on how to think more clearly about them.
+They are not just multi-dimensional tuples of numbers,
+they are also functions. Function composition
+clarifies numerical calculations. Matrix multiplication
+is just composition of linear operators.
+
+This is not new. [@Ive1980] pointed it out in his Turing Award in 1979
+for inventing A Programming Language.  He called his talk "Notation as a Tool
+of Thought."
+
+I had never heard of APL when I started my job at Morgan Stanley.
+They used a derivative language called A+ written by Arthur Whitney
+He then went on to UBS to write k and then start is how company ...
+
+## Set
+
+A _set_ is a collection of elements. Sets are equal if and only if
+they have the same elements so $\{a,b\} = \{b, a\}$.
+
+// TLA+ ???
+
+Sets are _equivalent_ if and only if they have the same number of elements.
+
+For sets $A$ and $B$ the set of ordered pairs
+is the _Cartesian product_ $A\times B = \{(a,b)\mid a\in A, b\in B\}$.
+The set of functions from $A$ to $B$
+is the _set exponential_ $B^A = \{f\colon A\to B\} = \{A\to B\}$.
+
+Product and exponential are related by _currying_
+$$
+    \{A\times B\to C\} = \cong \{A\to(B\to C)\}
+$$
+Given $f\colon A\times B)\to C$ define $f,\colon A\to \{B\to C\}$
+by $(f_,a)b = (f,(a))(b) = f(a,b)$.
+Given $g\colon  A\to \{B\to C\}$ define $g^,\colon A\times B\to C$
+by $g^,(a,b) = (g(a))(b) = (ga)b$.
+
+__Exercise__. _Show $(f_,f)(a,b) = (a,b)$ and $(g^,g)(a) = a$_.
+
+This generalizes to sets _with structure_. The tensor product
+of vector spaces $U$ and $V$, $U\otimes V$, satisfies
+$$
+    [U\otimes V\to W] \cong [U\to [V\to W]]
+$$
+where we use the notation $[U\to V]$ for the subset of functions
+$\{U\to V\}$ that preserve the structure.
+
+
+The vector space of $n$-tuples over a field
+$\FF$, $\FF^n = \{x = (x_1,\ldots,x_n)\mid x_i\in\FF, 1\le i\le n\}$,
+is isomorphic to the set exponential
+${\FF^{\bs{n}} = \{\bs{x}\colon\bs{n}\to\FF\}}$
+where $\bs{n} = \{1,\ldots,n\}$ by $x_i\leftrightarrow\bs{x}(i)$, $i\in\bs{n}$.
+
+A _linear operator_ is a function $T\colon V\to W$ between vector
+spaces that preserves the vector space structure:
+$T(av) = aTv$ and $T(v + v') = Tv + Tv'$.
+
+## Set
+
+A _set_ is a collection of elements. Sets are equal if and only if
+they have the same elements so $\{a,b\} = \{b, a\}$.
+
+Sets are _equivalent_ if and only if they have the same number of elements.
+
 The Cartesian product of sets $A$ and $B$, $A\times B$, can be defined by
 projections $\pi_A\colon A\times B\to A$ and $\pi_B\colon A\times B\to B$
 having the property that if $p_A\colon C\to A$ and $p_B\colon C\to B$
@@ -34,6 +100,9 @@ where $\bs{n} = \{1,\ldots,n\}$ by $x_i\leftrightarrow\bs{x}(i)$, $i\in\bs{n}$.
 Define $I_n\colon\FF^n\to\FF^{\bs{n}}$ by $I_n x = \bs{x}$, where $x_i = \bs{x}(i)$, $i\in\bs{n}$.
 
 __Exercise__. _Show $I_n(a) = aI_n(x)$ and $I_n(x + y) = I_n(x) + I_n(y)$, $a\in\FF$, $x,y\in\FF^n$_.
+
+
+
 
 1. The universal property
 
