@@ -6,13 +6,38 @@ fleqn: true
 ...
 \newcommand\bs[1]{\boldsymbol{{#1}}}
 \newcommand\FF{\bs{F}}
+\newcommand\RR{\bs{R}}
 \renewcommand\ker{\operatorname{ker}}
 \newcommand\ran{\operatorname{ran}}
+\newcommand\dom{\operatorname{dom}}
+\newcommand\cod{\operatorname{cod}}
+\newcommand{\Cat}[1]{\mathsf{#1}}
 
 Tensors are not just multi-dimensional tuples of numbers,
 they are also functions. Function composition
 clarifies numerical calculations. For example, matrix multiplication
 is just composition of linear operators.
+
+The set of $n$-tuples ${\RR^n = \{x = (x_1,\ldots,x_n)\mid x_i\in\RR, 1\le i\le n\}}$
+is a vector space
+with _scalar multiplication_ $ax = (ax_1,\ldots, ax_n)$ and
+vector addition $x + y = (x_1 + y_1,\ldots, x_n + y_n)$ for $a\in\RR$ and $x,y\in\RR^n$.
+An equivalent, but different, definition is
+the set of functions ${\RR^{\bs{n}} = \{\bs{x}\colon\bs{n}\to\RR\}}$,
+where $\bs{n} = \{1,\ldots, n\}$,
+with scalar multiplication $(a\bs{x})(i) = a(\bs{x}(i))$
+and vector addition $(\bs{x} + \bs{y})(i) = \bs{x}(i) + \bs{y}(i)$
+for $a\in\RR$, $\bs{x}, \bs{y}\in\RR^{\bs{n}}$.
+
+The function (having no generally accepted name)
+defined by $I_n\colon\RR^n\to\RR^{\bs{n}}$ by
+$I_n(x)(i) = x_i$, $1\le i\le n$,
+preserves scalar multiplication and vector addition.
+
+__Exercise__. _Show $I_n(ax) = a I_n(x)$ and $I_n(x + y) = I_n(x) + I_n(y)$ for $a\in\RR$ and $x, y\in\RR^n$_.
+
+If we define projections $\pi_i\colon\RR^n\to\RR$ by $\pi_i x = x_i$, $1\le i\le n$, we can can
+write this as $I_n(x)(i) = \pi_i(x)$.
 
 We start with a quick review of sets and functions then
 consider sets with structure and the functions preserving the structure.
@@ -34,7 +59,7 @@ A _set_ is a collection of elements. Sets are equal if and only if
 they have the same elements so $\{a,b\} = \{b, a\}$.
 
 Sets are _equivalent_ if and only if they have the same number of elements.
-Set have the same number of elements if and only if there is a
+Sets have the same number of elements if and only if there is a
 function $f\colon A\to B$ that is 1-to-1 and onto (bijective).
 The function $f$ is 1-to-1 (injective) if $f(a) = f(a')$ implies $a = a'$, $a,a'\in A$.
 The function $f$ is onto (surjective) if for every $b\in B$ there exists $a\in A$
@@ -43,24 +68,171 @@ with $f(a) = b$. We use $A\cong B$ to denote $A$ and $B$ are equivalent sets.
 The _identity function_ $\iota_A\colon A\to A$ is defined by
 $\iota_A(a) = a$ for $a\in A$.
 
-__Exercise__. _Show $\iota_A$ is bijective. (Hence $A\cong A$.)_
+__Exercise__. _Show $\iota_A$ is bijective_.
 
-__Exercise__. _For any sets $A$, $B$, and $C$ we have $A\cong A$,
-$A\cong B$ implies $B\cong A$, and $A\cong B$, $B\cong C$ imply $A\cong C$_.
+This shows $A\cong A$ ($\cong$ is _reflexive_) for every set $A$.
 
-_Hint_: Use the identity function, the inverse of a bijection is a bijection,
-and the composition of bijections is a bijection.
+__Exercise__. _Show $f\colon A\to B$ is injective if and only if
+it has a_ left inverse _$g\colon B\to A$ with $gf = \iota_A$_.
+
+_Hint_: If $gf = \iota_A$ and $f(a) = f(a')$ apply $g$ to each side.
+If $f$ is injective define $g$ on the range $\ran f = \{f(a)\mid a\in A\}$
+by $g(f(a)) = a$. Show $g$ is _well defined_ on $\ran f$, i.e.,
+$g(f(a)) = g(f(a'))$ implies $a = a'$.
+
+__Exercise__. _Show $f\colon A\to B$ is surjective if and only if
+it has a_ right inverse _$h\colon B\to A$ with $fh = \iota_B$_.
+
+_Hint_: If $fh = \iota_B$ then $\ran f = B$. If $f$ is surjective
+define $h(a) = b$ where $b = f(a)$.
+
+__Exercise__. _If $f$ is bijective show its left and right inverse are equal_.
+
+We write $f^{-1}$ for the unique inverse of a bijective function $f$.
+
+__Exercise__. _If $f$ is bijective then so is $f^{-1}$_.
+
+__Exercise__. ($\cong$ is _symmetric_.) _If $A\cong B$ then $B\cong A$_.
+
+_Hint_: Use the previous exercise.
+
+__Exercise__. _If $f\colon A\to B$ and $g\colon B\to C$ are injective then so is $gf\colon A\to C$_.
+
+__Exercise__. _If $f\colon A\to B$ and $g\colon B\to C$ are surjective then so is $gf\colon A\to C$_.
+
+This shows the composition of bijective functions is bijective.
+
+__Exercise__. ($\cong$ is _transitive_.) _Show if $A\cong B$ and $B\cong C$ then $A\cong C$_.
+
+## Ordered Pair
+
+Given sets $A$ and $B$ the _ordered pair_ $(a, b)$, $a\in A$ and $b\in B$, is defined by
+$(a,b) = (c,d)$ if and only if $a = c$ and $b = d$. Note $(a,b)\not=(b,a)$ if $a\not=b$.
+It took a few tries to come up with the currently accepted definition using set theory:
+$(a,b) = \{\{a\}, \{a,b\}\}$.
+
+__Exercise__. _Show this satisfies the definition of ordered pair_.
+
+_Hint_: If $a = b$ then ${(a,a) = \{\{a\},\{a,a\}\} = \{\{a\},\{a\}\} = \{\{a\}\}}$
+and if $(a,a) = (c,d)$ then $c = d$ and $\{\{a\}\} = \{\{c\}\}$ so
+$\{a\} = \{c\}$ and $a = c$. 
+If $a\not=b$ use $\{a\}\not=\{a,b\}\not=\{b\}$.
 
 For sets $A$ and $B$ the set of ordered pairs
 is the _Cartesian product_ $A\times B = \{(a,b)\mid a\in A, b\in B\}$.
+
+Define projections $\pi_A\colon A\times B\to A$ by $\pi_A(a,b) = a$
+and $\pi_B\colon A\times B\to B$ by $\pi_B(a,b) = b$.
+
+__Exercise__. _If $p_A\colon C\to A$ and $p_B\colon C\to B$ then
+there exists a unique $p\colon C\to A\times B$ with
+$\pi_A p = p_A$ and $\pi_B p = p_B$_.
+
+_Hint_: Consider $p(c) = (p_A(c), p_B(c))$ and show it is unique.
+
+## Relation
+
+A _relation_ on sets $A$ and $B$ is a subset ${R\subseteq A\times B}$.
+We write $aRb$ to indicate $(a,b)\in R$. We can equivalently
+represent a relation as a function ${R\colon A\times B\to\Cat{Bool}
+= \{\Cat{true},\Cat{false}\}}$ where $aRb$ if and only if $R(a,b) = \Cat{true}$.
+
+The _left coset_ of $R\subseteq A\times B$ is ${aR = \{b\in B\mid aRb\}}$
+and the _right coset_ is ${Rb = \{a\in A\mid aRb\}}$.
+The _domain_ of a relation is $\dom R = \{a\in A\mid aRb\text{ for some }b\in B\}$
+and the _codomain_ is $\cod R = \{b\in B\mid aRb\text{ for some }a\in A\}$.
+
+__Exercise__. _Show $\dom R = \cup_{b\in B} Rb$ and $\cod R = \cup_{a\in A} aR$_.
+
+A relation is a _function_ if the left coset $aR$ has exactly one element for all $a\in A$.
+We write $R(a) = b$ where $b\in B$ is the unique element with $aRb$.
+A relation is a _partial function_ if $aR$ has at most one element.
+We can only write $R(a) = b$ if $a$ is in the domain of $R$.
+Partial functions are surprisingly common if you keep an eye out for them.
+For example $x\mapsto 1/x$, $x\in\RR$ where $\RR$ denotes the real numbers, is a partial function
+since $0$ is not in its domain.
+It is always possible to fix up a partial function to a function.
+Choose some element (_bottom_) $\bot\not\in B$ and define $R(a) = \bot$
+whenever $a$ is not in the domain of $R$. The real numbers are approximated by floating point
+numbers on computers. The way to spell $\bot$ in the IEEE-754 specification is `NaN`:
+not a number. It specifies `1/0 = NaN` and `x != y` even when both `x` and `y` are `NaN`s.
+
+If $R$ is a relation on $A\times B$ and $S$ is a relation on $B\times C$
+their _compostion_ ${SR = \{(a,c)\in A\times C\mid aRb, bSc\text{ for some }b\in B\}}$.
+This is a primative version of the SQL join of two relational tables.
+
+The _diagonal relation_ $\iota_A = \{(a,a)\mid a\in A\}$ is a left and
+right identity.
+
+__Exercise__. _If $R$ is a relation on $A$ and $B$ then $\iota_B R = R = R\iota_A$_.
+
+A relation $R$ on $A\times A$ is _reflexive_ if $aRa$ for $a\in A$.
+
+__Exercise__. Show $R\subseteq A\times A$ is reflexive if and only if
+$\iota_A\subseteq R$_.
+
+The _transpose_ of a relation $R$ on $A$ and $B$ is ${R^T = \{(b,a)\mid aRb\}\subseteq B\times A}$.
+
+__Exercise__ _Define ${}^T\colon B\times A\to A\times B$ by ${}^T(b,a) = (a,b)$.
+Show $R^T = R^T$ where the right-hand side is function composition_.
+
+_Hint_. $R^T(b,a) = R(a,b)$.
+
+This probably looks a little goofy to you, but it is the key to understanding
+tensors. It can be used to replace the even goofier squiggles
+in [The Tensor Cookbook](https://tensorcookbook.com/) with standard
+mathematical notation that can be straightforwardly implemented on a computer.
+
+A relation $R$ on $A\times A$ is _symmetric_ if $aRb$ implies $bRa$ for $a,b\in A$.
+
+__Exercise__. _Show $R$ is symmetric if and only if $R^T = R$_.
+
+
+A relation $R$ on $A\times A$ is _transitive_ if $aRb$ and $bRc$ implies $aRc$ for $a,b,c\in A$.
+
+__Exercise__. _Show $R$ is transitive if and only if $R^2 = RR = R$_.
+
+An _equivalence relation_ is reflexive, symmetric, and transitive.
+It is a weakened generalization of equality that is very powerful.
+Instead of $a = b$ we can write $aRb$.
+
+Every equivalence relation on $A\times A$ corresponds to a partition of $A$.
+A _partition_ of a set $A$ is a pairwise disjoint collection of subsets
+of $A$ whose union is $A$. Partitions represent partial information.
+Complete information is knowing $a\in A$. This is represented by
+the partition of singletons $\{\{a\}\mid a\in A\}$.
+No information is represented by the singleton partition $\{A\}$. All
+you know is $a\in A$.
+_Partial information_ is knowing which element of the partition $a\in A$ belongs to.
+
+For example, knowing whether the outcome of rolling a six-sided die is even
+or odd corresponds to the partition $\{\{1,3,5\},\{2,4,6\}\}$.
+
+__Exercise__. _Show $aR = Ra$ for all $a\in A$ if $R$ is an equivalence relation_.
+
+_Hint_: $b\in aR$ if and only if $aRb$. Use $aRb = bRa$.
+
+__Exercise__. _Show either $aR = bR$ or $aR\cap bR = \emptyset$ for $a,b\in A$_.
+
+_Hint_: If $c\in aR\cap bR$ then $aRc$ and $bRc$ so $c\in aR$ and $c\in bR$.
+
+
+## Curry
+
+Haskell Curry had his name attached to the observation that a function
+from $A\times B$ to $C$ corresponds to a function from $A$ to a function
+from $B$ to $C$, and vice versa.
+This can be used to define tensors when you consider sets
+with structure and functions that preserve that structure.
+
 The set of functions from $A$ to $B$
 is the _set exponential_ $B^A = \{f\colon A\to B\} = \{A\to B\}$.
 
-Product and exponential are related by _currying_
+Set product and exponential are related by _currying_
 $$
     \{A\times B\to C\} \cong \{A\to(B\to C)\}
 $$
-Given $f\colon A\times B)\to C$ define $f,\colon A\to \{B\to C\}$
+Given $f\colon A\times B\to C$ define $f,\colon A\to \{B\to C\}$
 by $(f_,a)b = (f,(a))(b) = f(a,b)$.
 Given $g\colon  A\to \{B\to C\}$ define $g^,\colon A\times B\to C$
 by $g^,(a,b) = (g(a))(b) = (ga)b$.
