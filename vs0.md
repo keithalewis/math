@@ -9,29 +9,47 @@ fleqn: true
 \renewcommand\ker{\operatorname{ker}}
 \newcommand\ran{\operatorname{ran}}
 
-There has been a lot of chatter about tensors lately.
-Here are my thoughts on how to think more clearly about them.
-They are not just multi-dimensional tuples of numbers,
+Tensors are not just multi-dimensional tuples of numbers,
 they are also functions. Function composition
-clarifies numerical calculations. Matrix multiplication
+clarifies numerical calculations. For example, matrix multiplication
 is just composition of linear operators.
 
+We start with a quick review of sets and functions then
+consider sets with structure and the functions preserving the structure.
+
+<!--
 This is not new. [@Ive1980] pointed it out in his Turing Award in 1979
 for inventing A Programming Language.  He called his talk "Notation as a Tool
 of Thought."
+// TLA+ ???
 
 I had never heard of APL when I started my job at Morgan Stanley.
 They used a derivative language called A+ written by Arthur Whitney
 He then went on to UBS to write k and then start is how company ...
+-->
 
 ## Set
 
 A _set_ is a collection of elements. Sets are equal if and only if
 they have the same elements so $\{a,b\} = \{b, a\}$.
 
-// TLA+ ???
-
 Sets are _equivalent_ if and only if they have the same number of elements.
+Set have the same number of elements if and only if there is a
+function $f\colon A\to B$ that is 1-to-1 and onto (bijective).
+The function $f$ is 1-to-1 (injective) if $f(a) = f(a')$ implies $a = a'$, $a,a'\in A$.
+The function $f$ is onto (surjective) if for every $b\in B$ there exists $a\in A$
+with $f(a) = b$. We use $A\cong B$ to denote $A$ and $B$ are equivalent sets.
+
+The _identity function_ $\iota_A\colon A\to A$ is defined by
+$\iota_A(a) = a$ for $a\in A$.
+
+__Exercise__. _Show $\iota_A$ is bijective. (Hence $A\cong A$.)_
+
+__Exercise__. _For any sets $A$, $B$, and $C$ we have $A\cong A$,
+$A\cong B$ implies $B\cong A$, and $A\cong B$, $B\cong C$ imply $A\cong C$_.
+
+_Hint_: Use the identity function, the inverse of a bijection is a bijection,
+and the composition of bijections is a bijection.
 
 For sets $A$ and $B$ the set of ordered pairs
 is the _Cartesian product_ $A\times B = \{(a,b)\mid a\in A, b\in B\}$.
@@ -40,14 +58,14 @@ is the _set exponential_ $B^A = \{f\colon A\to B\} = \{A\to B\}$.
 
 Product and exponential are related by _currying_
 $$
-    \{A\times B\to C\} = \cong \{A\to(B\to C)\}
+    \{A\times B\to C\} \cong \{A\to(B\to C)\}
 $$
 Given $f\colon A\times B)\to C$ define $f,\colon A\to \{B\to C\}$
 by $(f_,a)b = (f,(a))(b) = f(a,b)$.
 Given $g\colon  A\to \{B\to C\}$ define $g^,\colon A\times B\to C$
 by $g^,(a,b) = (g(a))(b) = (ga)b$.
 
-__Exercise__. _Show $(f_,f)(a,b) = (a,b)$ and $(g^,g)(a) = a$_.
+__Exercise__. _Show $f_,f = \iota_{A\times B}$ and $g^,g = \iota_A$_.
 
 This generalizes to sets _with structure_. The tensor product
 of vector spaces $U$ and $V$, $U\otimes V$, satisfies
@@ -55,8 +73,9 @@ $$
     [U\otimes V\to W] \cong [U\to [V\to W]]
 $$
 where we use the notation $[U\to V]$ for the subset of functions
-$\{U\to V\}$ that preserve the structure.
+$\{U\to V\}$ that preserve the linear structure of vector spaces.
 
+## Tensor
 
 The vector space of $n$-tuples over a field
 $\FF$, $\FF^n = \{x = (x_1,\ldots,x_n)\mid x_i\in\FF, 1\le i\le n\}$,
@@ -68,14 +87,7 @@ A _linear operator_ is a function $T\colon V\to W$ between vector
 spaces that preserves the vector space structure:
 $T(av) = aTv$ and $T(v + v') = Tv + Tv'$.
 
-## Set
-
-A _set_ is a collection of elements. Sets are equal if and only if
-they have the same elements so $\{a,b\} = \{b, a\}$.
-
-Sets are _equivalent_ if and only if they have the same number of elements.
-
-The Cartesian product of sets $A$ and $B$, $A\times B$, can be defined by
+ Cartesian product of sets $A$ and $B$, $A\times B$, can be defined by
 projections $\pi_A\colon A\times B\to A$ and $\pi_B\colon A\times B\to B$
 having the property that if $p_A\colon C\to A$ and $p_B\colon C\to B$
 then there exists a unique $p\colon C\to A\times B$ with $\pi_A p = p_A$
