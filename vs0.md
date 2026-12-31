@@ -32,14 +32,17 @@ addition ${(\bs{x} + \bs{y})(i) = \bs{x}(i) + \bs{y}(i)}$ for ${a\in\RR}$,
 ${\bs{x}, \bs{y}\in\RR^{\bs{n}}}$.
 These are two sides of the same coin where $x_i\leftrightarrow\bs{x}(i)$, $1\le i\le n$.
 
+__Exercise__. _Show $\bs{x} = \sum_{i\in\bs{n}} \bs{\pi}_i(\bs{x}) \bs{\pi}_i$_.
+
 We could use any index set $I$ instead of $\bs{n}$
 and denote the product of $I$ identical copies of $\RR$ by
 $\RR_I = \Pi_I\RR = \Pi_{i\in I}\RR$
 and the set exponential ${\RR^I = \{\bs{x}\colon I\to \RR\}}$.
 
 Every product of sets (as we will see later) is determined by
-its projections ${\pi_i\colon\RR_I\to\RR}$ where ${\pi_i x = x_i}$, ${i\in I}$.
-They correspond to evaluation at $i$ in $\RR^I$, $\bs{\pi}_i(\bs{x}) = \bs{x}(i)$.
+its projections ${\pi_i\colon\RR_I\to\RR}$ where ${\pi_i x = x_i}$ for ${i\in I}$.
+They correspond to evaluation at $i$ in $\RR^I$, $\bs{\pi}_i(\bs{x}) = \bs{x}(i)$
+for $\bs{x}\in\RR^{\bs{I}}$.
 Projections preserve the vector space structure.
 
 __Exercise__. _Show ${\bs{\pi}_i(a\bs{x}) = a\bs{\pi}_i(\bs{x})}$
@@ -49,7 +52,7 @@ for $a\in\RR$ and $\bs{x}, \bs{y}\in\RR^I$_.
 A _(abstract) vector space_ is any set with a scalar multiplication and vector
 addition that satisfies certain conditions (closely related
 to the axioms for the underlying field $\RR$) such as
-scalar multiplication distributes across vector addition --
+scalar multiplication distributes across vector addition:
 ${a(x + y) = ax + ay}$ for ${a\in\RR}$, $x,y$ in the vector space.
 A _linear operator_ is a function between vector spaces that
 preserves the linear structure.
@@ -64,14 +67,16 @@ a vector space with scalar multiplication $(ax^*)(x) = a(x^*(x))$
 and $(x^* + y^*)(z) = x^*(z) + y^*(z)$, $a\in\RR$, $x^*,y^*\in V^*$, $z\in V$.
 A recurring theme will be the ubiquity of vector spaces.
 
-We also write $x^*(x) = \langle x,x^*\rangle$ and call it the _dual pairing_.
+We also write $x^*(x)$ as $\langle x,x^*\rangle$ and call it the _dual pairing_.
 This is not the dot/inner product, but it is closely related if the
 vector space is finite dimensional.
 
+Note the projections $\bs{\pi}_i$ belong to the dual space $(\RR^I)^*$.
 
 
-If we have linear operators $T\colon\RR^\to\RR^J$
-und $s\colon\RR^J\to\RR^K$,
+
+If we have linear operators $T\colon\RR^I\to\RR^J$
+and $S\colon\RR^J\to\RR^K$,
 their composition $ST\colon\RR^I\to\RR^K$.
 
 We start with a quick review of sets and functions then
