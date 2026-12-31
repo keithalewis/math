@@ -13,31 +13,66 @@ fleqn: true
 \newcommand\cod{\operatorname{cod}}
 \newcommand{\Cat}[1]{\mathsf{#1}}
 
-Tensors are not just multi-dimensional tuples of numbers,
-they are also functions. Function composition
-clarifies numerical calculations. For example, matrix multiplication
-is just composition of linear operators.
+Tensors are not just multi-dimensional tuples of numbers, they are
+also functions. Identifying unambiguous names for functions clarifies
+numerical calculations, as [Ive1980] pointed out in his Turing Award
+lecture "Notation as a Tool of Thought."
+For example, matrix multiplication is composition of linear operators.
 
-The set of $n$-tuples ${\RR^n = \{x = (x_1,\ldots,x_n)\mid x_i\in\RR, 1\le i\le n\}}$
+The set of $n$-tuples
+${\RR^n = \{x = (x_1,\ldots,x_n)\mid x_i\in\RR, 1\le i\le n\}}$
+is a vector space with _scalar multiplication_
+${ax = (ax_1,\ldots, ax_n)}$ and _vector addition_
+${x + y = (x_1 + y_1,\ldots, x_n + y_n)}$ for ${a\in\RR}$ and ${x,y\in\RR^n}$.
+The set of functions
+${\RR^{\bs{n}} = \{\bs{x}\colon\bs{n}\to\RR\}}$, where ${\bs{n} = \{1,\ldots, n\}}$,
 is a vector space
-with _scalar multiplication_ $ax = (ax_1,\ldots, ax_n)$ and
-vector addition $x + y = (x_1 + y_1,\ldots, x_n + y_n)$ for $a\in\RR$ and $x,y\in\RR^n$.
-An equivalent, but different, definition is
-the set of functions ${\RR^{\bs{n}} = \{\bs{x}\colon\bs{n}\to\RR\}}$,
-where $\bs{n} = \{1,\ldots, n\}$,
-with scalar multiplication $(a\bs{x})(i) = a(\bs{x}(i))$
-and vector addition $(\bs{x} + \bs{y})(i) = \bs{x}(i) + \bs{y}(i)$
-for $a\in\RR$, $\bs{x}, \bs{y}\in\RR^{\bs{n}}$.
+with scalar multiplication ${(a\bs{x})(i) = a(\bs{x}(i))}$ and vector
+addition ${(\bs{x} + \bs{y})(i) = \bs{x}(i) + \bs{y}(i)}$ for ${a\in\RR}$,
+${\bs{x}, \bs{y}\in\RR^{\bs{n}}}$.
+These are two sides of the same coin where $x_i\leftrightarrow\bs{x}(i)$, $1\le i\le n$.
 
-The function (having no generally accepted name)
-defined by $I_n\colon\RR^n\to\RR^{\bs{n}}$ by
-$I_n(x)(i) = x_i$, $1\le i\le n$,
-preserves scalar multiplication and vector addition.
+We could use any index set $I$ instead of $\bs{n}$
+and denote the product of $I$ identical copies of $\RR$ by
+$\RR_I = \Pi_I\RR = \Pi_{i\in I}\RR$
+and the set exponential ${\RR^I = \{\bs{x}\colon I\to \RR\}}$.
 
-__Exercise__. _Show $I_n(ax) = a I_n(x)$ and $I_n(x + y) = I_n(x) + I_n(y)$ for $a\in\RR$ and $x, y\in\RR^n$_.
+Every product of sets (as we will see later) is determined by
+its projections ${\pi_i\colon\RR_I\to\RR}$ where ${\pi_i x = x_i}$, ${i\in I}$.
+They correspond to evaluation at $i$ in $\RR^I$, $\bs{\pi}_i(\bs{x}) = \bs{x}(i)$.
+Projections preserve the vector space structure.
 
-If we define projections $\pi_i\colon\RR^n\to\RR$ by $\pi_i x = x_i$, $1\le i\le n$, we can can
-write this as $I_n(x)(i) = \pi_i(x)$.
+__Exercise__. _Show ${\bs{\pi}_i(a\bs{x}) = a\bs{\pi}_i(\bs{x})}$
+and $\bs{\pi}_i(\bs{x} + \bs{y}) = \bs{\pi}_i(\bs{x}) + \bs{\pi}_i(\bs{y})$
+for $a\in\RR$ and $\bs{x}, \bs{y}\in\RR^I$_.
+
+A _(abstract) vector space_ is any set with a scalar multiplication and vector
+addition that satisfies certain conditions (closely related
+to the axioms for the underlying field $\RR$) such as
+scalar multiplication distributes across vector addition --
+${a(x + y) = ax + ay}$ for ${a\in\RR}$, $x,y$ in the vector space.
+A _linear operator_ is a function between vector spaces that
+preserves the linear structure.
+
+Clearly $\RR^1$ can be identified with $\RR$ even though they are
+two different mathematical objects.
+A _linear functional_ is a linear operator from a vector space to
+the vector space $\RR^1\cong\RR$.
+The set of all linear functionals on a vector space $V$
+is its _dual_ $V^*$. The dual of a vector space is also
+a vector space with scalar multiplication $(ax^*)(x) = a(x^*(x))$
+and $(x^* + y^*)(z) = x^*(z) + y^*(z)$, $a\in\RR$, $x^*,y^*\in V^*$, $z\in V$.
+A recurring theme will be the ubiquity of vector spaces.
+
+We also write $x^*(x) = \langle x,x^*\rangle$ and call it the _dual pairing_.
+This is not the dot/inner product, but it is closely related if the
+vector space is finite dimensional.
+
+
+
+If we have linear operators $T\colon\RR^\to\RR^J$
+und $s\colon\RR^J\to\RR^K$,
+their composition $ST\colon\RR^I\to\RR^K$.
 
 We start with a quick review of sets and functions then
 consider sets with structure and the functions preserving the structure.
@@ -469,4 +504,4 @@ A subspace of $V$ is any subset $U$ contained in $V$ that is closed under scalar
 $\FF U$ is a subset of $U$ where $\FF U = \{a u \mid a in R and u in U\}$
 and $U + U = \{u + u' \mid u, u' in U\}$.
 
-
+## References
