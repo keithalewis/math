@@ -120,6 +120,12 @@ If we have a linear operator $T\colon\RR^I\to\RR^J$ its
 _matrix_ is $[t_{ij}]_{i\in I, j\in J}$ where $t_{ij} = \langle T\bs{e}_i, \bs{e}^*_j\rangle$.
 The space of linear operators from a vector space $V$ to a vector space $W$
 is denoted $\mathcal{L}(V, W)$ or $\Hom(V, W)$ (homomorphisms).
+For any sets $A$ and $B$ the set exponential is $B^A = \{f\colon A\to B\}$
+which we write as $B^A = \{A\to B\}$.
+
+with structure
+We use $[V\to W]$ in line
+
 This provides a map from linear operators from $\RR^I$ to $\RR^J$ to $\RR^{I\times }$.
 
 If $S\colon\RR^J\to\RR^K$ their composition $U = ST\colon\RR^I\to\RR^K$.
