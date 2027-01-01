@@ -8,6 +8,7 @@ fleqn: true
 \newcommand\FF{\bs{F}}
 \newcommand\RR{\bs{R}}
 \renewcommand\ker{\operatorname{ker}}
+\renewcommand\Hom{\operatorname{Hom}}
 \newcommand\ran{\operatorname{ran}}
 \newcommand\dom{\operatorname{dom}}
 \newcommand\cod{\operatorname{cod}}
@@ -15,7 +16,7 @@ fleqn: true
 
 Tensors are not just multi-dimensional tuples of numbers, they are
 also functions. Identifying unambiguous names for functions clarifies
-numerical calculations, as [Ive1980] pointed out in his Turing Award
+numerical calculations, as [@Ive1980] pointed out in his Turing Award
 lecture "Notation as a Tool of Thought."
 For example, matrix multiplication is composition of linear operators.
 
@@ -39,6 +40,32 @@ and denote the product of $I$ identical copies of $\RR$ by
 $\RR_I = \Pi_I\RR = \Pi_{i\in I}\RR$
 and the set exponential ${\RR^I = \{\bs{x}\colon I\to \RR\}}$.
 
+bold face type
+
+Often $\RR^I$ is easier to work with than $\RR_I$. Define
+$\bs{e}_i\in\RR^I$ by $\bs{e}_i(j)$ is the _Kronecker delta $\delta^I_{ij}$,
+where $\delta^I_{ij} = 1$ if $i = j$ and is 0 otherwise for $i,j\in I$.
+
+__Exercise__. (Span) _Show if $I$ is finite then $\bs{x} = \sum_{i\in I} \bs{x}(i) \bs{e}_i$ for $\bs{x}\in\RR^I$_.
+
+_Hint_: Two functions are equal if and only if they agree on each element of their domain.
+Consider $\bs{x}(j)$ for $j\in I$.
+
+This shows every $\bs{x}\in\RR^I$ is a _linear combination_ of $(\bs{e}_i)_{i\in I}$.
+
+__Exercise__ (Independent) _Show if $\sum_{i\in I} x_i\bs{e}_i = \bs{0}$ then $x_i = 0$ for all $i\in I$_.
+
+_Hint_. We write $\bs{0}$ for the function in $\RR^I$ that is identically 0 on $I$.
+We could more accurately write this as $\bs{0}^I$ to indicate its domain.
+Show the functions agree at every $j\in I$.
+
+The previous two exercises are Chekhov guns that with show up in the third act.
+
+It is more fiddly to define the corresponding $e_i\in\RR_I$. Some textbooks
+resort to $e_i = (0,\ldots,1,\ldots 0)$ where $1$ is in the $i$-position.
+You should get suspicious whenever you see something "defined" using
+an ellipsis. How do you implement that on a computer?
+
 Every product of sets (as we will see later) is determined by
 its projections ${\pi_i\colon\RR_I\to\RR}$ where ${\pi_i x = x_i}$ for ${i\in I}$.
 They correspond to evaluation at $i$ in $\RR^I$, $\bs{\pi}_i(\bs{x}) = \bs{x}(i)$
@@ -49,16 +76,18 @@ __Exercise__. _Show ${\bs{\pi}_i(a\bs{x}) = a\bs{\pi}_i(\bs{x})}$
 and $\bs{\pi}_i(\bs{x} + \bs{y}) = \bs{\pi}_i(\bs{x}) + \bs{\pi}_i(\bs{y})$
 for $a\in\RR$ and $\bs{x}, \bs{y}\in\RR^I$_.
 
+_Hint_: These follow from the axioms for the real numbers $\RR$.
+
 A _(abstract) vector space_ is any set with a scalar multiplication and vector
 addition that satisfies certain conditions (closely related
 to the axioms for the underlying field $\RR$) such as
-scalar multiplication distributes across vector addition:
-${a(x + y) = ax + ay}$ for ${a\in\RR}$, $x,y$ in the vector space.
+scalar multiplication distributes across vector addition --
+${a(x + y) = ax + ay}$ for ${a\in\RR}$ and $x,y$ in the vector space.
 A _linear operator_ is a function between vector spaces that
 preserves the linear structure.
 
-Clearly $\RR^1$ can be identified with $\RR$ even though they are
-two different mathematical objects.
+Clearly $\RR^1$ and $\RR^{\bs{1}}$ can be identified with $\RR$ even though they are
+three different mathematical objects.
 A _linear functional_ is a linear operator from a vector space to
 the vector space $\RR^1\cong\RR$.
 The set of all linear functionals on a vector space $V$
@@ -71,13 +100,32 @@ We also write $x^*(x)$ as $\langle x,x^*\rangle$ and call it the _dual pairing_.
 This is not the dot/inner product, but it is closely related if the
 vector space is finite dimensional.
 
-Note the projections $\bs{\pi}_i$ belong to the dual space $(\RR^I)^*$.
+If $I$ is finite then the projections ${(\bs{\pi}_i)_{i\in I}}$ form the
+_standard dual basis_ for $(\RR^I)^*$. Let's use the notation $\bs{\pi}_i = \bs{e}^*_i$.
 
-
+__Exercise__. _Show $\bs{x}^* = \sum_{i\in I} \langle \bs{e}_i, \bs{x}^* \rangle \bs{e}^*_i$
+for $\bs{x}^*$ in $(\RR^I)^*$_.
 
 If we have linear operators $T\colon\RR^I\to\RR^J$
 and $S\colon\RR^J\to\RR^K$,
 their composition $ST\colon\RR^I\to\RR^K$.
+
+_Hint_: Two functions are equal ..., oh wait, you already know that.
+First consider $\bf{x}^*(\bs{e}_j) = \langle \bs{e}_j, \bs{x}\rangle$.
+By linearity this holds for every linear combination $\sum_{i\in I} x_i\bs{e}_i$
+when $x_i\in\RR$. Since every $\bs{x}\in\RR^I$ can be written as a
+linear combination of $(\bs{e}_j)_{j\in I}$ conclude the exercise is proven.
+
+If we have a linear operator $T\colon\RR^I\to\RR^J$ its
+_matrix_ is $[t_{ij}]_{i\in I, j\in J}$ where $t_{ij} = \langle T\bs{e}_i, \bs{e}^*_j\rangle$.
+The space of linear operators from a vector space $V$ to a vector space $W$
+is denoted $\mathcal{L}(V, W)$ or $\Hom(V, W)$ (homomorphisms).
+This provides a map from linear operators from $\RR^I$ to $\RR^J$ to $\RR^{I\times }$.
+
+If $S\colon\RR^J\to\RR^K$ their composition $U = ST\colon\RR^I\to\RR^K$.
+
+__Exercise__. _Show the matrix of $U$ is $[u_{i,k}]_{i\in I, k\in K}$
+where ${u_{ik} = \sum_{j\in J} s_{ij} t_{jk}}$_.
 
 We start with a quick review of sets and functions then
 consider sets with structure and the functions preserving the structure.
