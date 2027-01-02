@@ -8,17 +8,83 @@ fleqn: true
 \newcommand\FF{\bs{F}}
 \newcommand\RR{\bs{R}}
 \renewcommand\ker{\operatorname{ker}}
-\renewcommand\Hom{\operatorname{Hom}}
+\newcommand\Hom{\operatorname{Hom}}
 \newcommand\ran{\operatorname{ran}}
 \newcommand\dom{\operatorname{dom}}
 \newcommand\cod{\operatorname{cod}}
 \newcommand{\Cat}[1]{\mathsf{#1}}
 
-Tensors are not just multi-dimensional tuples of numbers, they are
-also functions. Identifying unambiguous names for functions clarifies
-numerical calculations, as [@Ive1980] pointed out in his Turing Award
-lecture "Notation as a Tool of Thought."
-For example, matrix multiplication is composition of linear operators.
+Tensors are not multi-dimensional tuples of numbers.
+The tensor product of vector spaces $U$ and $V$, $U\otimes V$,
+is defined by identifying the set of linear operators
+from the tensor product to any vector space $W$
+with the set of linear operators from $U$ to the
+set of linear operators from $V$ to $W$:
+$$
+    [U\otimes V\to W] \cong [U\to [V\to W]].
+$$
+It is a generalization of the relationship between set product and set exponential
+to sets with structure.
+
+The Cartesian product of sets $A$ and $B$, $A\times B$,
+is defined by identifying the set of functions
+from the Cartesian product to any set $C$
+with the set of functions from $A$ to the
+set of functions from $B$ to $C$:
+$$
+    \{A\times B\to C\} \cong \{A\to\{B\to C\}\},
+$$
+also known as currying.
+
+The _set exponential_ $B^A$ is the set of
+all functions from $A$ to $B$ which we also write as $\{A\to B\}$.
+If $f\colon A\to B$ is a function then $f\in\{A\to B\}$.
+
+__Exercise__. _Show $\#(B^A) = \#B^{\#A}$ if $A$ and $B$ are finite
+and $\#$ counts the number of elements in a set_.
+
+_Hint_. Given $a\in A$ are $\#B$ possible choices
+where to send it. There are $\#A$ choices of $a\in A$.
+By the definition of multiplication
+there are $\#B\cdots\#B$ such functions
+where there are $\#A$ terms in the product.
+
+Two sets are _equal_ if they have the same elements.
+Two sets are _equivalent_ if they have the same number of elements.
+Two sets have the same number of elements if and only if
+there is a one-to-one and onto (bijective) function from $A$ to $B$
+and write this as $A\cong B$.
+
+For vector spaces $U$ and $V$
+(or any sets with structure), $U\cong V$  means there is an _isomorphism_
+from $U$ to $V$: a bijection that preserves their structure.
+
+There is no standardized notation for _currying_ but a common
+way is to put a hat on the function $f\colon (A\times B)\to C$
+where $(\hat{f}(a))(b) = f(a,b)$. If we agree function composition
+is right to left and $fa$ means $f(a)$ we can write
+$(\hat{f}a)b = f(a,b)$.
+To _uncurry_ $g\colon A\to\{B\to C\}$
+we flip the hat upside down and write $\check{g}(a, b) = (ga)b$.
+Hat and check are functions
+$$
+\begin{aligned}
+    \hat{\ }&\colon \{(A\times B)\to C\}\to \{A\to\{B\to C\}\} \\
+    \check{\ }&\colon \{A\to\{B\to C\}\}\to \{(A\times B)\to C\}
+\end{aligned}
+$$
+
+__Exercise__. _Show $\check{\ }(\hat{\ }f) = f$ for $f\colon (A\times B)\to B$
+and $\hat{\ }(\check{\ }g) = g$ for $g\colon A\to\{B\to C\}$_.
+
+This shows $\{(A\times B)\to C\} \cong \{A\to\{B\to C\}\}$.
+
+Identifying unambiguous names for functions clarifies numerical
+calculations, as [@Ive1980] pointed out in his Turing Award lecture
+"Notation as a Tool of Thought."  This can demystify matrix multiplication
+as composition of linear operators.
+
+## $\RR_I$ and $\RR^I$
 
 The set of $n$-tuples
 ${\RR^n = \{x = (x_1,\ldots,x_n)\mid x_i\in\RR, 1\le i\le n\}}$
@@ -33,18 +99,16 @@ addition ${(\bs{x} + \bs{y})(i) = \bs{x}(i) + \bs{y}(i)}$ for ${a\in\RR}$,
 ${\bs{x}, \bs{y}\in\RR^{\bs{n}}}$.
 These are two sides of the same coin where $x_i\leftrightarrow\bs{x}(i)$, $1\le i\le n$.
 
-__Exercise__. _Show $\bs{x} = \sum_{i\in\bs{n}} \bs{\pi}_i(\bs{x}) \bs{\pi}_i$_.
-
 We could use any index set $I$ instead of $\bs{n}$
 and denote the product of $I$ identical copies of $\RR$ by
-$\RR_I = \Pi_I\RR = \Pi_{i\in I}\RR$
+${\RR_I = \Pi_I\RR = \Pi_{i\in I}\RR = \{x = (x_i)_{1\le i\le n}\mid x_i\in\RR\}}$
 and the set exponential ${\RR^I = \{\bs{x}\colon I\to \RR\}}$.
-
-bold face type
+There is no need to invite $\bs{x}$ into the latter so
+we write ${\RR^I = \{I\to\RR\}}$
 
 Often $\RR^I$ is easier to work with than $\RR_I$. Define
-$\bs{e}_i\in\RR^I$ by $\bs{e}_i(j)$ is the _Kronecker delta $\delta^I_{ij}$,
-where $\delta^I_{ij} = 1$ if $i = j$ and is 0 otherwise for $i,j\in I$.
+$\bs{e}_i\in\RR^I$ by $\bs{e}_i(j)$ using the _Kronecker delta_ $\delta^I_{ij}$,
+where $\delta^I_{ij} = 1$ if $i = j$ and $\delta^I_{ij} = 0$ if $i\not=j$ for $i,j\in I$.
 
 __Exercise__. (Span) _Show if $I$ is finite then $\bs{x} = \sum_{i\in I} \bs{x}(i) \bs{e}_i$ for $\bs{x}\in\RR^I$_.
 
@@ -59,7 +123,8 @@ _Hint_. We write $\bs{0}$ for the function in $\RR^I$ that is identically 0 on $
 We could more accurately write this as $\bs{0}^I$ to indicate its domain.
 Show the functions agree at every $j\in I$.
 
-The previous two exercises are Chekhov guns that with show up in the third act.
+This makes $(\bs{e}_i)_{i\in I}$ a _basis_ of $\RR^I$,
+a Chekhov gun that will make a showing in the third act.
 
 It is more fiddly to define the corresponding $e_i\in\RR_I$. Some textbooks
 resort to $e_i = (0,\ldots,1,\ldots 0)$ where $1$ is in the $i$-position.
@@ -81,7 +146,7 @@ _Hint_: These follow from the axioms for the real numbers $\RR$.
 A _(abstract) vector space_ is any set with a scalar multiplication and vector
 addition that satisfies certain conditions (closely related
 to the axioms for the underlying field $\RR$) such as
-scalar multiplication distributes across vector addition --
+scalar multiplication distributes across vector addition: 
 ${a(x + y) = ax + ay}$ for ${a\in\RR}$ and $x,y$ in the vector space.
 A _linear operator_ is a function between vector spaces that
 preserves the linear structure.
@@ -92,40 +157,34 @@ A _linear functional_ is a linear operator from a vector space to
 the vector space $\RR^1\cong\RR$.
 The set of all linear functionals on a vector space $V$
 is its _dual_ $V^*$. The dual of a vector space is also
-a vector space with scalar multiplication $(ax^*)(x) = a(x^*(x))$
-and $(x^* + y^*)(z) = x^*(z) + y^*(z)$, $a\in\RR$, $x^*,y^*\in V^*$, $z\in V$.
+a vector space with scalar multiplication $(av^*)(v) = a(v^*(v))$
+and ${(v^* + w^*)(v) = v^*(v) + w^*(v)}$, ${a\in\RR}$, ${v^*,w^*\in V^*}$,
+${v\in V}$. 
+The space of linear operators from a vector space $V$ to a vector space $W$
+is denoted $\mathcal{L}(V, W)$ or $\Hom(V, W)$ (homomorphisms).
+We will use the notation $[V\to W]$ ...
 A recurring theme will be the ubiquity of vector spaces.
 
-We also write $x^*(x)$ as $\langle x,x^*\rangle$ and call it the _dual pairing_.
+We also write $v^*(v)$ as the _dual pairing_ $\langle v,v^*\rangle$.
 This is not the dot/inner product, but it is closely related if the
 vector space is finite dimensional.
 
 If $I$ is finite then the projections ${(\bs{\pi}_i)_{i\in I}}$ form the
 _standard dual basis_ for $(\RR^I)^*$. Let's use the notation $\bs{\pi}_i = \bs{e}^*_i$.
 
-__Exercise__. _Show $\bs{x}^* = \sum_{i\in I} \langle \bs{e}_i, \bs{x}^* \rangle \bs{e}^*_i$
+__Exercise__. _Show $\bs{v}^* = \sum_{i\in I} \langle\bs{e}_i, \bs{v}^*\rangle \bs{e}^*_i$
 for $\bs{x}^*$ in $(\RR^I)^*$_.
 
-If we have linear operators $T\colon\RR^I\to\RR^J$
-and $S\colon\RR^J\to\RR^K$,
-their composition $ST\colon\RR^I\to\RR^K$.
-
-_Hint_: Two functions are equal ..., oh wait, you already know that.
+_Hint_: Two functions are equal if ..., oh wait, you already know that.
 First consider $\bf{x}^*(\bs{e}_j) = \langle \bs{e}_j, \bs{x}\rangle$.
 By linearity this holds for every linear combination $\sum_{i\in I} x_i\bs{e}_i$
 when $x_i\in\RR$. Since every $\bs{x}\in\RR^I$ can be written as a
-linear combination of $(\bs{e}_j)_{j\in I}$ conclude the exercise is proven.
+linear combination of $(\bs{e}_j)_{j\in I}$ this can be extended
+to $\RR^I$ by linearity.
 
 If we have a linear operator $T\colon\RR^I\to\RR^J$ its
 _matrix_ is $[t_{ij}]_{i\in I, j\in J}$ where $t_{ij} = \langle T\bs{e}_i, \bs{e}^*_j\rangle$.
-The space of linear operators from a vector space $V$ to a vector space $W$
-is denoted $\mathcal{L}(V, W)$ or $\Hom(V, W)$ (homomorphisms).
-For any sets $A$ and $B$ the set exponential is $B^A = \{f\colon A\to B\}$
-which we write as $B^A = \{A\to B\}$.
-
-with structure
-We use $[V\to W]$ in line
-
+We will write this as $[V\to W]$.
 This provides a map from linear operators from $\RR^I$ to $\RR^J$ to $\RR^{I\times }$.
 
 If $S\colon\RR^J\to\RR^K$ their composition $U = ST\colon\RR^I\to\RR^K$.
@@ -341,6 +400,7 @@ $$
 where we use the notation $[U\to V]$ for the subset of functions
 $\{U\to V\}$ that preserve the linear structure of vector spaces.
 
+<!--
 ## Tensor
 
 The vector space of $n$-tuples over a field
@@ -562,5 +622,6 @@ $v + w = w + v$ and $(v + w) + u = v + (w + u)$. And some other rules people don
 A subspace of $V$ is any subset $U$ contained in $V$ that is closed under scalar multiplication and vector addition:
 $\FF U$ is a subset of $U$ where $\FF U = \{a u \mid a in R and u in U\}$
 and $U + U = \{u + u' \mid u, u' in U\}$.
+-->
 
 ## References
